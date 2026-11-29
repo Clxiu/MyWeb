@@ -1,151 +1,80 @@
-.cover-game {
-    width: 100%;
-    height: max(26rem, calc(100svh - 6rem));
+﻿.cover-game {
+    padding-block: clamp(1rem, 4vw, 3rem);
+}
+.cover-game-heading, .cover-game-controls {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+}
+.cover-game-heading h1 {
+    font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.08 "Manrope", system-ui, sans-serif;
+    letter-spacing: -.045em;
+}
+.cover-game-heading p, .cover-game-controls p { margin: 0; color: var(--muted); }
+.cover-stage {
+    --player-size: clamp(2.7rem, 8vw, 4.4rem);
+    --jump-height: clamp(2.9rem, 8vw, 5rem);
+    --floor: 17%;
+    position: relative;
     overflow: hidden;
-    position: relative;
+    isolation: isolate;
+    height: clamp(15rem, 47svh, 30rem);
+    margin-block: 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 50% 20%, var(--surface), var(--tint) 75%);
 }
-
-.skip-btn {
+.cover-stage::after {
+    content: "";
     position: absolute;
-    top: 5vh;
-    right: 5vw;
-    z-index: 99;
+    inset: auto 0 0;
+    height: var(--floor);
+    border-top: 2px solid var(--line);
+    background: repeating-linear-gradient(90deg, transparent 0 2rem, var(--line) 2rem calc(2rem + 1px)), var(--surface);
 }
-
-.skip-btn button {
-    padding: 10px 20px;
-    background: #125659;
-    color: white;
-    border-radius: 15px;
-    font-family: 'Press Start 2P', sans-serif;
-    font-size: 1rem;
-}
-
-.skip-btn button:hover {
-    background: #6accc7;
-    transform: scale(1.1);
-}
-
-.game-hint {
+.mystery-box, .cover-player {
     position: absolute;
-    bottom: 2vh;
-    width: 100%;
-    text-align: center;
-    font-family: 'Press Start 2P', sans-serif;
-    font-size: 0.9rem;
-    color: var(--ink);
-    z-index: 10;
-
-
+    z-index: 1;
+    width: var(--player-size);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    background: center / contain no-repeat;
 }
-
-@keyframes blinkAnimation {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0;
-    }
-}
-
-.mobile-controls {
-    position: absolute;
-    bottom: 12vh;
-    left: 4vw;
-    width: 100%;
-    display: flex;
-    justify-content: left;
-    z-index: 10;
-}
-
-.mobile-controls button {
-    width: 60px;
-    height: 60px;
-    border: 2px solid #125659;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.3s ease;
-    background: var(--tint);
-}
-
-.mobile-controls button:hover {
-    background-color: rgba(106, 204, 199, 0.3);
-    transform: scale(1.05);
-    opacity: 1;
-}
-
-.mobile-controls svg {
-    width: 32px;
-    height: 32px;
-}
-
-.up-btn {
-    margin-top: -7vh;
-}
-
-.cover-game .game-container {
-    position: relative;
-    width: 80%;
-    height: 40vh;
-}
-
 .mystery-box {
-    position: absolute;
-    width: 7vh;
-    height: 7vh;
-    background: url("../assets/question-box.png") no-repeat center;
-    background-size: contain;
-    top: 10vh;
     left: 50%;
-    transform: translateX(-50%) translateY(0);
-    transition: transform 0.1s linear;
+    bottom: calc(var(--floor) + var(--player-size) + var(--jump-height) - .65rem);
+    background-image: url("../assets/question-box.png");
 }
-
-.box-jump {
-    animation: boxBounce 0.3s ease-in-out;
+.cover-player {
+    bottom: var(--floor);
+    background-image: url("../assets/mario.gif");
 }
-
-@keyframes boxBounce {
-    0% {
-        transform: translateX(-50%) translateY(0);
-    }
-    50% {
-        transform: translateX(-50%) translateY(-2vh);
-    }
-    100% {
-        transform: translateX(-50%) translateY(0);
-    }
+.cover-direction-buttons { display: flex; gap: .45rem; }
+.cover-direction-buttons button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.35rem;
+    touch-action: none;
 }
-
-.mario {
-    position: absolute;
-    width: 10vh;
-    height: 10vh;
-    background: url("../assets/mario.gif") no-repeat center;
-    background-size: contain;
-    bottom: 5vh;
-    transition: left 0.1s linear;
+.cover-direction-buttons button:is(:hover, :active) { background: var(--tint); color: var(--accent); }
+.cover-player.jump { animation: cover-jump 420ms ease-out; }
+.mystery-box.box-jump { animation: cover-box-hit 400ms ease-out; }
+@keyframes cover-jump {
+    0%, 100% { transform: translate(-50%, 0); }
+    55% { transform: translate(-50%, calc(-1 * var(--jump-height))); }
 }
-
-.jump {
-    animation: jump 0.5s ease-out;
+@keyframes cover-box-hit {
+    0%, 100% { transform: translate(-50%, 0); }
+    40% { transform: translate(-50%, -.85rem); }
 }
-
-@keyframes jump {
-    0% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10vh);
-    }
-    100% {
-        transform: translateY(0);
-    }
+@media (prefers-reduced-motion: reduce) {
+    .cover-player.jump, .mystery-box.box-jump { animation: none; }
 }

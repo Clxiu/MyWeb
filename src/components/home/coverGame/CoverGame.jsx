@@ -1,220 +1,120 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import "./CoverGame.css";
 
-const CoverGame = ({onGameComplete}) => {
-    const [marioPosition, setMarioPosition] = useState(10);
-    const [stepSize, setStepSize] = useState(1);
+const START = 12;
+const BOX = 50;
+
+export default function CoverGame({onGameComplete, opening = false}) {
+    const [position, setPosition] = useState(START);
     const [jumping, setJumping] = useState(false);
-    // box bouncing state
-    const [boxJumping, setBoxJumping] = useState(false);
+    const [cleared, setCleared] = useState(false);
+    const currentPosition = useRef(START);
+    const held = useRef(new Set());
+    const jumpTimer = useRef();
+    const finishTimer = useRef();
 
-    const groundLevel = 5;
-    const gameContainerRef = useRef(null);
-    const keys = useRef({});
-    const moveInterval = useRef(null);
+    const jump = useCallback(() => {
+        if (jumpTimer.current || finishTimer.current) return;
 
-    // dynamically adjust step size base on screen width
+        setJumping(true);
+        jumpTimer.current = window.setTimeout(() => {
+            jumpTimer.current = window.setTimeout(() => {
+                jumpTimer.current = undefined;
+                setJumping(false);
+            }, 180);
+            if (Math.abs(currentPosition.current - BOX) <= 7) {
+                held.current.clear();
+                setCleared(true);
+                finishTimer.current = window.setTimeout(onGameComplete, 550);
+            }
+        }, 240);
+    }, [onGameComplete]);
+
     useEffect(() => {
-        const updateStepSize = () => {
-            if (window.innerWidth > 1000) {
-                setStepSize(0.5);
-            } else {
-                setStepSize(1);
+        const resetKeys = () => held.current.clear();
+        const keyDown = (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.key === "Escape" && opening) {
+                onGameComplete();
+            } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                held.current.add(event.key);
+            } else if ((event.key === "ArrowUp" || event.key === " ") &&
+                       !event.target.closest?.("button, a, input, textarea, select, [contenteditable]")) {
+                event.preventDefault();
+                if (!event.repeat) jump();
             }
         };
+        const keyUp = (event) => held.current.delete(event.key);
+        window.addEventListener("keydown", keyDown);
+        window.addEventListener("keyup", keyUp);
+        window.addEventListener("blur", resetKeys);
 
-        window.addEventListener("resize", updateStepSize);
-        updateStepSize();
-        return () => window.removeEventListener("resize", updateStepSize);
-    }, []);
-
-    // player movement
-    useEffect(() => {
-        const handleKeyDown = (event) => {
-            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                keys.current[event.key] = true;
-
-                if (!moveInterval.current) {
-                    moveInterval.current = setInterval(() => {
-                        setMarioPosition((prev) => {
-                            if (keys.current["ArrowRight"]) {
-                                return Math.min(prev + stepSize, 90);
-                            } else if (keys.current["ArrowLeft"]) {
-                                return Math.max(prev - stepSize, 5);
-                            }
-                            return prev;
-                        });
-                    }, 16);
-                }
+        let frame;
+        let previousTime;
+        const tick = (time) => {
+            const direction = Number(held.current.has("ArrowRight")) - Number(held.current.has("ArrowLeft"));
+            if (direction && previousTime !== undefined && !finishTimer.current) {
+                const elapsed = Math.min(time - previousTime, 32);
+                const next = Math.max(6, Math.min(94, currentPosition.current + direction * elapsed * 0.045));
+                currentPosition.current = next;
+                setPosition(next);
             }
+            previousTime = time;
+            frame = requestAnimationFrame(tick);
         };
-        const handleKeyUp = (event) => {
-            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                keys.current[event.key] = false;
-
-                if (!keys.current["ArrowRight"] && !keys.current["ArrowLeft"]) {
-                    clearInterval(moveInterval.current);
-                    moveInterval.current = null;
-                }
-            }
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-        window.addEventListener("keyup", handleKeyUp);
+        frame = requestAnimationFrame(tick);
 
         return () => {
-            window.removeEventListener("keydown", handleKeyDown);
-            window.removeEventListener("keyup", handleKeyUp);
-            clearInterval(moveInterval.current);
+            window.removeEventListener("keydown", keyDown);
+            window.removeEventListener("keyup", keyUp);
+            window.removeEventListener("blur", resetKeys);
+            cancelAnimationFrame(frame);
+            window.clearTimeout(jumpTimer.current);
+            window.clearTimeout(finishTimer.current);
         };
-    }, [stepSize]);
+    }, [jump, onGameComplete, opening]);
 
-    useEffect(() => {
-        let animationId;
-        let lastUpdateTime = performance.now();
-
-        const move = (time) => {
-            const delta = time - lastUpdateTime;
-
-            if (delta > 16) {
-                setMarioPosition((prev) => {
-                    if (keys.current["ArrowRight"]) {
-                        return Math.min(prev + stepSize, 90);
-                    } else if (keys.current["ArrowLeft"]) {
-                        return Math.max(prev - stepSize, 5);
-                    }
-                    return prev;
-                });
-                lastUpdateTime = time;
-            }
-
-            animationId = requestAnimationFrame(move);
-        };
-
-        animationId = requestAnimationFrame(move);
-        return () => cancelAnimationFrame(animationId);
-    }, [stepSize]);
-
-
-    // player jump, collision with box
-    useEffect(() => {
-        const handleJump = (event) => {
-            if ((event.key === " " || event.key === "ArrowUp") && !jumping) {
-                setJumping(true);
-                setTimeout(() => {
-                    setJumping(false);
-
-                    // check for collision with box
-                    if (gameContainerRef.current) {
-                        const boxElement = gameContainerRef.current.querySelector(".mystery-box");
-                        const marioElement = gameContainerRef.current.querySelector(".mario");
-
-                        if (boxElement && marioElement) {
-                            // center positions
-                            const boxRect = boxElement.getBoundingClientRect();
-                            const marioRect = marioElement.getBoundingClientRect();
-
-                            const marioCenter = marioRect.left + marioRect.width / 2;
-                            const boxCenter = boxRect.left + boxRect.width / 2;
-                            const collisionThreshold = boxRect.width * 0.6;
-
-                            if (Math.abs(marioCenter - boxCenter) <= collisionThreshold) {
-                                setBoxJumping(true);
-
-                                // await 1s before change content
-                                setTimeout(() => {
-                                    setBoxJumping(false);
-                                    onGameComplete();
-                                }, 1300);
-                            }
-                        }
-                    }
-                }, 200);
-            }
-        };
-
-        window.addEventListener("keydown", handleJump);
-        return () => window.removeEventListener("keydown", handleJump);
-    }, [jumping, onGameComplete]);
-
-    const simulateKey = (key, pressed) => {
-        keys.current[key] = pressed;
-    };
+    const moveButton = (key, label, glyph) => (
+        <button type="button" aria-label={label}
+                onPointerDown={(event) => {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    held.current.add(key);
+                }}
+                onLostPointerCapture={() => held.current.delete(key)}
+                onClick={(event) => {
+                    if (event.detail !== 0 || finishTimer.current) return;
+                    const next = Math.max(6, Math.min(94, currentPosition.current + (key === "ArrowLeft" ? -5 : 5)));
+                    currentPosition.current = next;
+                    setPosition(next);
+                }}>
+            <span aria-hidden="true">{glyph}</span>
+        </button>
+    );
 
     return (
-        <div className="cover-game">
-            <div className="skip-btn">
-                <button onClick={onGameComplete}>Back to projects</button>
-            </div>
-            <div className="game-hint">
-                <p>Use ← → to move, ↑ or space to jump</p>
-            </div>
-            <div className="mobile-controls">
-                <button aria-label="Move left"
-                    onTouchStart={() => {
-                        simulateKey("ArrowLeft", true);
-                    }}
-                    onTouchEnd={(e) => {
-                        simulateKey("ArrowLeft", false);
-                    }}
-                    onMouseDown={() => simulateKey("ArrowLeft", true)}
-                    onMouseUp={() => simulateKey("ArrowLeft", false)}
-                    onMouseLeave={() => simulateKey("ArrowLeft", false)}
-                    onTouchCancel={() => simulateKey("ArrowLeft", false)}
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#125659"
-                         className="bi bi-caret-left-fill" viewBox="0 0 16 16">
-                        <path
-                            d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
-                    </svg>
-                </button>
-                <button aria-label="Jump" className="up-btn"
-                        onTouchStart={(e) => {
-                            const evt = new KeyboardEvent("keydown", {key: "ArrowUp"});
-                            window.dispatchEvent(evt);
-                        }}
-                        onClick={() => {
-                            const evt = new KeyboardEvent("keydown", {key: "ArrowUp"});
-                            window.dispatchEvent(evt);
-                        }}
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#125659"
-                         className="bi bi-caret-up-fill" viewBox="0 0 16 16">
-                        <path
-                            d="m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z"/>
-                    </svg>
-                </button>
-                <button aria-label="Move right"
-                    onTouchStart={() => {
-                        simulateKey("ArrowRight", true);
-                    }}
-                    onTouchEnd={(e) => {
-                        simulateKey("ArrowRight", false);
-                    }}
-                    onMouseDown={() => simulateKey("ArrowRight", true)}
-                    onMouseUp={() => simulateKey("ArrowRight", false)}
-                    onMouseLeave={() => simulateKey("ArrowRight", false)}
-                    onTouchCancel={() => simulateKey("ArrowRight", false)}
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#125659"
-                         className="bi bi-caret-right-fill" viewBox="0 0 16 16">
-                        <path
-                            d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
-                    </svg>
+        <section className="cover-game site-shell" aria-labelledby="cover-game-title">
+            <div className="cover-game-heading">
+                <div>
+                    <h1 id="cover-game-title">{opening ? "Welcome to LingX.dev" : "Mini platformer"}</h1>
+                    <p>Jump under the mystery box{opening ? " to enter the site." : " to finish."}</p>
+                </div>
+                <button className="portfolio-button filled" type="button" onClick={onGameComplete}>
+                    {opening ? "Skip to website" : "Back to projects"}
                 </button>
             </div>
-            <div className="game-container" ref={gameContainerRef}>
-                <div className={`mystery-box ${boxJumping ? "box-jump" : ""}`}></div>
-                <div
-                    className={`mario ${jumping ? "jump" : ""}`}
-                    style={{
-                        left: `${marioPosition}%`,
-                        bottom: jumping ? "5vh" : `${groundLevel}vh`,
-                    }}
-                ></div>
+            <div className="cover-stage" aria-hidden="true">
+                <div className={`mystery-box ${cleared ? "box-jump" : ""}`}/>
+                <div className={`cover-player ${jumping ? "jump" : ""}`} style={{left: `${position}%`}}/>
             </div>
-        </div>
+            <div className="cover-game-controls">
+                <p role="status">{cleared ? "Mystery box hit!" : "Use ← → to move and ↑ or Space to jump."}</p>
+                <div className="cover-direction-buttons" aria-label="Game controls" role="group">
+                    {moveButton("ArrowLeft", "Move left", "←")}
+                    <button type="button" aria-label="Jump" onClick={jump}><span aria-hidden="true">↑</span></button>
+                    {moveButton("ArrowRight", "Move right", "→")}
+                </div>
+            </div>
+        </section>
     );
-};
-
-export default CoverGame;
+}

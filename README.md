@@ -9,7 +9,7 @@ My software engineering portfolio, with case studies in full-stack development a
 - **[Projects](https://clxiu.github.io/MyWeb/#projects)** — Case studies for [Real-Time Hand Gesture Recognition](https://clxiu.github.io/MyWeb/projects/hand-gesture-recognition/), [Trust Indicator](https://clxiu.github.io/MyWeb/projects/trust-indicator/), and [ProCoder](https://clxiu.github.io/MyWeb/projects/procoder/). The ProCoder page includes a video demo.
 - **[Background](https://clxiu.github.io/MyWeb/background/)** — Work experience and education.
 - **[Weather room](https://clxiu.github.io/MyWeb/#weather)** — Search for a city to see its current weather in the 3D scene, or try simulated conditions.
-- **[Mini platformer](https://clxiu.github.io/MyWeb/game/)** — Play the original portfolio intro as a standalone game.
+- **[Mini platformer](https://clxiu.github.io/MyWeb/game/)** — Play the skippable opening game again as a standalone game.
 
 The site adapts to mobile layouts and remembers your light or dark theme preference.
 

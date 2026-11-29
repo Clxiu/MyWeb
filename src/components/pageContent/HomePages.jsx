@@ -62,7 +62,7 @@ export default function HomePages() {
                     <article className="portfolio-card">
                         <p className="eyebrow">React · CSS</p>
                         <h3>Mini platformer</h3>
-                        <p>Move and jump to hit the mystery box in the original portfolio intro.</p>
+                        <p>Replay the opening game and jump to hit the mystery box.</p>
                         <Link className="portfolio-button" to="/game">Play mini game</Link>
                     </article>
                 </div>

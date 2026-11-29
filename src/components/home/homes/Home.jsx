@@ -6,7 +6,7 @@ export default function Home() {
         <section className="portfolio-hero" aria-labelledby="hero-title">
             <div className="hero-copy">
                 <p className="eyebrow">Software Developer</p>
-                <h1 id="hero-title">Lingxiu Cai<span>.</span></h1>
+                <h1 id="hero-title" tabIndex={-1}>Lingxiu Cai<span>.</span></h1>
                 <p className="hero-description">
                     I build full-stack web applications and explore what machine learning and computer vision can do.
                 </p>

@@ -1,4 +1,4 @@
-import React, {lazy, Suspense, useEffect, useState} from "react";
+import React, {lazy, Suspense, useCallback, useEffect, useState} from "react";
 import {BrowserRouter, Link, Route, Routes, useLocation, useNavigate} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -44,7 +44,7 @@ export default function App() {
             <main id="main-content" tabIndex={-1}>
                 <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
-                        <Route index element={<HomePages/>}/>
+                        <Route index element={<HomeEntry/>}/>
                         <Route path="background" element={<BackgroundPages darkMode={darkMode}/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="game" element={<GamePage/>}/>
@@ -56,7 +56,31 @@ export default function App() {
     );
 }
 
+const INTRO_DELAY = 60 * 60 * 1000;
+
+function HomeEntry() {
+    const {hash} = useLocation();
+    const [showOpening, setShowOpening] = useState(() => {
+        const visitedAt = Number(localStorage.getItem("gameCompletedTimestamp"));
+        return !visitedAt || Date.now() - visitedAt >= INTRO_DELAY;
+    });
+    const [focusHome, setFocusHome] = useState(false);
+
+    const enterSite = useCallback(() => {
+        localStorage.setItem("gameCompletedTimestamp", String(Date.now()));
+        setShowOpening(false);
+        setFocusHome(true);
+    }, []);
+
+    useEffect(() => {
+        if (focusHome) document.getElementById("hero-title")?.focus({preventScroll: true});
+    }, [focusHome]);
+
+    return showOpening && !hash ? <CoverGame opening onGameComplete={enterSite}/> : <HomePages/>;
+}
+
 function GamePage() {
     const navigate = useNavigate();
-    return <CoverGame onGameComplete={() => navigate("/#projects")}/>;
+    const returnToProjects = useCallback(() => navigate("/#projects"), [navigate]);
+    return <CoverGame onGameComplete={returnToProjects}/>;
 }

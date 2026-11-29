@@ -82,10 +82,28 @@ const Timeline = ({darkMode}) => {
                         <h3>Topsort</h3>
                         <a className="text-link" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">See experience on LinkedIn</a>
                     </article>
-                    <article className="portfolio-card">
-                        <p className="eyebrow">2020 ? Virtual internship</p>
-                        <h3>Deloitte</h3>
-                        <p>Analysed New Zealand Twitter posts about COVID-19 to identify common themes and understand public sentiment.</p>
+                    <article className="portfolio-card work-experience-card">
+                        <p className="eyebrow">Psyquility ? Contract</p>
+                        <h3>Software Developer</h3>
+                        <p>Jul?Oct 2025 ? Canberra, Australia ? Hybrid</p>
+                        <p>Psyquility builds a neuro-inclusive well-being toolkit for focus, motivation, and emotion regulation.</p>
+                        <ul>
+                            <li>Built accessible React and TypeScript dashboards for individuals and organisations to track weekly emotion and engagement trends.</li>
+                            <li>Developed .NET and FastAPI services for time zone-aware weekly reporting and recursive queries across departments.</li>
+                            <li>Designed visualisations for technical and non-technical users, wrote internal documentation, and maintained GitHub Actions workflows for build, test, and deployment.</li>
+                        </ul>
+                        <a className="text-link" href="https://www.linkedin.com/company/98774984/">Psyquility on LinkedIn</a>
+                    </article>
+                    <article className="portfolio-card work-experience-card">
+                        <p className="eyebrow">Deloitte ? Internship</p>
+                        <h3>Auckland Virtual Internship Project Consultant</h3>
+                        <p>Jul 2020 ? Auckland, New Zealand</p>
+                        <p>Analysed New Zealand COVID-19 tweets to identify major themes and summarise public sentiment for the client.</p>
+                        <ul>
+                            <li>Cleaned and validated tweet data using tokenisation, stop-word removal, lemmatisation, and frequency checks.</li>
+                            <li>Used TF-IDF and LDA to identify topics, then applied lexicon-based sentiment analysis by theme.</li>
+                            <li>Visualised topic and sentiment distributions and delivered a brief with findings, assumptions, and messaging recommendations.</li>
+                        </ul>
                     </article>
                 </div>
             </section>
