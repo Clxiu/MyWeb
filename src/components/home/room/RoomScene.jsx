@@ -21,9 +21,8 @@ import MistEffect from "./MistEffect";
 import WindEffect from "./WindEffect";
 
 const RoomScene = ({weather}) => {
-    console.log("Current Weather:", weather);
     return (
-        <Canvas gl={{localClippingEnabled: true}} shadows camera={{position: [150, 60, 230], fov: 55}}>
+        <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} gl={{localClippingEnabled: true}} shadows camera={{position: [150, 60, 230], fov: 55}}>
             <ambientLight intensity={1.5}/>
             <directionalLight position={[10, 20, 10]} intensity={2} castShadow color="#ffffff"/>
 
@@ -78,7 +77,7 @@ const RoomScene = ({weather}) => {
             {weather === "thunderstorm" && <ThunderEffect/>}
             {weather === "mist" && <MistEffect/>}
             {weather === "wind" && <WindEffect/>}
-            <OrbitControls/>
+            <OrbitControls enableZoom={false}/>
         </Canvas>
     );
 };

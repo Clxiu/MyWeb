@@ -119,7 +119,6 @@ const CoverGame = ({onGameComplete}) => {
                             const collisionThreshold = boxRect.width * 0.6;
 
                             if (Math.abs(marioCenter - boxCenter) <= collisionThreshold) {
-                                console.log("Collision detected! Box should jump.");
                                 setBoxJumping(true);
 
                                 // await 1s before change content
@@ -145,14 +144,14 @@ const CoverGame = ({onGameComplete}) => {
     return (
         <div className="cover-game">
             <div className="skip-btn">
-                <button onClick={onGameComplete}>SKIP</button>
+                <button onClick={onGameComplete}>Back to projects</button>
             </div>
             <div className="game-hint">
                 <p>Use ← → to move, ↑ or space to jump</p>
             </div>
             <div className="mobile-controls">
-                <button
-                    onTouchStart={(e) => {
+                <button aria-label="Move left"
+                    onTouchStart={() => {
                         simulateKey("ArrowLeft", true);
                     }}
                     onTouchEnd={(e) => {
@@ -160,6 +159,8 @@ const CoverGame = ({onGameComplete}) => {
                     }}
                     onMouseDown={() => simulateKey("ArrowLeft", true)}
                     onMouseUp={() => simulateKey("ArrowLeft", false)}
+                    onMouseLeave={() => simulateKey("ArrowLeft", false)}
+                    onTouchCancel={() => simulateKey("ArrowLeft", false)}
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#125659"
                          className="bi bi-caret-left-fill" viewBox="0 0 16 16">
@@ -167,7 +168,7 @@ const CoverGame = ({onGameComplete}) => {
                             d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
                     </svg>
                 </button>
-                <button className="up-btn"
+                <button aria-label="Jump" className="up-btn"
                         onTouchStart={(e) => {
                             const evt = new KeyboardEvent("keydown", {key: "ArrowUp"});
                             window.dispatchEvent(evt);
@@ -183,8 +184,8 @@ const CoverGame = ({onGameComplete}) => {
                             d="m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z"/>
                     </svg>
                 </button>
-                <button
-                    onTouchStart={(e) => {
+                <button aria-label="Move right"
+                    onTouchStart={() => {
                         simulateKey("ArrowRight", true);
                     }}
                     onTouchEnd={(e) => {
@@ -192,6 +193,8 @@ const CoverGame = ({onGameComplete}) => {
                     }}
                     onMouseDown={() => simulateKey("ArrowRight", true)}
                     onMouseUp={() => simulateKey("ArrowRight", false)}
+                    onMouseLeave={() => simulateKey("ArrowRight", false)}
+                    onTouchCancel={() => simulateKey("ArrowRight", false)}
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#125659"
                          className="bi bi-caret-right-fill" viewBox="0 0 16 16">

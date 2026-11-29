@@ -1,16 +1,4 @@
-body {
-    background-color: #ffffff;
-    color: #000000;
-    transition: background-color 0.3s, color 0.3s;
-    font-family: 'Roboto Slab', serif;
-}
-
-body.dark-mode {
-    background-color: #121212;
-    color: #ffffff;
-}
-
-.game-container {
+.timeline-page {
     width: 100%;
     max-width: 1200px;
     min-height: 100vh;

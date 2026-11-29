@@ -1,61 +1,60 @@
-import React, {useEffect, useState} from "react";
-import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
-
+import React, {lazy, Suspense, useEffect, useState} from "react";
+import {BrowserRouter, Link, Route, Routes, useLocation, useNavigate} from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
 import Header from "./components/home/header/Header";
 import HomePages from "./components/pageContent/HomePages";
-import CoverGame from "./components/home/coverGame/CoverGame";
-import BackgroundPages from "./components/pageContent/BackgroundPages";
 
-const App = () => {
-    const [darkMode, setDarkMode] = useState(
-        localStorage.getItem("theme") === "dark"
-    );
-    const [gameCompleted, setGameCompleted] = useState(false);
+const BackgroundPages = lazy(() => import("./components/pageContent/BackgroundPages"));
+const CoverGame = lazy(() => import("./components/home/coverGame/CoverGame"));
 
-    // check localStorage only when user open/refresh the page
+function ScrollToPage() {
+    const {pathname, hash} = useLocation();
+
     useEffect(() => {
-        // gameCompleted in localStorage
-        const storedGameCompleted = localStorage.getItem("gameCompleted") === "true";
-        const storedTimestamp = localStorage.getItem("gameCompletedTimestamp");
-
-        if (storedGameCompleted && storedTimestamp) {
-            const currentTime = Date.now();
-            const timePassed = currentTime - parseInt(storedTimestamp, 10);
-
-            if (timePassed < 60 * 60 * 1000) {
-                // less than 1 hr
-                setGameCompleted(true);
-            } else {
-                // clear localStorage after 1 hr
-                localStorage.removeItem("gameCompleted");
-                localStorage.removeItem("gameCompletedTimestamp");
-                setGameCompleted(false);
-            }
+        const target = hash && document.getElementById(hash.slice(1));
+        if (target) {
+            target.scrollIntoView();
+            target.focus({preventScroll: true});
+        } else {
+            window.scrollTo(0, 0);
         }
-    }, []);
-    const handleGameComplete = () => {
-        setGameCompleted(true);
-        localStorage.setItem("gameCompleted", "true");
-        localStorage.setItem("gameCompletedTimestamp", Date.now().toString());
-    };
+    }, [pathname, hash]);
+
+    return null;
+}
+
+export default function App() {
+    const [darkMode, setDarkMode] = useState(() => {
+        const saved = localStorage.getItem("theme");
+        return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    });
+
+    useEffect(() => {
+        document.body.classList.toggle("dark-mode", darkMode);
+        localStorage.setItem("theme", darkMode ? "dark" : "light");
+    }, [darkMode]);
 
     return (
-        <Router>
-            {gameCompleted ? (
-                <>
-                    <Header darkMode={darkMode} setDarkMode={setDarkMode}/>
+        <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
+            <a className="skip-link" href="#main-content">Skip to content</a>
+            <Header darkMode={darkMode} onToggleTheme={() => setDarkMode(mode => !mode)}/>
+            <ScrollToPage/>
+            <main id="main-content" tabIndex={-1}>
+                <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
-                        <Route path="/" element={<HomePages/>}/>
-                        <Route path="/background" element={<BackgroundPages darkMode={darkMode}/>}/>
+                        <Route index element={<HomePages/>}/>
+                        <Route path="background" element={<BackgroundPages darkMode={darkMode}/>}/>
+                        <Route path="game" element={<GamePage/>}/>
+                        <Route path="*" element={<div className="site-shell route-message"><h1>Page not found</h1><Link to="/">Back to home</Link></div>}/>
                     </Routes>
-                </>
-            ) : (
-                <CoverGame onGameComplete={handleGameComplete}/>
-            )}
-        </Router>
+                </Suspense>
+            </main>
+        </BrowserRouter>
     );
-};
+}
 
-export default App;
+function GamePage() {
+    const navigate = useNavigate();
+    return <CoverGame onGameComplete={() => navigate("/#projects")}/>;
+}

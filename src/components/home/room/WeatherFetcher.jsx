@@ -24,7 +24,7 @@ const WeatherFetcher = ({onWeatherChange}) => {
     const fetchWeather = async (targetCity) => {
         try {
             const res = await axios.get(
-                `https://api.openweathermap.org/data/2.5/weather?q=${targetCity}&appid=${API_KEY}&units=metric`
+                `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(targetCity)}&appid=${API_KEY}&units=metric`
             );
             const main = res.data.weather[0].main.toLowerCase();
             setWeatherData({
@@ -98,7 +98,7 @@ const WeatherFetcher = ({onWeatherChange}) => {
             <form className="weather-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
-                    placeholder="Enter city"
+                    aria-label="City" placeholder="Enter city"
                     value={inputCity}
                     onChange={(e) => setInputCity(e.target.value)}
                 />

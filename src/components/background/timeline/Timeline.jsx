@@ -28,41 +28,6 @@ const educationTimeline = [
     },
 ];
 
-const projectTimeline = [
-    {
-        id: 1,
-        title: "Project Consultant - Deloitte",
-        date: "2020",
-        description:
-            "Auckland Virtual Internship Project, working on a Covid-19 Twitter case study. The goal of this project was to identify the key themes of New Zealand’s Covid-19 related Twitter feed and help the client understand the general sentiment relating to these key topics.",
-        icon: "fas fa-briefcase",
-    },
-    {
-        id: 2,
-        title: "Team Lead - ProCoder",
-        date: "2022",
-        description:
-            "This project is about a tool for pro-learner and programming learners. Designed to allow users to upload custom programming questions, solve peers' challenges, and engage in discussions in a community connected to the questions.",
-        icon: "fas fa-users-cog",
-    },
-    {
-        id: 3,
-        title: "Full-Stack Developer - Trust Indicator Platform",
-        date: "2023",
-        description:
-            "This project is about a platform aimed at enhancing transparency in the digital media realm, focusing on Australian-themed content. Developed to address the growing concerns regarding the authenticity of images in the era of advanced editing techniques and widespread online distribution.",
-        icon: "fas fa-layer-group",
-    },
-    {
-        id: 4,
-        title: "Real-Time Hand Gesture Recognition",
-        date: "2024",
-        description:
-            "This project aimed to develop a real-time hand gesture recognition system that enables intuitive and efficient human-computer interaction. The system adopted a two-stage detector-classifier architecture to significantly reduce the computational load in non-gesture scenarios while maintaining high accuracy during gesture recognition.",
-        icon: "fas fa-hand-paper",
-    },
-];
-
 const TimelineItem = ({data, index}) => {
     const side = index % 2 === 0 ? "left" : "right";
 
@@ -105,7 +70,7 @@ const Timeline = ({darkMode}) => {
 
 
     return (
-        <div className="game-container">
+        <div className="timeline-page">
             <div className="game-header">
                 <h1>MY TIMELINE</h1>
             </div>
@@ -119,10 +84,10 @@ const Timeline = ({darkMode}) => {
             <footer className="game-footer">
                 <p>© 2025 All rights reserved.</p>
                 <div className="social-links">
-                    <a href="https://github.com/Clxiu" target="_blank" aria-label="GitHub">
+                    <a href="https://github.com/Clxiu" target="_blank" rel="noreferrer" aria-label="GitHub">
                         <i className="fab fa-github"></i>
                     </a>
-                    <a href="https://linkedin.com/in/lingxiu-cai-67a2291b3" target="_blank" aria-label="LinkedIn">
+                    <a href="https://linkedin.com/in/lingxiu-cai-67a2291b3" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                         <i className="fab fa-linkedin"></i>
                     </a>
                 </div>

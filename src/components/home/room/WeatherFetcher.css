@@ -1,22 +1,7 @@
 .weather-widget {
-    position: absolute;
-    bottom: 11vh;
-    right: 1.5vw;
-    width: 20vw;
-    min-width: 210px;
-    padding: min(1.5vw, 16px);
-    border-radius: 16px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    color: #000;
-    font-family: "Segoe UI", sans-serif;
-    background: rgba(106, 204, 199, 0.2);
-}
-
-/* Dark mode */
-body.dark-mode .weather-widget {
-    background: rgba(14, 67, 69, 0.2);
-    color: #fff;
+    min-width: 0;
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .weather-header h4 {
@@ -71,7 +56,7 @@ body.dark-mode .weather-form input {
 }
 
 .weather-form button {
-    background-color: #6accc7;
+    background-color: #14634f;
     color: white;
     border: none;
     border-radius: 8px;
@@ -89,7 +74,7 @@ body.dark-mode .weather-form input {
 }
 
 .dark-mode .weather-form button:hover {
-    background-color: #6accc7;
+    background-color: #14634f;
 }
 
 .weather-widget p {
@@ -107,7 +92,7 @@ body.dark-mode .weather-form input {
 }
 
 .weather-actions button {
-    background-color: #6accc7;
+    background-color: #14634f;
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -127,5 +112,5 @@ body.dark-mode .weather-form input {
 }
 
 .dark-mode .weather-actions button:hover {
-    background-color: #6accc7;
+    background-color: #14634f;
 }
