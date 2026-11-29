@@ -29,7 +29,7 @@ function ScrollToPage() {
 export default function App() {
     const [darkMode, setDarkMode] = useState(() => {
         const saved = localStorage.getItem("theme");
-        return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        return saved !== "light";
     });
 
     useEffect(() => {
@@ -46,7 +46,7 @@ export default function App() {
                 <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
                         <Route index element={<HomeEntry/>}/>
-                        <Route path="background" element={<BackgroundPages darkMode={darkMode}/>}/>
+                        <Route path="background" element={<BackgroundPages/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="trends" element={<TrendsPage/>}/>
                         <Route path="game" element={<GamePage/>}/>

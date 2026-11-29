@@ -7,7 +7,7 @@ export default function Header({darkMode, onToggleTheme}) {
         <header className="site-header">
             <div className="site-shell header-inner">
                 <Link className="site-brand" to="/">
-                    <span className="brand-mark" aria-hidden="true">L.</span>
+                    <span className="brand-mark" aria-hidden="true">&gt;_</span>
                     LingX.dev
                 </Link>
                 <nav aria-label="Main navigation">

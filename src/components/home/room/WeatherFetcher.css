@@ -1,116 +1,56 @@
 .weather-widget {
     min-width: 0;
-    background: var(--surface);
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    background: var(--surface-raised);
     color: var(--ink);
 }
 
 .weather-header h4 {
     margin: 0;
-    font-size: 1.1rem;
+    color: var(--ink);
+    font: 700 1.2rem var(--display-font);
 }
 
 .temp-icon {
     display: flex;
     align-items: center;
-    margin: 6px 0;
+    gap: .5rem;
+    margin: .5rem 0;
 }
 
-.temp-icon .icon {
-    font-size: 1.5rem;
-    margin-right: 8px;
-}
-
-.temp-icon .temp {
-    font-size: 1.3rem;
-    font-weight: bold;
-}
-
-.condition {
-    font-size: 0.9rem;
-    opacity: 0.85;
-    margin-top: 2px;
-}
+.temp-icon .icon { font-size: 1.5rem; }
+.temp-icon .temp { font: 600 1.5rem var(--mono-font); color: var(--accent); }
+.weather-widget .min-max { margin-bottom: .75rem; font-family: var(--mono-font); font-size: .875rem; }
 
 .weather-form {
     display: flex;
-    margin-top: 10px;
-    gap: 6px;
-    flex-wrap: nowrap;
+    gap: .45rem;
 }
 
 .weather-form input {
     flex: 1;
-    padding: 6px 8px;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    background-color: rgba(255, 255, 255, 0.7);
-    color: #333;
     min-width: 0;
+    padding: .5rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    background: var(--page);
+    color: var(--ink);
 }
 
-/* Dark mode input */
-body.dark-mode .weather-form input {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
+.weather-form button, .weather-actions button {
+    min-height: 2.75rem;
+    padding: .4rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    font-weight: 700;
+    background: var(--tint);
+    color: var(--accent);
 }
 
-.weather-form button {
-    background-color: #14634f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-weight: bold;
-    cursor: pointer;
+.weather-form button:hover, .weather-actions button:hover {
+    border-color: var(--accent);
 }
-
-.weather-form button:hover {
-    background-color: #0e4345;
-}
-
-.dark-mode .weather-form button {
-    background-color: #0e4345;
-}
-
-.dark-mode .weather-form button:hover {
-    background-color: #14634f;
-}
-
-.weather-widget p {
-    color: #000000;
-}
-
-.dark-mode .weather-widget p {
-    color: #ffffff;
-}
-
-.weather-actions {
-    display: flex;
-    justify-content: center;
-    margin-top: 8px;
-}
-
-.weather-actions button {
-    background-color: #14634f;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.weather-actions button:hover {
-    background-color: #0e4345;
-}
-
-.dark-mode .weather-actions button {
-    background-color: #0e4345;
-    color: #ffffff;
-}
-
-.dark-mode .weather-actions button:hover {
-    background-color: #14634f;
-}
+.weather-actions { margin-top: .6rem; }
+.weather-actions button { width: 100%; }

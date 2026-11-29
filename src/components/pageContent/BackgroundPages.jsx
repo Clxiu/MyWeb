@@ -1,10 +1,10 @@
 import React from "react"
 import Timeline from "../background/timeline/Timeline";
 
-const BackgroundPages = ({darkMode}) => {
+const BackgroundPages = () => {
     return (
         <>
-            <Timeline darkMode={darkMode}/>
+            <Timeline/>
         </>
     )
 }

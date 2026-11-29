@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import "./Timeline.css";
 
 const educationTimeline = [
@@ -28,11 +28,9 @@ const educationTimeline = [
     },
 ];
 
-const TimelineItem = ({data, index}) => {
-    const side = index % 2 === 0 ? "left" : "right";
-
+const TimelineItem = ({data}) => {
     return (
-        <div className={`timeline-item ${side}`}>
+        <div className="timeline-item">
             <div className="timeline-content">
                 <div className="timeline-date">{data.date}</div>
                 <h3>
@@ -42,7 +40,7 @@ const TimelineItem = ({data, index}) => {
                 {data.subtitle && <h4>{data.subtitle}</h4>}
                 <p>{data.description}</p>
                 {data.buttonText && (
-                    <a href={data.buttonLink} target="_blank" rel="noreferrer" className="pixel-button">
+                    <a href={data.buttonLink} target="_blank" rel="noreferrer" className="portfolio-button">
                         {data.buttonText}
                     </a>
                 )}
@@ -51,26 +49,9 @@ const TimelineItem = ({data, index}) => {
     );
 };
 
-const Timeline = ({darkMode}) => {
-    useEffect(() => {
-    // 切换 class
-    if (darkMode) {
-      document.documentElement.classList.add("dark-mode");
-    } else {
-      document.documentElement.classList.remove("dark-mode");
-    }
-
-    // 关键步骤：动态根据 CSS Variable 设置 body 背景色
-    const backgroundColor = getComputedStyle(document.documentElement)
-      .getPropertyValue("--background-color")
-      .trim(); // .trim()防止空格问题
-
-    document.body.style.backgroundColor = backgroundColor;
-  }, [darkMode]);
-
-
+const Timeline = () => {
     return (
-        <div className="timeline-page">
+        <div className="timeline-page site-shell">
             <div className="game-header">
                 <h1>Background</h1>
             </div>
@@ -109,8 +90,8 @@ const Timeline = ({darkMode}) => {
             </section>
             <h2 className="education-heading" id="education-title">Education</h2>
             <section className="timeline" aria-labelledby="education-title">
-                {educationTimeline.map((item, idx) => (
-                    <TimelineItem key={item.id} data={item} index={idx}/>
+                {educationTimeline.map((item) => (
+                    <TimelineItem key={item.id} data={item}/>
                 ))}
             </section>
 
