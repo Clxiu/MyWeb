@@ -35,7 +35,9 @@
                 "title": "What I evaluated",
                 "text": "I compared YOLOv8, MediaPipe and an energy-based detector, then measured frame-processing time and CPU use on static and dynamic gestures. The energy-based detector was the most resource-efficient option in those tests."
             }
-        ]
+        ],
+        "source": "https://github.com/FangxuZhao/8536-GroupProject",
+        "technologyContext": "ANU COMP8536 group project"
     },
     {
         "year": "2023–2024",

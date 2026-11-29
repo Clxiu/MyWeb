@@ -1,0 +1,45 @@
+#gesture-demo { scroll-margin-top: 8rem; }
+.gesture-demo > p { max-width: 68ch; }
+.gesture-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+}
+.gesture-stage {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background:
+        linear-gradient(var(--grid-fine) 1px, transparent 1px) center / 1.5rem 1.5rem,
+        linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px) center / 1.5rem 1.5rem,
+        radial-gradient(ellipse, var(--glow), transparent 74%),
+        var(--surface);
+}
+.gesture-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scaleX(-1);
+}
+.gesture-sample-track { position: absolute; inset: 0; }
+.gesture-sample-track span {
+    position: absolute;
+    width: .85rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 1rem var(--glow);
+    transform: translate(-50%, -50%);
+}
+.gesture-result strong { font: 700 clamp(1.35rem, 3vw, 2rem) var(--display-font); }
+.gesture-result .eyebrow { margin-bottom: .35rem; }
+.gesture-result p:last-child { margin: .25rem 0 0; }
+.gesture-controls { gap: .9rem; }
+.gesture-controls .portfolio-button, .gesture-controls p { margin: 0; }
+.gesture-controls > p { font-size: .95rem; }
+@media (max-width: 740px) { .gesture-grid { grid-template-columns: 1fr; } }
