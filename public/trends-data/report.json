@@ -1,0 +1,459 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T11:44:37+00:00",
+  "current_start": "2026-11-22T11:44:37+00:00",
+  "previous_start": "2026-11-15T11:44:37+00:00",
+  "current_count": 83,
+  "previous_count": 92,
+  "coverage": [
+    {
+      "source": "Hacker News",
+      "included": true,
+      "previous": 95,
+      "current": 91,
+      "capped": true,
+      "errors": []
+    },
+    {
+      "source": "GDELT",
+      "included": false,
+      "previous": 37,
+      "current": 0,
+      "capped": true,
+      "errors": [
+        "current: HTTP 429"
+      ]
+    }
+  ],
+  "trending_words": [
+    {
+      "term": "internet",
+      "current": 3,
+      "previous": 0,
+      "rate_change_pp": 3.61,
+      "score": 0.050107,
+      "examples": [
+        {
+          "title": "Quit Internet Videos Before AI Perfects Them",
+          "url": "https://nomagicpill.substack.com/p/quit-internet-videos-before-ai-perfects"
+        },
+        {
+          "title": "New York bans AI toys, including those using internet to talk to children",
+          "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys"
+        },
+        {
+          "title": "Has AI just cracked Internet encryption (Nature essay)",
+          "url": "https://www.nature.com/articles/d41586-026-03875-6"
+        }
+      ]
+    },
+    {
+      "term": "money",
+      "current": 3,
+      "previous": 0,
+      "rate_change_pp": 3.61,
+      "score": 0.050107,
+      "examples": [
+        {
+          "title": "Marginalia Search, Money, C++, Rust, AI, Stuff",
+          "url": "https://www.marginalia.nu/log/a_141_marginalia_update"
+        },
+        {
+          "title": "How can people make money as AI replaces intellectual jobs?",
+          "url": "https://news.ycombinator.com/item?id=50651911"
+        },
+        {
+          "title": "Dungeons and Dragons maker will pass AI settlement money to authors",
+          "url": "https://www.seattletimes.com/business/dungeons-dragons-maker-will-pass-ai-settlement-money-to-authors"
+        }
+      ]
+    },
+    {
+      "term": "research",
+      "current": 3,
+      "previous": 0,
+      "rate_change_pp": 3.61,
+      "score": 0.050107,
+      "examples": [
+        {
+          "title": "Incognide, the AI-native IDE for research and development, reaches 500 gh stars",
+          "url": "https://github.com/NPC-Worldwide/incognide"
+        },
+        {
+          "title": "AI is massively speeding up AI research",
+          "url": "https://linch.substack.com/p/ai-is-already-massively-speeding"
+        },
+        {
+          "title": "New research suggests AI bubble bursting and to expect major market collapse",
+          "url": "https://www.london.edu/think/ai-bubble-about-to-burst"
+        }
+      ]
+    },
+    {
+      "term": "takes",
+      "current": 3,
+      "previous": 0,
+      "rate_change_pp": 3.61,
+      "score": 0.050107,
+      "examples": [
+        {
+          "title": "Dario Amodei suggests video games could pacify the masses after AI takes jobs",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1039745/dario-amodei-video-games-ai-joblessness"
+        },
+        {
+          "title": "What It Takes to Let AI Agents Work While You Walk Away",
+          "url": "https://ivankahl.com/blog/what-it-takes-to-let-ai-agents-work-while-you-walk-away"
+        },
+        {
+          "title": "If AI takes every job who will buy things?",
+          "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things"
+        }
+      ]
+    },
+    {
+      "term": "york",
+      "current": 3,
+      "previous": 0,
+      "rate_change_pp": 3.61,
+      "score": 0.050107,
+      "examples": [
+        {
+          "title": "New York Ban AI Chatbot Toys for 5 Years",
+          "url": "https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot"
+        },
+        {
+          "title": "New York bans AI toys, including those using internet to talk to children",
+          "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys"
+        },
+        {
+          "title": "The New York Times warns photographers not to update Photoshop over AI features",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features"
+        }
+      ]
+    },
+    {
+      "term": "bubble",
+      "current": 3,
+      "previous": 1,
+      "rate_change_pp": 2.53,
+      "score": 0.035039,
+      "examples": [
+        {
+          "title": "Buckle Up the AI Bubble Is Popping",
+          "url": "https://mathbabe.org/2026/11/23/buckle-up-the-ai-bubble-is-popping"
+        },
+        {
+          "title": "The AI bubble hasn't burst, but it has significantly deflated",
+          "url": "https://www.rnz.co.nz/news/world/2757034/the-ai-bubble-hasn-t-burst-but-it-has-significantly-deflated"
+        },
+        {
+          "title": "New research suggests AI bubble bursting and to expect major market collapse",
+          "url": "https://www.london.edu/think/ai-bubble-about-to-burst"
+        }
+      ]
+    },
+    {
+      "term": "features",
+      "current": 3,
+      "previous": 1,
+      "rate_change_pp": 2.53,
+      "score": 0.035039,
+      "examples": [
+        {
+          "title": "Show HN: Keeping faces and features consistent across 24 AI-driven comic pages",
+          "url": "https://joonoo.art/create-comic"
+        },
+        {
+          "title": "The New York Times warns photographers not to update Photoshop over AI features",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features"
+        },
+        {
+          "title": "LA schools block Google's AI features, consider dropping tech giant's products",
+          "url": "https://apnews.com/article/google-artificial-intelligence-schools-search-engine-lausd-762a613b11bd316384430112cc223ed1"
+        }
+      ]
+    },
+    {
+      "term": "bans",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Tidal bans AI-generated music",
+          "url": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-1236956924"
+        },
+        {
+          "title": "New York bans AI toys, including those using internet to talk to children",
+          "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys"
+        }
+      ]
+    },
+    {
+      "term": "character",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Character.ai to auction off users' IP addresses and chat histories",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
+        },
+        {
+          "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+          "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ"
+        }
+      ]
+    },
+    {
+      "term": "chat",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Character.ai to auction off users' IP addresses and chat histories",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
+        },
+        {
+          "title": "Group chat where your AI talks behind your back",
+          "url": "https://construct22.com/"
+        }
+      ]
+    },
+    {
+      "term": "comic",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Show HN: Keeping faces and features consistent across 24 AI-driven comic pages",
+          "url": "https://joonoo.art/create-comic"
+        },
+        {
+          "title": "Pan Cooke ( pancooke): \"A comic I wrote about AI art and what we risk to lose.\"",
+          "url": "https://substack.com/@pancooke/note/c-395539528"
+        }
+      ]
+    },
+    {
+      "term": "conversations",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Show HN: Carry – Save every AI conversations as Markdown, in a folder you Own",
+          "url": "https://carry.md/"
+        },
+        {
+          "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+          "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ"
+        }
+      ]
+    },
+    {
+      "term": "deepmind",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
+          "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant"
+        },
+        {
+          "title": "DeepMind chief says recent leap in AI capabilities is from self-improvement",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+        }
+      ]
+    },
+    {
+      "term": "end",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Gen AI will not end civilization",
+          "url": "https://robkohr.com/articles/no--gen-ai-will-not-end-civilization"
+        },
+        {
+          "title": "'AI' might be the end of our careers",
+          "url": "https://www.baldurbjarnason.com/2026/08-ai-might-be-the-end-of-our-careers"
+        }
+      ]
+    },
+    {
+      "term": "every",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Show HN: Carry – Save every AI conversations as Markdown, in a folder you Own",
+          "url": "https://carry.md/"
+        },
+        {
+          "title": "If AI takes every job who will buy things?",
+          "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things"
+        }
+      ]
+    },
+    {
+      "term": "fear",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Anthropic and OpenAI employees fear unreleased AI models too unsafe to release",
+          "url": "https://tech.yahoo.com/ai/claude/articles/scoop-anthropic-openai-employees-fear-104505580.html"
+        },
+        {
+          "title": "AI on brink of making online security useless, mathematicians fear",
+          "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8"
+        }
+      ]
+    },
+    {
+      "term": "get",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Linus Torvalds: \"Tell Your AI Companion to Get Its Act Together\"",
+          "url": "https://www.phoronix.com/news/Linus-Torvalds-EXT4-AI-Big"
+        },
+        {
+          "title": "Tell HN: Don't use AI to write your comments or they'll get automatically killed",
+          "url": "https://news.ycombinator.com/item?id=50685061"
+        }
+      ]
+    },
+    {
+      "term": "giant",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "AI leader at a tech giant: Our industry has stopped taking safety seriously",
+          "url": "https://www.theguardian.com/commentisfree/2026/nov/26/ai-leader-tech-giant-trust-safeguarding-privacy-profit"
+        },
+        {
+          "title": "LA schools block Google's AI features, consider dropping tech giant's products",
+          "url": "https://apnews.com/article/google-artificial-intelligence-schools-search-engine-lausd-762a613b11bd316384430112cc223ed1"
+        }
+      ]
+    },
+    {
+      "term": "happened",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "What Happened in Fall 2026: AI and P vs. NP",
+          "url": "https://cacm.acm.org/blogcacm/what-happened-in-fall-2026-ai-and-p-vs-np"
+        },
+        {
+          "title": "r/RedditEngin: We Let AI Approve PRs at Reddit. Here's What Happened",
+          "url": "https://www.reddit.com/r/RedditEng/comments/1y3wbkw/we_let_ai_approve_prs_at_reddit_heres_what"
+        }
+      ]
+    },
+    {
+      "term": "native",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 2.41,
+      "score": 0.026473,
+      "examples": [
+        {
+          "title": "Prospero: Bloat-free, native AI coding harness with ImGui",
+          "url": "https://github.com/skeeto/prospero"
+        },
+        {
+          "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
+          "url": "https://github.com/RiccardoSottini/AffrescoUI"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "855ff96753871c6e",
+      "label": "Ask HN: If you had no limitations what would you build in AI?",
+      "size": 3,
+      "first_seen": "2026-11-24T19:51:01+00:00",
+      "last_seen": "2026-11-25T16:02:31+00:00",
+      "sources": [
+        "news.ycombinator.com"
+      ],
+      "keywords": [
+        "ask hn",
+        "ask",
+        "hn"
+      ],
+      "evidence": [
+        {
+          "title": "Ask HN: If you had no limitations what would you build in AI?",
+          "date": "2026-11-25T15:29:23+00:00",
+          "links": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50643310",
+              "source": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50643310",
+              "source": "Hacker News discussion"
+            }
+          ]
+        },
+        {
+          "title": "Ask HN: Where is all the amazing AI-generated software?",
+          "date": "2026-11-25T16:02:31+00:00",
+          "links": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50643767",
+              "source": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50643767",
+              "source": "Hacker News discussion"
+            }
+          ]
+        },
+        {
+          "title": "Ask HN: Am I the only one whose AI hype is cooling down a lot?",
+          "date": "2026-11-24T19:51:01+00:00",
+          "links": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50633601",
+              "source": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50633601",
+              "source": "Hacker News discussion"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ export default function Header({darkMode, onToggleTheme}) {
                 </Link>
                 <nav aria-label="Main navigation">
                     <Link to="/#projects">Projects</Link>
+                    <NavLink to="/trends">Trends</NavLink>
                     <NavLink to="/background">Background</NavLink>
                     <Link to="/#contact">Contact</Link>
                 </nav>

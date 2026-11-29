@@ -39,7 +39,7 @@ jobs:
       - name: Add entry points for direct links
         run: |
           project_routes=$(node -p 'require("./src/components/pageContent/portfolioProjects.json").filter(project => project.slug).map(project => "projects/" + project.slug).join(" ")')
-          for route in background game $project_routes; do
+          for route in background game trends $project_routes; do
             mkdir -p "build/$route"
             cp build/index.html "build/$route/index.html"
           done

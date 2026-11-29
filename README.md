@@ -7,6 +7,7 @@ My software engineering portfolio, with case studies in full-stack development a
 ## Explore the site
 
 - **[Projects](https://clxiu.github.io/MyWeb/#projects)** — Case studies for [Real-Time Hand Gesture Recognition](https://clxiu.github.io/MyWeb/projects/hand-gesture-recognition/), [Trust Indicator](https://clxiu.github.io/MyWeb/projects/trust-indicator/), and [ProCoder](https://clxiu.github.io/MyWeb/projects/procoder/). The ProCoder page includes a video demo.
+- **[Weekly Trend Radar](https://clxiu.github.io/MyWeb/trends/)** ? A snapshot of rising AI terms, headline clusters, evidence links, and weekly term history.
 - **[Background](https://clxiu.github.io/MyWeb/background/)** — Work experience and education.
 - **[Weather room](https://clxiu.github.io/MyWeb/#weather)** — Search for a city to see its current weather in the 3D scene, or try simulated conditions.
 - **[Mini platformer](https://clxiu.github.io/MyWeb/game/)** — Play the skippable opening game again as a standalone game.
@@ -36,6 +37,16 @@ Open [http://localhost:3000](http://localhost:3000). To generate a production bu
 | [`public/assets/`](public/assets/) | Portfolio images and other static assets |
 
 Built with React, React Router, Bootstrap, Three.js, React Three Fiber and Drei. Live weather data comes from OpenWeatherMap.
+
+## Refresh the trend snapshot
+
+Generate a fresh report in the separate Weekly Trend Radar project. From this repository, run:
+
+```sh
+python scripts/sync-trends.py ../weekly-trend-radar/out
+```
+
+The script copies the public report and weekly history into `public/trends-data/`. Commit the updated data to publish it with the next site build.
 
 ## Deployment
 
