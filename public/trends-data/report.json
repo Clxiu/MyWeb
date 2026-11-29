@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T11:44:37+00:00",
-  "current_start": "2026-11-22T11:44:37+00:00",
-  "previous_start": "2026-11-15T11:44:37+00:00",
-  "current_count": 83,
-  "previous_count": 92,
+  "generated_at": "2026-11-29T12:04:36+00:00",
+  "current_start": "2026-11-22T12:04:36+00:00",
+  "previous_start": "2026-11-15T12:04:36+00:00",
+  "current_count": 102,
+  "previous_count": 142,
   "coverage": [
     {
       "source": "Hacker News",
@@ -12,17 +12,56 @@
       "previous": 95,
       "current": 91,
       "capped": true,
+      "comparison": true,
       "errors": []
     },
     {
       "source": "GDELT",
       "included": false,
-      "previous": 37,
+      "previous": 0,
       "current": 0,
-      "capped": true,
+      "capped": false,
+      "comparison": false,
       "errors": [
+        "previous: HTTP 429",
         "current: HTTP 429"
       ]
+    },
+    {
+      "source": "Ars Technica AI",
+      "included": true,
+      "previous": 10,
+      "current": 10,
+      "capped": true,
+      "comparison": false,
+      "errors": []
+    },
+    {
+      "source": "MIT News AI",
+      "included": true,
+      "previous": 10,
+      "current": 3,
+      "capped": false,
+      "comparison": true,
+      "errors": []
+    },
+    {
+      "source": "Hugging Face Blog",
+      "included": true,
+      "previous": 7,
+      "current": 8,
+      "capped": false,
+      "comparison": true,
+      "errors": []
+    },
+    {
+      "source": "OpenAI News",
+      "included": true,
+      "previous": 33,
+      "current": 8,
+      "capped": false,
+      "comparison": true,
+      "errors": []
     }
   ],
   "trending_words": [
@@ -30,8 +69,8 @@
       "term": "internet",
       "current": 3,
       "previous": 0,
-      "rate_change_pp": 3.61,
-      "score": 0.050107,
+      "rate_change_pp": 2.94,
+      "score": 0.040773,
       "examples": [
         {
           "title": "Quit Internet Videos Before AI Perfects Them",
@@ -51,8 +90,8 @@
       "term": "money",
       "current": 3,
       "previous": 0,
-      "rate_change_pp": 3.61,
-      "score": 0.050107,
+      "rate_change_pp": 2.94,
+      "score": 0.040773,
       "examples": [
         {
           "title": "Marginalia Search, Money, C++, Rust, AI, Stuff",
@@ -69,44 +108,23 @@
       ]
     },
     {
-      "term": "research",
+      "term": "users",
       "current": 3,
       "previous": 0,
-      "rate_change_pp": 3.61,
-      "score": 0.050107,
+      "rate_change_pp": 2.94,
+      "score": 0.040773,
       "examples": [
         {
-          "title": "Incognide, the AI-native IDE for research and development, reaches 500 gh stars",
-          "url": "https://github.com/NPC-Worldwide/incognide"
+          "title": "Agentic system personalizes physical controls to help users “DJ their art”",
+          "url": "https://news.mit.edu/2026/tangimap-agentic-system-personalizes-physical-controls-help-users-dj-their-art-1124"
         },
         {
-          "title": "AI is massively speeding up AI research",
-          "url": "https://linch.substack.com/p/ai-is-already-massively-speeding"
+          "title": "Character.ai to auction off users' IP addresses and chat histories",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
         },
         {
-          "title": "New research suggests AI bubble bursting and to expect major market collapse",
-          "url": "https://www.london.edu/think/ai-bubble-about-to-burst"
-        }
-      ]
-    },
-    {
-      "term": "takes",
-      "current": 3,
-      "previous": 0,
-      "rate_change_pp": 3.61,
-      "score": 0.050107,
-      "examples": [
-        {
-          "title": "Dario Amodei suggests video games could pacify the masses after AI takes jobs",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1039745/dario-amodei-video-games-ai-joblessness"
-        },
-        {
-          "title": "What It Takes to Let AI Agents Work While You Walk Away",
-          "url": "https://ivankahl.com/blog/what-it-takes-to-let-ai-agents-work-while-you-walk-away"
-        },
-        {
-          "title": "If AI takes every job who will buy things?",
-          "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things"
+          "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+          "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ"
         }
       ]
     },
@@ -114,8 +132,8 @@
       "term": "york",
       "current": 3,
       "previous": 0,
-      "rate_change_pp": 3.61,
-      "score": 0.050107,
+      "rate_change_pp": 2.94,
+      "score": 0.040773,
       "examples": [
         {
           "title": "New York Ban AI Chatbot Toys for 5 Years",
@@ -132,11 +150,36 @@
       ]
     },
     {
+      "term": "agents",
+      "current": 8,
+      "previous": 9,
+      "rate_change_pp": 1.51,
+      "score": 0.033071,
+      "examples": [
+        {
+          "title": "Sandboxing AI Coding Agents: Nono vs. Docker Sbx vs. Microsandbox vs. OpenShell",
+          "url": "https://kudelskisecurity.com/research/sandboxing-coding-agents"
+        },
+        {
+          "title": "How iFood scales coding agents across 15,000 repositories",
+          "url": "https://openai.com/business/customer-stories/ifood"
+        },
+        {
+          "title": "Compiling web applications into verified operations for AI agents",
+          "url": "https://protocolis.co/paper"
+        },
+        {
+          "title": "Where scientists draw the line on AI agents",
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+        }
+      ]
+    },
+    {
       "term": "bubble",
       "current": 3,
       "previous": 1,
-      "rate_change_pp": 2.53,
-      "score": 0.035039,
+      "rate_change_pp": 2.24,
+      "score": 0.031011,
       "examples": [
         {
           "title": "Buckle Up the AI Bubble Is Popping",
@@ -153,11 +196,32 @@
       ]
     },
     {
+      "term": "build",
+      "current": 3,
+      "previous": 1,
+      "rate_change_pp": 2.24,
+      "score": 0.031011,
+      "examples": [
+        {
+          "title": "How to build and maintain an agentic evaluation",
+          "url": "https://huggingface.co/blog/agentic-evals"
+        },
+        {
+          "title": "Ask HN: If you had no limitations what would you build in AI?",
+          "url": "https://news.ycombinator.com/item?id=50643310"
+        },
+        {
+          "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+          "url": "https://huggingface.co/blog/training-swarms"
+        }
+      ]
+    },
+    {
       "term": "features",
       "current": 3,
       "previous": 1,
-      "rate_change_pp": 2.53,
-      "score": 0.035039,
+      "rate_change_pp": 2.24,
+      "score": 0.031011,
       "examples": [
         {
           "title": "Show HN: Keeping faces and features consistent across 24 AI-driven comic pages",
@@ -174,11 +238,66 @@
       ]
     },
     {
+      "term": "takes",
+      "current": 3,
+      "previous": 1,
+      "rate_change_pp": 2.24,
+      "score": 0.031011,
+      "examples": [
+        {
+          "title": "Dario Amodei suggests video games could pacify the masses after AI takes jobs",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1039745/dario-amodei-video-games-ai-joblessness"
+        },
+        {
+          "title": "What It Takes to Let AI Agents Work While You Walk Away",
+          "url": "https://ivankahl.com/blog/what-it-takes-to-let-ai-agents-work-while-you-walk-away"
+        },
+        {
+          "title": "If AI takes every job who will buy things?",
+          "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things"
+        }
+      ]
+    },
+    {
+      "term": "across",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
+      "examples": [
+        {
+          "title": "How iFood scales coding agents across 15,000 repositories",
+          "url": "https://openai.com/business/customer-stories/ifood"
+        },
+        {
+          "title": "Show HN: Keeping faces and features consistent across 24 AI-driven comic pages",
+          "url": "https://joonoo.art/create-comic"
+        }
+      ]
+    },
+    {
+      "term": "art",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
+      "examples": [
+        {
+          "title": "Agentic system personalizes physical controls to help users “DJ their art”",
+          "url": "https://news.mit.edu/2026/tangimap-agentic-system-personalizes-physical-controls-help-users-dj-their-art-1124"
+        },
+        {
+          "title": "Pan Cooke ( pancooke): \"A comic I wrote about AI art and what we risk to lose.\"",
+          "url": "https://substack.com/@pancooke/note/c-395539528"
+        }
+      ]
+    },
+    {
       "term": "bans",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Tidal bans AI-generated music",
@@ -191,11 +310,28 @@
       ]
     },
     {
+      "term": "capabilities",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
+      "examples": [
+        {
+          "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
+        },
+        {
+          "title": "DeepMind chief says recent leap in AI capabilities is from self-improvement",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+        }
+      ]
+    },
+    {
       "term": "character",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Character.ai to auction off users' IP addresses and chat histories",
@@ -211,8 +347,8 @@
       "term": "chat",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Character.ai to auction off users' IP addresses and chat histories",
@@ -228,8 +364,8 @@
       "term": "comic",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Show HN: Keeping faces and features consistent across 24 AI-driven comic pages",
@@ -242,11 +378,28 @@
       ]
     },
     {
+      "term": "companies",
+      "current": 2,
+      "previous": 0,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
+      "examples": [
+        {
+          "title": "Richpanel helps companies automate 50% of support in 30 days",
+          "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support"
+        },
+        {
+          "title": "Top-cited AI scientists at four US companies compared",
+          "url": "https://topcitedscientists.com/figures/ai-at-four-us-companies"
+        }
+      ]
+    },
+    {
       "term": "conversations",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Show HN: Carry – Save every AI conversations as Markdown, in a folder you Own",
@@ -262,8 +415,8 @@
       "term": "deepmind",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
@@ -279,8 +432,8 @@
       "term": "end",
       "current": 2,
       "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
+      "rate_change_pp": 1.96,
+      "score": 0.021541,
       "examples": [
         {
           "title": "Gen AI will not end civilization",
@@ -291,111 +444,105 @@
           "url": "https://www.baldurbjarnason.com/2026/08-ai-might-be-the-end-of-our-careers"
         }
       ]
-    },
-    {
-      "term": "every",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "Show HN: Carry – Save every AI conversations as Markdown, in a folder you Own",
-          "url": "https://carry.md/"
-        },
-        {
-          "title": "If AI takes every job who will buy things?",
-          "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things"
-        }
-      ]
-    },
-    {
-      "term": "fear",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "Anthropic and OpenAI employees fear unreleased AI models too unsafe to release",
-          "url": "https://tech.yahoo.com/ai/claude/articles/scoop-anthropic-openai-employees-fear-104505580.html"
-        },
-        {
-          "title": "AI on brink of making online security useless, mathematicians fear",
-          "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8"
-        }
-      ]
-    },
-    {
-      "term": "get",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "Linus Torvalds: \"Tell Your AI Companion to Get Its Act Together\"",
-          "url": "https://www.phoronix.com/news/Linus-Torvalds-EXT4-AI-Big"
-        },
-        {
-          "title": "Tell HN: Don't use AI to write your comments or they'll get automatically killed",
-          "url": "https://news.ycombinator.com/item?id=50685061"
-        }
-      ]
-    },
-    {
-      "term": "giant",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "AI leader at a tech giant: Our industry has stopped taking safety seriously",
-          "url": "https://www.theguardian.com/commentisfree/2026/nov/26/ai-leader-tech-giant-trust-safeguarding-privacy-profit"
-        },
-        {
-          "title": "LA schools block Google's AI features, consider dropping tech giant's products",
-          "url": "https://apnews.com/article/google-artificial-intelligence-schools-search-engine-lausd-762a613b11bd316384430112cc223ed1"
-        }
-      ]
-    },
-    {
-      "term": "happened",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "What Happened in Fall 2026: AI and P vs. NP",
-          "url": "https://cacm.acm.org/blogcacm/what-happened-in-fall-2026-ai-and-p-vs-np"
-        },
-        {
-          "title": "r/RedditEngin: We Let AI Approve PRs at Reddit. Here's What Happened",
-          "url": "https://www.reddit.com/r/RedditEng/comments/1y3wbkw/we_let_ai_approve_prs_at_reddit_heres_what"
-        }
-      ]
-    },
-    {
-      "term": "native",
-      "current": 2,
-      "previous": 0,
-      "rate_change_pp": 2.41,
-      "score": 0.026473,
-      "examples": [
-        {
-          "title": "Prospero: Bloat-free, native AI coding harness with ImGui",
-          "url": "https://github.com/skeeto/prospero"
-        },
-        {
-          "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
-          "url": "https://github.com/RiccardoSottini/AffrescoUI"
-        }
-      ]
     }
   ],
   "topics": [
+    {
+      "id": "e92ad780424dae18",
+      "label": "Jensen Huang's Apology May Be the Only Correct Use of AI",
+      "size": 3,
+      "first_seen": "2026-11-23T15:46:18+00:00",
+      "last_seen": "2026-11-24T14:56:50+00:00",
+      "sources": [
+        "arstechnica.com",
+        "theatlantic.com"
+      ],
+      "keywords": [
+        "jensen huang",
+        "huang",
+        "jensen",
+        "nvidia"
+      ],
+      "evidence": [
+        {
+          "title": "Jensen Huang's Apology May Be the Only Correct Use of AI",
+          "date": "2026-11-23T20:33:07+00:00",
+          "links": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50618834",
+              "source": "Hacker News discussion"
+            },
+            {
+              "url": "https://www.theatlantic.com/newsletters/2026/11/jensen-huang-ai-apology-nvidia/689366",
+              "source": "Hacker News"
+            }
+          ]
+        },
+        {
+          "title": "Jensen Huang reinstated as Nvidia CEO, board chair",
+          "date": "2026-11-23T15:46:18+00:00",
+          "links": [
+            {
+              "url": "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
+              "source": "Ars Technica AI"
+            }
+          ]
+        },
+        {
+          "title": "How Trump and Silicon Valley forced Nvidia to take Jensen Huang back",
+          "date": "2026-11-24T14:56:50+00:00",
+          "links": [
+            {
+              "url": "https://arstechnica.com/tech-policy/2026/11/how-trump-and-silicon-valley-forced-nvidia-to-take-jensen-huang-back",
+              "source": "Ars Technica AI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8914c06692750e0f",
+      "label": "Tidal bans AI-generated music",
+      "size": 2,
+      "first_seen": "2026-11-24T16:12:38+00:00",
+      "last_seen": "2026-11-24T17:34:34+00:00",
+      "sources": [
+        "arstechnica.com",
+        "variety.com"
+      ],
+      "keywords": [
+        "ai-generated music",
+        "music",
+        "tidal",
+        "ai-generated"
+      ],
+      "evidence": [
+        {
+          "title": "Tidal bans AI-generated music",
+          "date": "2026-11-24T16:12:38+00:00",
+          "links": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50630309",
+              "source": "Hacker News discussion"
+            },
+            {
+              "url": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-1236956924",
+              "source": "Hacker News"
+            }
+          ]
+        },
+        {
+          "title": "Tidal announces ban on AI-generated music; 27 million tracks will be deleted",
+          "date": "2026-11-24T17:34:34+00:00",
+          "links": [
+            {
+              "url": "https://arstechnica.com/ai/2026/11/tidal-will-ban-fully-ai-generated-music-on-december-9",
+              "source": "Ars Technica AI"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "855ff96753871c6e",
       "label": "Ask HN: If you had no limitations what would you build in AI?",
@@ -455,5 +602,48 @@
         }
       ]
     }
-  ]
+  ],
+  "weekly_topic": {
+    "topic_id": "e92ad780424dae18",
+    "title": "Jensen Huang's Apology May Be the Only Correct Use of AI",
+    "summary": "This topic ranked first in the seven-day sample, with 3 distinct headlines across 2 publisher domains. Coverage in the cluster ran from 2026-11-23 to 2026-11-24 UTC. The headlines most often shared these terms: jensen huang, huang, jensen.",
+    "headline_count": 3,
+    "publisher_count": 2,
+    "evidence": [
+      {
+        "title": "Jensen Huang's Apology May Be the Only Correct Use of AI",
+        "date": "2026-11-23T20:33:07+00:00",
+        "links": [
+          {
+            "url": "https://news.ycombinator.com/item?id=50618834",
+            "source": "Hacker News discussion"
+          },
+          {
+            "url": "https://www.theatlantic.com/newsletters/2026/11/jensen-huang-ai-apology-nvidia/689366",
+            "source": "Hacker News"
+          }
+        ]
+      },
+      {
+        "title": "Jensen Huang reinstated as Nvidia CEO, board chair",
+        "date": "2026-11-23T15:46:18+00:00",
+        "links": [
+          {
+            "url": "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
+            "source": "Ars Technica AI"
+          }
+        ]
+      },
+      {
+        "title": "How Trump and Silicon Valley forced Nvidia to take Jensen Huang back",
+        "date": "2026-11-24T14:56:50+00:00",
+        "links": [
+          {
+            "url": "https://arstechnica.com/tech-policy/2026/11/how-trump-and-silicon-valley-forced-nvidia-to-take-jensen-huang-back",
+            "source": "Ars Technica AI"
+          }
+        ]
+      }
+    ]
+  }
 }

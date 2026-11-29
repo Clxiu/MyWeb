@@ -29,6 +29,18 @@ function SourceLink({url, children}) {
     return safe ? <a href={safe}>{children}</a> : <span>{children}</span>;
 }
 
+function HeadlineEvidence({items}) {
+    return (
+        <ul className="trend-evidence">
+            {items.map(item => (
+                <li key={item.title}>{item.title}<br/>
+                    {item.links.map(entry => <SourceLink key={entry.url + entry.source} url={entry.url}>{entry.source}</SourceLink>)}
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 function readJson(name, signal) {
     return fetch(`${dataPath}/${name}.json`, {signal}).then(response => {
         if (!response.ok) throw new Error("Trend data is unavailable");
@@ -108,6 +120,16 @@ export default function TrendsPage() {
             {failed && <p role="alert">The trend report could not be loaded. Try refreshing this page.</p>}
             {!data && !failed && <p role="status">Loading the trend report…</p>}
             {data && <>
+                <section className="portfolio-section" aria-labelledby="weekly-topic-title">
+                    <h2 id="weekly-topic-title">Weekly topic</h2>
+                    {data.report.weekly_topic ? (
+                        <article className="portfolio-card trend-weekly">
+                            <h3>{data.report.weekly_topic.title}</h3>
+                            <p>{data.report.weekly_topic.summary}</p>
+                            <HeadlineEvidence items={data.report.weekly_topic.evidence}/>
+                        </article>
+                    ) : <p>No topic had enough linked coverage for this sample.</p>}
+                </section>
                 <section className="portfolio-section" aria-labelledby="rising-title">
                     <h2 id="rising-title">Rising terms</h2>
                     <p>Change in share of unique headlines compared with the prior seven-day sample.</p>
@@ -135,11 +157,7 @@ export default function TrendsPage() {
                                 <p>{topic.size} headlines · {topic.sources.length} publisher domains</p>
                                 <p>{topic.keywords.join(", ")}</p>
                                 <details><summary>View sources</summary>
-                                    <ul>{topic.evidence.map(item => (
-                                        <li key={item.title}>{item.title}<br/>
-                                            {item.links.map(entry => <SourceLink key={entry.url + entry.source} url={entry.url}>{entry.source}</SourceLink>)}
-                                        </li>
-                                    ))}</ul>
+                                    <HeadlineEvidence items={topic.evidence}/>
                                 </details>
                             </article>
                         ))}

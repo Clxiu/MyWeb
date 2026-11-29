@@ -5,7 +5,7 @@ from pathlib import Path
 
 PUBLIC_REPORT_FIELDS = (
     "schema_version", "generated_at", "current_start", "previous_start",
-    "current_count", "previous_count", "coverage", "trending_words", "topics",
+    "current_count", "previous_count", "coverage", "trending_words", "topics", "weekly_topic",
 )
 
 

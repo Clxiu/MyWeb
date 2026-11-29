@@ -147,8 +147,10 @@ body.dark-mode {
 .trend-table th, .trend-table td:not(:last-child) { white-space: nowrap; }
 .trends-page a { color: var(--accent); }
 .trend-topic summary { cursor: pointer; font-weight: 700; }
-.trend-topic li + li { margin-top: .65rem; }
-.trend-topic li a { display: inline-block; margin-right: .75rem; }
+.trend-evidence li + li { margin-top: .65rem; }
+.trend-evidence li a { display: inline-block; margin-right: .75rem; }
+.trend-weekly { border-inline-start: .25rem solid var(--accent); }
+.trend-weekly .trend-evidence { margin-bottom: 0; }
 .trend-form { margin-bottom: 1.3rem; }
 .trend-form label { display: block; font-weight: 700; margin-bottom: .45rem; }
 .trend-form input { min-height: 2.75rem; max-width: 100%; border: 1px solid var(--line); border-radius: .55rem; padding: .55rem .75rem; color: var(--ink); background: var(--surface); }
