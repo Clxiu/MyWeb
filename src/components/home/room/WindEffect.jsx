@@ -7,7 +7,7 @@ const WindEffect = () => {
     const particleRef = useRef();
     const kiteRef = useRef();
 
-    const {scene: kite} = useGLTF("/models/kite.glb");
+    const {scene: kite} = useGLTF(process.env.PUBLIC_URL + "/models/kite.glb");
 
     // initialize wind particle
     useEffect(() => {

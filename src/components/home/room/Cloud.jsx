@@ -6,7 +6,7 @@ const Cloud = ({position = [10, 0, 20], scale = 10}) => {
     const mainRef = useRef();
     const altRef1 = useRef();
     const altRef2 = useRef();
-    const {scene} = useGLTF("/models/cloud.glb");
+    const {scene} = useGLTF(process.env.PUBLIC_URL + "/models/cloud.glb");
 
     useFrame(({clock}) => {
         const y = Math.sin(clock.getElapsedTime()) * 0.3 + 60;

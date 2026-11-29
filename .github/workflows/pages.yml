@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Read Pages configuration
+        uses: actions/configure-pages@v5
+        id: pages
+      - run: npm ci
+      - name: Build site
+        run: npm run build
+        env:
+          PUBLIC_URL: ${{ steps.pages.outputs.base_path }}
+          CI: 'false'
+      - name: Add entry points for direct links
+        run: |
+          for route in background game; do
+            mkdir -p "build/$route"
+            cp build/index.html "build/$route/index.html"
+          done
+          cp build/index.html build/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4

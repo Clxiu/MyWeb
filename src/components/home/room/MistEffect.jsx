@@ -3,7 +3,7 @@ import {useGLTF} from "@react-three/drei";
 import * as THREE from "three";
 
 const MistEffect = () => {
-    const {scene: mist} = useGLTF("/models/cloud.glb");
+    const {scene: mist} = useGLTF(process.env.PUBLIC_URL + "/models/cloud.glb");
 
     // define clipping plane
     const boxSize = [200, 200, 200];

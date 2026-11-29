@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useRef} from "react";
 import {useGLTF} from "@react-three/drei";
 
 const ThunderEffect = () => {
-    const {scene: thunderScene} = useGLTF("/models/thunder.glb");
+    const {scene: thunderScene} = useGLTF(process.env.PUBLIC_URL + "/models/thunder.glb");
     const lightningRef1 = useRef();
     const lightningRef2 = useRef();
     const ambientRef = useRef();

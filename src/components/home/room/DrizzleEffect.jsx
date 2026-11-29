@@ -10,7 +10,7 @@ const DrizzleEffect = ({weather}) => {
     const {scene: drizzleScene, clock, camera} = useThree();
 
     // clone sun model
-    const {scene: originalSun} = useGLTF("/models/sun.glb");
+    const {scene: originalSun} = useGLTF(process.env.PUBLIC_URL + "/models/sun.glb");
     const sun2 = useMemo(() => originalSun.clone(true), [originalSun]);
 
     // transparent sun

@@ -3,8 +3,8 @@ import {useGLTF} from "@react-three/drei";
 import * as THREE from "three";
 
 const SunEffect = () => {
-    const {scene: originalSun} = useGLTF("/models/sun.glb");
-    const glassGltf = useGLTF("/models/sunglass.glb");
+    const {scene: originalSun} = useGLTF(process.env.PUBLIC_URL + "/models/sun.glb");
+    const glassGltf = useGLTF(process.env.PUBLIC_URL + "/models/sunglass.glb");
     const sunScene = useMemo(() => originalSun.clone(true), [originalSun]);
 
     const glowLayers = [

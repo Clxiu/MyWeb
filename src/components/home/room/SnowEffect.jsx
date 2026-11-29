@@ -5,8 +5,8 @@ import {useGLTF} from "@react-three/drei";
 
 const SnowEffect = () => {
     const meshRef = useRef();
-    const {scene: snow} = useGLTF("/models/snow.glb");
-    const {scene: floor} = useGLTF("/models/snow_ground.glb");
+    const {scene: snow} = useGLTF(process.env.PUBLIC_URL + "/models/snow.glb");
+    const {scene: floor} = useGLTF(process.env.PUBLIC_URL + "/models/snow_ground.glb");
 
     // initialize snow particles as sphere object
     const snowCount = 800;
