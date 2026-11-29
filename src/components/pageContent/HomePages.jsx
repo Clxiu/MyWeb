@@ -1,4 +1,4 @@
-import React, {lazy, Suspense, useState} from "react";
+import React, {lazy, Suspense} from "react";
 import {Link} from "react-router-dom";
 import Home from "../home/homes/Home";
 import Branding from "../home/branding/Branding";
@@ -22,11 +22,18 @@ class WeatherRoomBoundary extends React.Component {
 const WeatherRoom = lazy(() => import("../home/room/WeatherRoom"));
 
 export default function HomePages() {
-    const [roomOpen, setRoomOpen] = useState(false);
-
     return (
         <div className="site-shell">
             <Home/>
+            <section className="portfolio-section" id="weather" tabIndex={-1} aria-labelledby="weather-title">
+                <h2 id="weather-title">Weather room</h2>
+                <p>Search for a city to see its weather in the 3D room, or try a simulation.</p>
+                <WeatherRoomBoundary>
+                    <Suspense fallback={<p role="status">Loading weather room?</p>}>
+                        <WeatherRoom/>
+                    </Suspense>
+                </WeatherRoomBoundary>
+            </section>
             <section className="portfolio-section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
                 <h2 id="projects-title">Selected projects</h2>
                 <div className="project-grid">
@@ -44,10 +51,7 @@ export default function HomePages() {
                         <p className="eyebrow">React · Three.js</p>
                         <h3>Weather room</h3>
                         <p>Explore a 3D room and see how it changes with the weather.</p>
-                        <button className="portfolio-button" type="button" aria-expanded={roomOpen}
-                                aria-controls="weather-room" onClick={() => setRoomOpen(open => !open)}>
-                            {roomOpen ? "Close weather room" : "Open weather room"}
-                        </button>
+                        <Link className="portfolio-button" to="/#weather">Visit weather room</Link>
                     </article>
                     <article className="portfolio-card">
                         <p className="eyebrow">React · CSS</p>
@@ -55,13 +59,6 @@ export default function HomePages() {
                         <p>Move and jump to hit the mystery box in the original portfolio intro.</p>
                         <Link className="portfolio-button" to="/game">Play mini game</Link>
                     </article>
-                </div>
-                <div id="weather-room" hidden={!roomOpen}>
-                    {roomOpen && (
-                        <Suspense fallback={<p role="status">Loading weather room…</p>}>
-                            <WeatherRoomBoundary><WeatherRoom/></WeatherRoomBoundary>
-                        </Suspense>
-                    )}
                 </div>
                 <a className="text-link" href="https://github.com/Clxiu/MyWeb">View source on GitHub</a>
             </section>

@@ -42,7 +42,7 @@ body.dark-mode {
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 30; transform: translateY(-150%); background: var(--surface); color: var(--accent); padding: .75rem; }
 .skip-link:focus { transform: translateY(0); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#main-content, #projects, #contact { scroll-margin-top: 8rem; }
+#main-content, #projects, #weather, #contact { scroll-margin-top: 8rem; }
 
 .portfolio-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 7vw, 6rem); }
 .portfolio-hero h1, .portfolio-section h2, .portfolio-section h3 { font-family: "Manrope", system-ui, sans-serif; font-weight: 800; }

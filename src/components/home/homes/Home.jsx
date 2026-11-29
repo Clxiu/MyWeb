@@ -12,6 +12,7 @@ export default function Home() {
                 </p>
                 <div className="portfolio-actions">
                     <Link className="portfolio-button filled" to="/#projects">Explore projects</Link>
+                    <Link className="portfolio-button" to="/#weather">Weather room</Link>
                     <Link className="portfolio-button" to="/#contact">Get in touch</Link>
                 </div>
             </div>
