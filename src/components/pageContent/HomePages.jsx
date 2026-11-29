@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import Home from "../home/homes/Home";
 import Branding from "../home/branding/Branding";
 import About from "../home/about/About";
-import projects from "./portfolioProjects";
+import projects from "./portfolioProjects.json";
 
 class WeatherRoomBoundary extends React.Component {
     state = {failed: false};
@@ -42,6 +42,12 @@ export default function HomePages() {
                             <p className="eyebrow">{project.year}</p>
                             <h3>{project.title}</h3>
                             <p>{project.description}</p>
+                            {project.slug && (
+                                <div className="portfolio-actions project-card-actions">
+                                    <Link className="portfolio-button" to={`/projects/${project.slug}`} aria-label={`View case study: ${project.title}`}>View case study</Link>
+                                    {project.demo && <a className="portfolio-button" href={project.demo}>Watch demo</a>}
+                                </div>
+                            )}
                         </article>
                     ))}
                 </div>

@@ -35,11 +35,11 @@ const TimelineItem = ({data, index}) => {
         <div className={`timeline-item ${side}`}>
             <div className="timeline-content">
                 <div className="timeline-date">{data.date}</div>
-                <h2>
+                <h3>
                     <i className={`${data.icon} timeline-icon`}></i>
                     {data.title}
-                </h2>
-                {data.subtitle && <h3>{data.subtitle}</h3>}
+                </h3>
+                {data.subtitle && <h4>{data.subtitle}</h4>}
                 <p>{data.description}</p>
                 {data.buttonText && (
                     <a href={data.buttonLink} target="_blank" rel="noreferrer" className="pixel-button">
@@ -72,14 +72,29 @@ const Timeline = ({darkMode}) => {
     return (
         <div className="timeline-page">
             <div className="game-header">
-                <h1>MY TIMELINE</h1>
+                <h1>Background</h1>
             </div>
 
-            <div className="timeline">
+            <section className="portfolio-section" aria-labelledby="experience-title">
+                <h2 id="experience-title">Work experience</h2>
+                <div className="project-grid">
+                    <article className="portfolio-card">
+                        <h3>Topsort</h3>
+                        <a className="text-link" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">See experience on LinkedIn</a>
+                    </article>
+                    <article className="portfolio-card">
+                        <p className="eyebrow">2020 ? Virtual internship</p>
+                        <h3>Deloitte</h3>
+                        <p>Analysed New Zealand Twitter posts about COVID-19 to identify common themes and understand public sentiment.</p>
+                    </article>
+                </div>
+            </section>
+            <h2 className="education-heading" id="education-title">Education</h2>
+            <section className="timeline" aria-labelledby="education-title">
                 {educationTimeline.map((item, idx) => (
                     <TimelineItem key={item.id} data={item} index={idx}/>
                 ))}
-            </div>
+            </section>
 
             <footer className="game-footer">
                 <p>© 2025 All rights reserved.</p>

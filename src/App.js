@@ -5,6 +5,7 @@ import "./App.css";
 import Header from "./components/home/header/Header";
 import HomePages from "./components/pageContent/HomePages";
 
+const ProjectPage = lazy(() => import("./components/pageContent/ProjectPage"));
 const BackgroundPages = lazy(() => import("./components/pageContent/BackgroundPages"));
 const CoverGame = lazy(() => import("./components/home/coverGame/CoverGame"));
 
@@ -45,6 +46,7 @@ export default function App() {
                     <Routes>
                         <Route index element={<HomePages/>}/>
                         <Route path="background" element={<BackgroundPages darkMode={darkMode}/>}/>
+                        <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="game" element={<GamePage/>}/>
                         <Route path="*" element={<div className="site-shell route-message"><h1>Page not found</h1><Link to="/">Back to home</Link></div>}/>
                     </Routes>

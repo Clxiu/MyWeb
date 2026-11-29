@@ -1,0 +1,94 @@
+[
+    {
+        "year": "2024",
+        "slug": "hand-gesture-recognition",
+        "title": "Real-Time Hand Gesture Recognition",
+        "description": "Built a two-stage detection and classification system to reduce the computational load of real-time gesture recognition.",
+        "period": "August–November 2024",
+        "technologies": [
+            "Computer vision",
+            "Temporal Shift Module",
+            "CPU benchmarking"
+        ],
+        "summary": "A real-time gesture recognizer has to process a camera feed even when nobody is gesturing. I designed a pipeline that uses a lightweight detector to decide when the classifier needs to run.",
+        "metrics": [
+            {
+                "value": "85.4%",
+                "label": "Overall classification accuracy"
+            },
+            {
+                "value": ">40%",
+                "label": "Lower frame-processing time in non-gesture scenarios compared with an always-on classifier"
+            }
+        ],
+        "sections": [
+            {
+                "title": "How it works",
+                "text": "The detector checks incoming frames for a gesture. Frames with a gesture are passed to a temporal classifier. The Temporal Shift Module shares information across neighbouring frames while using a lighter architecture than traditional 3D convolutions.",
+                "steps": [
+                    "Camera frames",
+                    "Lightweight gesture detector",
+                    "Temporal classifier runs when a gesture is detected"
+                ]
+            },
+            {
+                "title": "What I evaluated",
+                "text": "I compared YOLOv8, MediaPipe and an energy-based detector, then measured frame-processing time and CPU use on static and dynamic gestures. The energy-based detector was the most resource-efficient option in those tests."
+            }
+        ]
+    },
+    {
+        "year": "2023–2024",
+        "slug": "trust-indicator",
+        "title": "Trust Indicator Platform",
+        "description": "Worked as a full-stack developer on a platform focused on image authenticity and transparency in Australian digital media.",
+        "period": "July 2023–July 2024 · Six-person team",
+        "technologies": [
+            "Flask",
+            "ASP.NET Core",
+            "SQLite",
+            "CNN"
+        ],
+        "summary": "Trust Indicator gives people more context when assessing images shared in Australian media. It presents image provenance and highlights regions that may have been manipulated.",
+        "sections": [
+            {
+                "title": "Image analysis",
+                "text": "I extracted EXIF metadata and upload provenance, and trained a CNN to detect signs of copy-move and splicing. The interface surfaced a tamper-likelihood score and highlighted relevant regions so users could see where the model found suspicious signals."
+            },
+            {
+                "title": "Full-stack implementation",
+                "text": "I helped migrate the backend from ASP.NET Core MVC to Flask to simplify machine-learning integration. I designed upload and analysis endpoints, documented them with Swagger, tested them with Postman, and used SQLite to store images and metadata."
+            }
+        ]
+    },
+    {
+        "year": "2022",
+        "slug": "procoder",
+        "title": "ProCoder",
+        "description": "Led a team building a learning platform where programmers could post questions, solve peer challenges, and discuss solutions.",
+        "period": "July–November 2022 · Five-person team",
+        "technologies": [
+            "ASP.NET Core MVC",
+            "SQLite",
+            "AWS",
+            "Bootstrap"
+        ],
+        "demo": "https://www.youtube.com/watch?v=lNGIY8iQ18Y",
+        "summary": "ProCoder is a peer-learning platform where learners can create programming challenges, submit solutions and discuss approaches.",
+        "sections": [
+            {
+                "title": "From submission to feedback",
+                "text": "I built API endpoints for questions, submissions, profiles and discussions. I integrated an AWS-hosted Jobe server to compile code and return grading feedback, and used SQLite and LINQ to manage application data."
+            },
+            {
+                "title": "Leading the team",
+                "text": "I led a five-person team, planned work in Jira and reviewed changes through GitHub pull requests. We met with stakeholders each week to refine what belonged in the initial release."
+            }
+        ]
+    },
+    {
+        "year": "2020",
+        "title": "Deloitte Virtual Internship",
+        "description": "Analysed COVID-19-related Twitter posts from New Zealand to identify common themes and understand public sentiment."
+    }
+]

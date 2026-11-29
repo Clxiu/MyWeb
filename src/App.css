@@ -88,3 +88,19 @@ body.dark-mode {
 }
 
 .experiments-title { margin-top: 2rem; margin-bottom: 1rem; }
+
+.project-card-actions { margin-top: auto; }
+.project-detail { padding-block: 1rem 3rem; }
+.project-intro { position: static; padding-block: clamp(2rem, 5vw, 4rem); }
+.project-intro h1 { max-width: 18ch; font: 800 clamp(2.5rem, 7vw, 5.25rem)/1.04 "Manrope", system-ui, sans-serif; letter-spacing: -.06em; }
+.project-summary { max-width: 62ch; color: var(--muted); font-size: 1.2rem; line-height: 1.6; margin-top: 1rem; }
+.project-tags, .project-flow { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: 1.25rem 0; }
+.project-tags li, .project-flow li { padding: .45rem .75rem; background: var(--tint); border: 1px solid var(--line); border-radius: .55rem; }
+.project-flow { counter-reset: step; }
+.project-flow li { counter-increment: step; }
+.project-flow li::before { content: counter(step) ". "; font-weight: 700; color: var(--accent); }
+.project-metrics { margin-bottom: 2rem; }
+.project-metrics dt { order: 1; color: var(--muted); }
+.project-metrics dd { color: var(--accent); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; }
+.project-detail-section p { max-width: 68ch; }
+.education-heading { margin-block: 1.5rem; }

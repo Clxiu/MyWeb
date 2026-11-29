@@ -98,21 +98,21 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
-.timeline-content h2 {
+.timeline-content h3 {
     color: black;
     margin-top: 0;
     font-size: 1.4rem;
 }
-.dark-mode .timeline-content h2 {
+.dark-mode .timeline-content h3 {
     color: white;
 }
 
-.timeline-content h3 {
+.timeline-content h4 {
     color: #125659;
     font-size: 1rem;
     margin-bottom: 10px;
 }
-.dark-mode .timeline-content h3 {
+.dark-mode .timeline-content h4 {
     color: #4db6b1;
 }
 
