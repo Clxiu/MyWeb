@@ -44,7 +44,7 @@ jobs:
             cp build/index.html "build/$route/index.html"
           done
           cp build/index.html build/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: build
       - name: Wait for the Pages artifact to become available
@@ -62,4 +62,4 @@ jobs:
           exit 1
       - name: Publish site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
