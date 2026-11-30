@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 
 const dataPath = process.env.PUBLIC_URL + "/trends-data";
+const latestSnapshot = "https://raw.githubusercontent.com/Clxiu/weekly-trend-radar/trend-history/snapshot.json";
 
 function formatDate(value) {
     return new Intl.DateTimeFormat("en", {dateStyle: "medium", timeZone: "UTC"}).format(new Date(value));
@@ -41,11 +42,23 @@ function HeadlineEvidence({items}) {
     );
 }
 
-function readJson(name, signal) {
-    return fetch(`${dataPath}/${name}.json`, {signal}).then(response => {
+function readJson(url, signal) {
+    return fetch(url, {signal}).then(response => {
         if (!response.ok) throw new Error("Trend data is unavailable");
         return response.json();
     });
+}
+
+async function readLatestSnapshot(signal) {
+    const data = await readJson(latestSnapshot, signal);
+    if (data.schema_version !== 1 || data.report?.schema_version !== 2 ||
+        !Number.isFinite(Date.parse(data.report.generated_at)) ||
+        !Array.isArray(data.report.trending_words) || !Array.isArray(data.report.topics) ||
+        !Array.isArray(data.report.coverage) || data.history?.schema_version !== 1 ||
+        !data.history.weeks || typeof data.history.weeks !== "object") {
+        throw new Error("Unsupported trend snapshot");
+    }
+    return data;
 }
 
 function TermHistory({history, asOf, term}) {
@@ -90,13 +103,39 @@ export default function TrendsPage() {
 
     useEffect(() => {
         const request = new AbortController();
-        Promise.all([readJson("report", request.signal), readJson("history", request.signal)])
-            .then(([report, history]) => {
-                setData({report, history});
-                setTerm(report.trending_words[0]?.term ?? "");
-            })
-            .catch(() => { if (!request.signal.aborted) setFailed(true); });
-        return () => request.abort();
+        const latest = new AbortController();
+        const timeout = window.setTimeout(() => latest.abort(), 5000);
+
+        async function load() {
+            try {
+                let snapshot;
+                try {
+                    snapshot = await readLatestSnapshot(latest.signal);
+                    snapshot.fallback = false;
+                } catch (error) {
+                    if (request.signal.aborted) return;
+                    const [report, history] = await Promise.all([
+                        readJson(`${dataPath}/report.json`, request.signal),
+                        readJson(`${dataPath}/history.json`, request.signal),
+                    ]);
+                    snapshot = {report, history, fallback: true};
+                }
+                if (request.signal.aborted) return;
+                setData(snapshot);
+                setTerm(snapshot.report.trending_words[0]?.term ?? "");
+            } catch (error) {
+                if (!request.signal.aborted) setFailed(true);
+            } finally {
+                window.clearTimeout(timeout);
+            }
+        }
+
+        load();
+        return () => {
+            window.clearTimeout(timeout);
+            request.abort();
+            latest.abort();
+        };
     }, []);
 
     const submitTerm = event => {
@@ -115,7 +154,7 @@ export default function TrendsPage() {
             <header className="project-intro">
                 <h1>Weekly Trend Radar</h1>
                 <p className="project-summary">Track rising AI and technology terms, explore related headlines, and see the sources behind each topic.</p>
-                {data && <p>Snapshot as of {formatDate(data.report.generated_at)} UTC</p>}
+                {data && <p>{data.fallback ? "Saved snapshot" : "Snapshot"} as of <time dateTime={data.report.generated_at}>{formatDate(data.report.generated_at)}</time> UTC</p>}
             </header>
             {failed && <p role="alert">The trend report could not be loaded. Try refreshing this page.</p>}
             {!data && !failed && <p role="status">Loading the trend report…</p>}

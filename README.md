@@ -38,15 +38,17 @@ Open [http://localhost:3000](http://localhost:3000). To generate a production bu
 
 Built with React, React Router, Bootstrap, Three.js, React Three Fiber and Drei. Live weather data comes from OpenWeatherMap.
 
-## Refresh the trend snapshot
+## Trend snapshot
 
-Generate a fresh report in the separate Weekly Trend Radar project. From this repository, run:
+Weekly Trend Radar publishes a data-only snapshot to its public `trend-history` branch after its daily 03:17 UTC run. The Trends page reads that JSON directly. If the live snapshot is unavailable, the page displays the bundled backup.
+
+To refresh the bundled backup from a local report, run:
 
 ```sh
 python scripts/sync-trends.py ../weekly-trend-radar/out
 ```
 
-The script copies the public report and weekly history into `public/trends-data/`. Commit the updated data to publish it with the next site build.
+The script exports the report and weekly history into `public/trends-data/`. Commit the updated data to publish it with the next site build.
 
 ## Deployment
 
