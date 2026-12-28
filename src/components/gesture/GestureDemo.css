@@ -43,3 +43,35 @@
 .gesture-controls .portfolio-button, .gesture-controls p { margin: 0; }
 .gesture-controls > p { font-size: 14px; }
 @media (max-width: 740px) { .gesture-grid { grid-template-columns: 1fr; } }
+.gesture-grid { align-items: start; }
+.gesture-stage { width: 100%; }
+.gesture-sample-track strong { position: absolute; top: 16px; left: 16px; }
+.gesture-guide {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    padding: 16px;
+    background: var(--tint);
+    border-radius: 8px;
+}
+.gesture-guide svg { width: 160px; max-width: 100%; color: var(--accent); margin: auto; }
+.gesture-guide div { flex: 1 1 140px; }
+.gesture-controls [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--tint); }
+@media (prefers-reduced-motion: no-preference) {
+    .finger { animation: pinch-guide 2.4s ease-in-out infinite; }
+    .moving-hand { animation: swipe-guide 2.4s ease-in-out infinite; }
+    @keyframes pinch-guide {
+        0%, 15% { transform: rotate(var(--angle)); }
+        70%, 100% { transform: rotate(calc(var(--angle) * -.25)); }
+        0%, 100% { opacity: 0; }
+        12%, 85% { opacity: 1; }
+    }
+    @keyframes swipe-guide {
+        0%, 15% { transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }
+        70%, 100% { transform: translate(var(--x), var(--y)); }
+        0%, 100% { opacity: 0; }
+        12%, 85% { opacity: 1; }
+    }
+}
