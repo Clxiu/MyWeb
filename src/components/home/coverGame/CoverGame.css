@@ -9,8 +9,8 @@
     gap: .75rem 1.25rem;
 }
 .cover-game-heading h1 {
-    font: 700 clamp(1.8rem, 5vw, 3.4rem)/1.08 var(--display-font);
-    letter-spacing: -.045em;
+    font: 700 28px/1.35 var(--display-font);
+    letter-spacing: normal;
 }
 .cover-game-heading p, .cover-game-controls p { margin: 0; color: var(--muted); }
 .cover-stage {
@@ -21,9 +21,9 @@
     overflow: hidden;
     isolation: isolate;
     height: clamp(15rem, 47svh, 30rem);
-    margin-block: 1.15rem;
+    margin: 0;
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 8px;
     background:
         radial-gradient(circle, var(--grid-line) 1px, transparent 1.6px) 0 0 / 1.65rem 1.65rem,
         radial-gradient(ellipse at 50% 55%, var(--glow), transparent 68%),
@@ -63,10 +63,10 @@
     width: 3rem;
     height: 3rem;
     border: 1px solid var(--line);
-    border-radius: .55rem;
+    border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
-    font: 600 1.35rem var(--mono-font);
+    font: 600 20px var(--mono-font);
     touch-action: none;
 }
 .cover-direction-buttons button:is(:hover, :active) { background: var(--tint); color: var(--accent); }

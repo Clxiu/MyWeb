@@ -2,7 +2,7 @@
     min-width: 0;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: .6rem;
+    border-radius: 8px;
     background: var(--surface-raised);
     color: var(--ink);
 }
@@ -10,7 +10,7 @@
 .weather-header h4 {
     margin: 0;
     color: var(--ink);
-    font: 700 1.2rem var(--display-font);
+    font: 700 20px var(--display-font);
 }
 
 .temp-icon {
@@ -20,9 +20,9 @@
     margin: .5rem 0;
 }
 
-.temp-icon .icon { font-size: 1.5rem; }
-.temp-icon .temp { font: 600 1.5rem var(--mono-font); color: var(--accent); }
-.weather-widget .min-max { margin-bottom: .75rem; font-family: var(--mono-font); font-size: .875rem; }
+.temp-icon .icon { font-size: 20px; }
+.temp-icon .temp { font: 600 20px var(--mono-font); color: var(--accent); }
+.weather-widget .min-max { margin-bottom: .75rem; font-family: var(--mono-font); font-size: 14px; }
 
 .weather-form {
     display: flex;
@@ -34,7 +34,7 @@
     min-width: 0;
     padding: .5rem .65rem;
     border: 1px solid var(--line);
-    border-radius: .45rem;
+    border-radius: 8px;
     background: var(--page);
     color: var(--ink);
 }
@@ -43,7 +43,7 @@
     min-height: 2.75rem;
     padding: .4rem .75rem;
     border: 1px solid var(--line);
-    border-radius: .45rem;
+    border-radius: 8px;
     font-weight: 700;
     background: var(--tint);
     color: var(--accent);

@@ -29,7 +29,7 @@ export default function HomePages() {
                 <h2 id="weather-title">Weather room</h2>
                 <p>Search for a city to see its weather in the 3D room, or try a simulation.</p>
                 <WeatherRoomBoundary>
-                    <Suspense fallback={<p role="status">Loading weather room?</p>}>
+                    <Suspense fallback={<p role="status">Loading weather room…</p>}>
                         <WeatherRoom/>
                     </Suspense>
                 </WeatherRoomBoundary>
@@ -73,7 +73,7 @@ export default function HomePages() {
             <footer className="portfolio-section contact-section" id="contact" tabIndex={-1}>
                 <h2>Get in touch</h2>
                 <div className="portfolio-actions">
-                    <a className="portfolio-button filled" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">LinkedIn</a>
+                    <a className="portfolio-button" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">LinkedIn</a>
                     <a className="portfolio-button" href="https://github.com/Clxiu">GitHub</a>
                     <a className="portfolio-button" href="https://facebook.com/lingxiu.cai.1">Facebook</a>
                     <a className="portfolio-button" href="https://discordapp.com/users/linn_710">Discord</a>

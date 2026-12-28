@@ -29,7 +29,7 @@ function ScrollToPage() {
 export default function App() {
     const [darkMode, setDarkMode] = useState(() => {
         const saved = localStorage.getItem("theme");
-        return saved !== "light";
+        return saved === "dark";
     });
 
     useEffect(() => {

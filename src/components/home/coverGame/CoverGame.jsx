@@ -1,3 +1,4 @@
+import Icon from "../../Icon";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import "./CoverGame.css";
 
@@ -110,9 +111,9 @@ export default function CoverGame({onGameComplete, opening = false}) {
             <div className="cover-game-controls">
                 <p role="status">{cleared ? "Mystery box hit!" : "Use ← → to move and ↑ or Space to jump."}</p>
                 <div className="cover-direction-buttons" aria-label="Game controls" role="group">
-                    {moveButton("ArrowLeft", "Move left", "←")}
-                    <button type="button" aria-label="Jump" onClick={jump}><span aria-hidden="true">↑</span></button>
-                    {moveButton("ArrowRight", "Move right", "→")}
+                    {moveButton("ArrowLeft", "Move left", <Icon name="left"/>)}
+                    <button type="button" aria-label="Jump" onClick={jump}><span aria-hidden="true"><Icon name="up"/></span></button>
+                    {moveButton("ArrowRight", "Move right", <Icon name="right"/>)}
                 </div>
             </div>
         </section>

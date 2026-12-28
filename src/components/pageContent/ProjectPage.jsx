@@ -26,7 +26,7 @@ export default function ProjectPage() {
                 </ul>
                 <div className="portfolio-actions">
                     {project.demo && <a className="portfolio-button filled" href={project.demo}>Watch ProCoder demo on YouTube</a>}
-                    {gestureProject && <a className="portfolio-button filled" href="#gesture-demo">Try the browser demo</a>}
+                    {gestureProject && <a className="portfolio-button" href="#gesture-demo">Try the browser demo</a>}
                     {project.source && <a className="portfolio-button" href={project.source}>Team repository (GitHub access required)</a>}
                 </div>
                 {project.technologyContext && <p className="project-summary">{project.technologyContext}</p>}

@@ -1,3 +1,4 @@
+import Icon from "../../Icon";
 import React from "react";
 import "./Timeline.css";
 
@@ -8,7 +9,6 @@ const educationTimeline = [
         date: "2016 - 2019",
         description:
             "Completed NCEA Level 1 to Level 3 with a strong focus on mathematics, computing, and science. Developed early interests in programming and data analysis.",
-        icon: "fas fa-school",
     },
     {
         id: 2,
@@ -16,7 +16,6 @@ const educationTimeline = [
         date: "2020 - 2022",
         description:
             "Majored in Computer Science and Statistics. Built a foundation in software development, algorithms, and data analysis.",
-        icon: "fas fa-university",
     },
     {
         id: 3,
@@ -24,7 +23,6 @@ const educationTimeline = [
         date: "2023 - 2024",
         description:
             "Focused on human center design, machine learning and computer vision.",
-        icon: "fas fa-graduation-cap",
     },
 ];
 
@@ -34,7 +32,7 @@ const TimelineItem = ({data}) => {
             <div className="timeline-content">
                 <div className="timeline-date">{data.date}</div>
                 <h3>
-                    <i className={`${data.icon} timeline-icon`}></i>
+                    <Icon name="education"/>
                     {data.title}
                 </h3>
                 {data.subtitle && <h4>{data.subtitle}</h4>}
@@ -64,7 +62,7 @@ const Timeline = () => {
                         <a className="text-link" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">See experience on LinkedIn</a>
                     </article>
                     <article className="portfolio-card work-experience-card">
-                        <p className="eyebrow">Psyquility ? Contract</p>
+                        <p className="eyebrow">Psyquility · Contract</p>
                         <h3>Software Developer</h3>
                         <p>Jul?Oct 2025 ? Canberra, Australia ? Hybrid</p>
                         <p>Psyquility builds a neuro-inclusive well-being toolkit for focus, motivation, and emotion regulation.</p>
@@ -76,7 +74,7 @@ const Timeline = () => {
                         <a className="text-link" href="https://www.linkedin.com/company/98774984/">Psyquility on LinkedIn</a>
                     </article>
                     <article className="portfolio-card work-experience-card">
-                        <p className="eyebrow">Deloitte ? Internship</p>
+                        <p className="eyebrow">Deloitte · Internship</p>
                         <h3>Auckland Virtual Internship Project Consultant</h3>
                         <p>Jul 2020 ? Auckland, New Zealand</p>
                         <p>Analysed New Zealand COVID-19 tweets to identify major themes and summarise public sentiment for the client.</p>
@@ -99,10 +97,10 @@ const Timeline = () => {
                 <p>© 2025 All rights reserved.</p>
                 <div className="social-links">
                     <a href="https://github.com/Clxiu" target="_blank" rel="noreferrer" aria-label="GitHub">
-                        <i className="fab fa-github"></i>
+                        GitHub <Icon name="external"/>
                     </a>
                     <a href="https://linkedin.com/in/lingxiu-cai-67a2291b3" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                        <i className="fab fa-linkedin"></i>
+                        LinkedIn <Icon name="external"/>
                     </a>
                 </div>
             </footer>

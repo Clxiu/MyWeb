@@ -1,3 +1,4 @@
+import Icon from "../../Icon";
 import React, {useEffect, useState} from "react";
 import axios from "axios";
 import "./WeatherFetcher.css";
@@ -5,15 +6,15 @@ import "./WeatherFetcher.css";
 const API_KEY = "d5147fcc963f5ff345b99f909923d4ea";
 
 const weatherIcons = {
-    clear: "☀️",
-    clouds: "☁️",
-    rain: "🌧️",
-    snow: "❄️",
-    thunderstorm: "🌩️",
-    drizzle: "🌦️",
-    mist: "🌫️",
-    wind: "💨",
-    unknown: "❔"
+    clear: <Icon name="clear"/>,
+    clouds: <Icon name="clouds"/>,
+    rain: <Icon name="rain"/>,
+    snow: <Icon name="snow"/>,
+    thunderstorm: <Icon name="thunderstorm"/>,
+    drizzle: <Icon name="drizzle"/>,
+    mist: <Icon name="mist"/>,
+    wind: <Icon name="wind"/>,
+    unknown: <Icon name="unknown"/>,
 };
 
 const WeatherFetcher = ({onWeatherChange}) => {
@@ -85,7 +86,7 @@ const WeatherFetcher = ({onWeatherChange}) => {
                     <div className="weather-header">
                         <h4>{weatherData.name}</h4>
                         <div className="temp-icon">
-                            <span className="icon">{weatherData.icon}</span>
+                            <span className="icon" role="img" aria-label={weatherData.condition}>{weatherData.icon}</span>
                             <span className="temp">{weatherData.temp}°C</span>
                         </div>
                         <p className="min-max">
