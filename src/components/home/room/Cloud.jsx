@@ -6,7 +6,7 @@ import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
 
 let hatPromise;
 function loadHat() {
-    if (!hatPromise) hatPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat.glb`).catch(error => {hatPromise = undefined; throw error;});
+    if (!hatPromise) hatPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat-optimized.glb`).catch(error => {hatPromise = undefined; throw error;});
     return hatPromise;
 }
 
