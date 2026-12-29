@@ -11,7 +11,7 @@ export default function About() {
                 <p>I use PyTorch and OpenCV for computer vision projects and enjoy turning research ideas into applications people can use.</p>
                 <Link className="text-link" to="/background">See my background</Link>
             </div>
-            <img className="about-photo" src={process.env.PUBLIC_URL + "/assets/about.jpg"} alt="" loading="lazy"/>
+            <img className="about-photo" src={process.env.PUBLIC_URL + "/assets/home.webp"} alt="Portrait of Lingxiu Cai" loading="lazy"/>
         </section>
     );
 }
