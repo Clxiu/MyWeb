@@ -1,4 +1,4 @@
-import React, {useRef} from "react";
+import React, {useRef, useMemo} from "react";
 import {useFrame} from "@react-three/fiber";
 import * as THREE from "three";
 import {useGLTF} from "@react-three/drei";
@@ -10,6 +10,7 @@ const SnowEffect = () => {
 
     // initialize snow particles as sphere object
     const snowCount = 800;
+    const {dummy, positions, speeds, scales} = useMemo(() => {
     const dummy = new THREE.Object3D();
     const positions = [];
     const speeds = [];
@@ -22,11 +23,17 @@ const SnowEffect = () => {
         speeds.push(0.05 + Math.random() * 0.15);
     }
 
+    const scales = positions.map(() => .3 + Math.random() * .3);
+    return {dummy, positions, speeds, scales};
+    }, []);
+
     // snow movement
-    useFrame(() => {
+    useFrame((_, delta) => {
+        if (!meshRef.current) return;
+        const step = Math.min(delta, .05) * 60;
         for (let i = 0; i < snowCount; i++) {
             const pos = positions[i];
-            pos.y -= speeds[i];
+            pos.y -= speeds[i] * step;
             pos.x += Math.sin(Date.now() * 0.001 + i) * 0.01;
 
             // reset when hits the ground
@@ -35,7 +42,7 @@ const SnowEffect = () => {
             }
 
             dummy.position.copy(pos);
-            const scale = 0.3 + Math.random() * 0.3;
+            const scale = scales[i];
             dummy.scale.set(scale, scale, scale);
             dummy.updateMatrix();
             meshRef.current.setMatrixAt(i, dummy.matrix);
