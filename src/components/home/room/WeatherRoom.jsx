@@ -8,16 +8,17 @@ export function preloadRoom() {
     ["desk", "lamp", "cloud"].forEach(name => useGLTF.preload(`${process.env.PUBLIC_URL}/models/${name}.glb`));
 }
 
-export default function WeatherRoom() {
+export default function WeatherRoom({darkMode = false}) {
     const [weather, setWeather] = useState("clouds");
 
     return (
-        <div className="weather-room-layout">
+        <div className="weather-room-layout world-room" data-weather={weather}>
             <div className="weather-canvas">
                 <Suspense fallback={<p role="status">Loading 3D models…</p>}>
-                    <RoomScene weather={weather}/>
+                    <RoomScene weather={weather} darkMode={darkMode}/>
                 </Suspense>
             </div>
+            <p className="world-scene-hint">Drag to explore my room</p>
             <WeatherFetcher onWeatherChange={setWeather}/>
         </div>
     );
