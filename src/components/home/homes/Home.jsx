@@ -28,16 +28,15 @@ export default function Home({roomRef, children}) {
         return () => hero.removeEventListener("wheel", wheel);
     }, [roomRef, advance]);
     return (
-        <section className="personal-world" id="weather" ref={roomRef} tabIndex={-1} aria-labelledby="hero-title">
+        <section className="personal-world world-entrance" id="weather" ref={roomRef} tabIndex={-1} aria-labelledby="hero-title">
             <div className="world-identity">
-                <p className="eyebrow">Welcome to my little world</p>
                 <h1 id="hero-title" tabIndex={-1}>Hi, I'm Lingxiu<span>.</span></h1>
                 <p className="world-subtitle">Software Engineer · Curious by nature</p>
                 <p className="world-intro">Building software, exploring AI, and finding inspiration in the everyday.</p>
             </div>
             <div className="world-content">{children}</div>
             <div className="world-footer">
-                <button type="button" className="portfolio-button world-learn" onClick={advance}>Learn More <span aria-hidden="true">↓</span></button>
+                <button type="button" className="world-learn" onClick={advance}>Learn More <span aria-hidden="true">↓</span></button>
             </div>
         </section>
     );
