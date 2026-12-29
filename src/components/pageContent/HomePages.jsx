@@ -69,20 +69,12 @@ export default function HomePages() {
                     ))}
                 </div>
                 <h3 className="experiments-title">Website experiments</h3>
-                <div className="project-grid">
-                    <article className="portfolio-card">
-                        <p className="eyebrow">React · Three.js</p>
-                        <h3>Weather room</h3>
-                        <p>Explore a 3D room and see how it changes with the weather.</p>
-                        <Link className="portfolio-button" to="/#weather">Visit weather room</Link>
-                    </article>
-                    <article className="portfolio-card">
-                        <p className="eyebrow">React · CSS</p>
-                        <h3>Mini platformer</h3>
-                        <p>Replay the opening game and jump to hit the mystery box.</p>
-                        <Link className="portfolio-button" to="/game">Play mini game</Link>
-                    </article>
-                </div>
+                <article className="portfolio-card experiment-card">
+                    <p className="eyebrow">Data · Technology trends</p>
+                    <h3>Weekly Trend Radar</h3>
+                    <p>Explore rising AI and technology terms, weekly topics and their source evidence.</p>
+                    <Link className="portfolio-button" to="/trends">Explore trends <Icon name="right"/></Link>
+                </article>
                 <a className="text-link" href="https://github.com/Clxiu/MyWeb">View source on GitHub</a>
             </section>
             <About/>
@@ -90,10 +82,10 @@ export default function HomePages() {
             <footer className="portfolio-section contact-section" id="contact" tabIndex={-1}>
                 <h2>Get in touch</h2>
                 <div className="portfolio-actions">
-                    <a className="portfolio-button" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/"><Icon name="external"/>LinkedIn</a>
-                    <a className="portfolio-button" href="https://github.com/Clxiu"><Icon name="external"/>GitHub</a>
-                    <a className="portfolio-button" href="https://facebook.com/lingxiu.cai.1"><Icon name="external"/>Facebook</a>
-                    <a className="portfolio-button" href="https://discordapp.com/users/linn_710"><Icon name="external"/>Discord</a>
+                    <a className="portfolio-button" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/"><Icon name="linkedin"/>LinkedIn</a>
+                    <a className="portfolio-button" href="https://github.com/Clxiu"><Icon name="github"/>GitHub</a>
+                    <a className="portfolio-button" href="https://facebook.com/lingxiu.cai.1"><Icon name="facebook"/>Facebook</a>
+                    <a className="portfolio-button" href="https://discordapp.com/users/linn_710"><Icon name="discord"/>Discord</a>
                 </div>
             </footer>
         </div>
