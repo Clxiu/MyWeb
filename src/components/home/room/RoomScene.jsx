@@ -28,9 +28,9 @@ function CameraZoom({zoom}) {
     return null;
 }
 
-const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
+const RoomScene = React.memo(function RoomScene({weather, darkMode = false, zoom = 1}) {
     return (
-        <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} dpr={[1, 1.5]} gl={{localClippingEnabled: true, powerPreference: "low-power"}} shadows camera={{position: [150, 60, 230], fov: 55}}>
+        <Canvas frameloop="always" fallback={<p>WebGL is unavailable in this browser.</p>} dpr={[1, 1.5]} gl={{localClippingEnabled: true, powerPreference: "low-power"}} shadows camera={{position: [150, 60, 230], fov: 55}}>
             <CameraZoom zoom={zoom}/>
             <RoomLighting darkMode={darkMode} weather={weather}/>
 
@@ -68,7 +68,7 @@ const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
                 <meshStandardMaterial color="#A17B5E" transparent opacity={1}/>
             </mesh>
 
-            <Suspense fallback={null}><Cloud/></Suspense>
+            {weather !== "clear" && <Suspense fallback={null}><Cloud/></Suspense>}
             <Suspense fallback={null}><Desk/></Suspense>
             <Suspense fallback={null}><Lamp darkMode={darkMode}/></Suspense>
             <Suspense fallback={null}><Window/></Suspense>
@@ -80,8 +80,8 @@ const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
             <Suspense fallback={null}><Cat/></Suspense>
             <RoomDetails darkMode={darkMode}/>
             {weather === "rain" && <Suspense fallback={null}><RainEffect/></Suspense>}
-            {weather === "clear" && !darkMode && <Suspense fallback={null}><SunEffect/></Suspense>}
-            {weather === "drizzle" && <Suspense fallback={null}><DrizzleEffect/></Suspense>}
+            {weather === "clear" && (darkMode ? <mesh position={[-20,85,25]}><sphereGeometry args={[8,24,16]}/><meshBasicMaterial color="#e0ecff"/></mesh> : <Suspense fallback={null}><SunEffect/></Suspense>)}
+            {weather === "drizzle" && <Suspense fallback={null}><DrizzleEffect darkMode={darkMode}/></Suspense>}
             {weather === "snow" && <Suspense fallback={null}><SnowEffect/></Suspense>}
             {weather === "thunderstorm" && <Suspense fallback={null}><ThunderEffect/></Suspense>}
             {weather === "mist" && <Suspense fallback={null}><MistEffect/></Suspense>}
@@ -89,6 +89,6 @@ const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
             <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} minPolarAngle={0.35} maxPolarAngle={Math.PI / 2.1}/>
         </Canvas>
     );
-};
+});
 
 export default RoomScene;
