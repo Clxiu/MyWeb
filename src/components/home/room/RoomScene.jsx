@@ -68,7 +68,7 @@ const RoomScene = React.memo(function RoomScene({weather, darkMode = false, zoom
                 <meshStandardMaterial color="#A17B5E" transparent opacity={1}/>
             </mesh>
 
-            <Suspense fallback={null}><Cloud sleeping={darkMode && weather === "clear"}/></Suspense>
+            <Suspense fallback={null}><Cloud nightcap={darkMode} sleeping={darkMode && weather === "clear"}/></Suspense>
             <Suspense fallback={null}><Desk/></Suspense>
             <Suspense fallback={null}><Lamp darkMode={darkMode}/></Suspense>
             <Suspense fallback={null}><Window/></Suspense>
