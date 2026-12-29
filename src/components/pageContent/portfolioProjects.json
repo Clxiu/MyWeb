@@ -91,6 +91,330 @@
     {
         "year": "2020",
         "title": "Deloitte Virtual Internship",
-        "description": "Analysed COVID-19-related Twitter posts from New Zealand to identify common themes and understand public sentiment."
+        "description": "Analysed 1,830 tweets from New Zealand during the COVID-19 period using topic modelling and sentiment analysis.",
+        "slug": "deloitte-virtual-internship",
+        "period": "July 2020 · Auckland, New Zealand",
+        "technologies": [
+            "Python",
+            "pandas",
+            "NumPy",
+            "NLTK",
+            "scikit-learn",
+            "Gensim",
+            "LDA",
+            "pyLDAvis",
+            "TextBlob",
+            "Matplotlib",
+            "Seaborn"
+        ],
+        "summary": "Our virtual internship project investigated public discussion and news coverage during the COVID-19 period in New Zealand. We transformed noisy Twitter data into a standardised text corpus, identified latent topics and quantified sentiment across 1,830 tweets. The sample also includes some unrelated news headlines.",
+        "sections": [
+            {
+                "title": "Data cleaning",
+                "text": "We loaded the CSV, removed DOCID, name and date_created, stripped punctuation and numbers, normalised case and whitespace, and applied the NLTK English stop-word list (179 words in our project). Tokenisation, lemmatisation and stemming produced a cleaned clean_body column.",
+                "steps": [
+                    "Read CSV and drop unused columns",
+                    "Normalise and remove noise",
+                    "Remove stop words and tokenise",
+                    "Lemmatise and stem",
+                    "Validate with word frequencies"
+                ]
+            },
+            {
+                "title": "Frequency validation",
+                "text": "We compared the ten most frequent terms before and after cleaning using NLTK FreqDist. In the cleaned data, covid, case and new were the three most frequent words, each appearing more than 500 times."
+            },
+            {
+                "title": "Topic modelling",
+                "text": "We transformed tweets into a document-term matrix using scikit-learn, with max_df=0.9 and min_df=25. The latter is an absolute document count when supplied as an integer. We began with three topics and iterated the model over different topic counts. The reported model had a C_v coherence of 0.47 and a perplexity-related score of −7.31; the report does not specify whether that score is log perplexity or another transformed measure.",
+                "steps": [
+                    "Vectorise cleaned text",
+                    "Filter common and rare terms",
+                    "Fit and iterate LDA models",
+                    "Evaluate coherence and reported perplexity score"
+                ]
+            },
+            {
+                "title": "Interpreting topics",
+                "text": "We used pyLDAvis to inspect topic prevalence and relationships. Its intertopic distance map represents topics as circles, while the term-frequency panel compares topic-specific and corpus-wide word frequencies. At relevance λ = 1, the three topics account for 38%, 33.3% and 28.7% of tokens respectively. The topic names below are interpretive labels based on the original ranked terms, not labels produced by the model."
+            },
+            {
+                "title": "Sentiment analysis",
+                "text": "We used TextBlob's rule-based sentiment analysis to score each tweet. Polarity ranges from −1 to +1, and subjectivity from 0 to 1. The notebook output labels small nonzero scores such as 0.075 and −0.05 as neutral, indicating a neutral band rather than a strict zero-only rule. The exact classification thresholds are not visible in the supplied evidence. Matplotlib was used to visualise the distribution."
+            },
+            {
+                "title": "Limitations and interpretation",
+                "text": "Lexicon-based sentiment analysis can misclassify domain-specific meanings, sarcasm, irony, negation, jokes and exaggeration. The report documents an example where a seemingly neutral or negative tweet was classified as positive. These results describe the sampled tweets, not the entire New Zealand population, and no dataset-specific classification accuracy was reported."
+            }
+        ],
+        "metrics": [
+            {
+                "value": "1,830",
+                "label": "Tweets analysed"
+            },
+            {
+                "value": "3",
+                "label": "Topics modelled"
+            },
+            {
+                "value": "0.47",
+                "label": "C_v topic coherence"
+            },
+            {
+                "value": "−7.31",
+                "label": "Reported perplexity-related score (definition not specified)"
+            }
+        ],
+        "sentiment": [
+            {
+                "label": "Positive",
+                "value": 46.9
+            },
+            {
+                "label": "Neutral",
+                "value": 43.9
+            },
+            {
+                "label": "Negative",
+                "value": 9.2
+            }
+        ],
+        "frequencyCharts": [
+            {
+                "label": "Before cleaning",
+                "terms": [
+                    "covid",
+                    "new",
+                    "cases",
+                    "health",
+                    "people",
+                    "latest",
+                    "number",
+                    "zealand",
+                    "today",
+                    "total"
+                ],
+                "values": [
+                    613,
+                    545,
+                    437,
+                    277,
+                    260,
+                    213,
+                    213,
+                    210,
+                    196,
+                    192
+                ]
+            },
+            {
+                "label": "After cleaning",
+                "terms": [
+                    "covid",
+                    "case",
+                    "new",
+                    "test",
+                    "updat",
+                    "peopl",
+                    "health",
+                    "zealand",
+                    "number",
+                    "latest"
+                ],
+                "values": [
+                    612,
+                    585,
+                    550,
+                    384,
+                    310,
+                    288,
+                    276,
+                    248,
+                    243,
+                    216
+                ]
+            }
+        ],
+        "topicEvidence": {
+            "code": "pyLDAvis.enable_notebook()\nvis = pyLDAvis.gensim.prepare(lda_model, doc_term_matrix, dictionary)\nvis",
+            "topics": [
+                {
+                    "id": 1,
+                    "share": 38,
+                    "label": "Alert levels and public response",
+                    "terms": [
+                        "level",
+                        "alert",
+                        "covid",
+                        "govt",
+                        "bit",
+                        "polic",
+                        "busi",
+                        "inform",
+                        "home",
+                        "peopl",
+                        "stay",
+                        "work",
+                        "week",
+                        "time",
+                        "new",
+                        "move",
+                        "council",
+                        "keep",
+                        "servic",
+                        "take",
+                        "get",
+                        "ourauckland",
+                        "christchurch",
+                        "need",
+                        "news",
+                        "year",
+                        "support",
+                        "safe",
+                        "one",
+                        "wellington"
+                    ],
+                    "description": "Alert levels, government measures, staying home, work and local public services."
+                },
+                {
+                    "id": 2,
+                    "share": 33.3,
+                    "label": "Case numbers and health updates",
+                    "terms": [
+                        "case",
+                        "new",
+                        "covid",
+                        "updat",
+                        "health",
+                        "number",
+                        "latest",
+                        "zealand",
+                        "total",
+                        "report",
+                        "confirm",
+                        "today",
+                        "live",
+                        "minist",
+                        "nation",
+                        "test",
+                        "watch",
+                        "director",
+                        "leader",
+                        "yesterday",
+                        "remain",
+                        "complet",
+                        "prime",
+                        "ministri",
+                        "medium",
+                        "gener",
+                        "one",
+                        "probabl",
+                        "bring",
+                        "hospit"
+                    ],
+                    "description": "New and confirmed cases, daily health updates, testing and official announcements."
+                },
+                {
+                    "id": 3,
+                    "share": 28.7,
+                    "label": "Testing and managed isolation",
+                    "terms": [
+                        "test",
+                        "repli",
+                        "peopl",
+                        "isol",
+                        "covidnz",
+                        "manag",
+                        "facil",
+                        "day",
+                        "contact",
+                        "stay",
+                        "june",
+                        "covid",
+                        "return",
+                        "one",
+                        "home",
+                        "auckland",
+                        "call",
+                        "includ",
+                        "neg",
+                        "save",
+                        "around",
+                        "case",
+                        "close",
+                        "new",
+                        "everyon",
+                        "keep",
+                        "man",
+                        "commun",
+                        "arriv",
+                        "result"
+                    ],
+                    "description": "Testing, managed isolation facilities, contact tracing, arrivals and community responses."
+                }
+            ]
+        },
+        "sentimentExamples": [
+            {
+                "body": "Govt outlines $200m support for Auckland Counc…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
+            },
+            {
+                "body": "Maxwell doesn't deserve 'special treatment' de…",
+                "polarity": 0.357143,
+                "subjectivity": 0.571429,
+                "label": "positive"
+            },
+            {
+                "body": "@TheAMShowNZ's #poll: Do you eat 5 or more se…",
+                "polarity": 0.5,
+                "subjectivity": 0.5,
+                "label": "positive"
+            },
+            {
+                "body": "'I felt so 'normal' again': White Island survi…",
+                "polarity": 0.075,
+                "subjectivity": 0.325,
+                "label": "neutral"
+            },
+            {
+                "body": "#BREAKING: Todd Muller resigns as National Par…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
+            },
+            {
+                "body": "Live updates: Todd Muller resigns as National …",
+                "polarity": 0.136364,
+                "subjectivity": 0.5,
+                "label": "positive"
+            },
+            {
+                "body": "'Open for business': Quarantine-free travel bu…",
+                "polarity": -0.05,
+                "subjectivity": 0.45,
+                "label": "neutral"
+            },
+            {
+                "body": "'Compelling' evidence COVID-19 cases increase …",
+                "polarity": 0.3,
+                "subjectivity": 0.6,
+                "label": "positive"
+            },
+            {
+                "body": "'I am shocked': The AM Show hosts react to Tod…",
+                "polarity": -0.7,
+                "subjectivity": 0.8,
+                "label": "negative"
+            },
+            {
+                "body": "Poll: Who should be the next National Party le…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
+            }
+        ]
     }
 ]
