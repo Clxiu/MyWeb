@@ -1,8 +1,9 @@
-import React, {lazy, Suspense} from "react";
+import React, {lazy, Suspense, useState} from "react";
 import {Link} from "react-router-dom";
 import Home from "../home/homes/Home";
 import Branding from "../home/branding/Branding";
 import About from "../home/about/About";
+import Icon from "../Icon";
 import projects from "./portfolioProjects.json";
 
 class WeatherRoomBoundary extends React.Component {
@@ -22,17 +23,18 @@ class WeatherRoomBoundary extends React.Component {
 const WeatherRoom = lazy(() => import("../home/room/WeatherRoom"));
 
 export default function HomePages() {
+    const [weatherActive, setWeatherActive] = useState(false);
     return (
         <div className="site-shell">
             <Home/>
             <section className="portfolio-section" id="weather" tabIndex={-1} aria-labelledby="weather-title">
                 <h2 id="weather-title">Weather room</h2>
                 <p>Search for a city to see its weather in the 3D room, or try a simulation.</p>
-                <WeatherRoomBoundary>
+                {weatherActive ? <WeatherRoomBoundary>
                     <Suspense fallback={<p role="status">Loading weather room…</p>}>
                         <WeatherRoom/>
                     </Suspense>
-                </WeatherRoomBoundary>
+                </WeatherRoomBoundary> : <div className="weather-load"><button className="portfolio-button filled" onClick={() => setWeatherActive(true)}>Load interactive 3D room</button><span>3D models load only when requested.</span></div>}
             </section>
             <section className="portfolio-section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
                 <h2 id="projects-title">Selected projects</h2>
@@ -73,10 +75,10 @@ export default function HomePages() {
             <footer className="portfolio-section contact-section" id="contact" tabIndex={-1}>
                 <h2>Get in touch</h2>
                 <div className="portfolio-actions">
-                    <a className="portfolio-button" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">LinkedIn</a>
-                    <a className="portfolio-button" href="https://github.com/Clxiu">GitHub</a>
-                    <a className="portfolio-button" href="https://facebook.com/lingxiu.cai.1">Facebook</a>
-                    <a className="portfolio-button" href="https://discordapp.com/users/linn_710">Discord</a>
+                    <a className="portfolio-button" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/"><Icon name="external"/>LinkedIn</a>
+                    <a className="portfolio-button" href="https://github.com/Clxiu"><Icon name="external"/>GitHub</a>
+                    <a className="portfolio-button" href="https://facebook.com/lingxiu.cai.1"><Icon name="external"/>Facebook</a>
+                    <a className="portfolio-button" href="https://discordapp.com/users/linn_710"><Icon name="external"/>Discord</a>
                 </div>
             </footer>
         </div>
