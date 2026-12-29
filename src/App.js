@@ -3,12 +3,12 @@ import {BrowserRouter, Link, Route, Routes, useLocation, useNavigate} from "reac
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import Header from "./components/home/header/Header";
-import HomePages from "./components/pageContent/HomePages";
+import HomePages, {warmWeatherRoom} from "./components/pageContent/HomePages";
+import CoverGame from "./components/home/coverGame/CoverGame";
 
 const TrendsPage = lazy(() => import("./components/pageContent/TrendsPage"));
 const ProjectPage = lazy(() => import("./components/pageContent/ProjectPage"));
 const BackgroundPages = lazy(() => import("./components/pageContent/BackgroundPages"));
-const CoverGame = lazy(() => import("./components/home/coverGame/CoverGame"));
 
 function ScrollToPage() {
     const {pathname, hash} = useLocation();
@@ -46,7 +46,7 @@ export default function App() {
             <main id="main-content" tabIndex={-1}>
                 <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
-                        <Route index element={<HomePages/>}/>
+                        <Route index element={<HomeEntry/>}/>
                         <Route path="background" element={<BackgroundPages/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="trends" element={<TrendsPage/>}/>
@@ -80,6 +80,36 @@ function SectionMotion() {
         return () => { mutations.disconnect(); observer.disconnect(); };
     }, [pathname]);
     return null;
+}
+
+const INTRO_DELAY = 60 * 60 * 1000;
+
+function HomeEntry() {
+    const {hash} = useLocation();
+    const [showOpening, setShowOpening] = useState(() => {
+        const visitedAt = Number(localStorage.getItem("gameCompletedTimestamp"));
+        return !visitedAt || Date.now() - visitedAt >= INTRO_DELAY;
+    });
+    const [focusHome, setFocusHome] = useState(false);
+
+    useEffect(() => {
+        if (!showOpening || hash || navigator.connection?.saveData) return;
+        // Give the opening game the first paint, then warm the room automatically.
+        const id = window.setTimeout(() => warmWeatherRoom(), 700);
+        return () => window.clearTimeout(id);
+    }, [showOpening, hash]);
+
+    const enterSite = useCallback(() => {
+        localStorage.setItem("gameCompletedTimestamp", String(Date.now()));
+        setShowOpening(false);
+        setFocusHome(true);
+    }, []);
+
+    useEffect(() => {
+        if (focusHome) document.getElementById("hero-title")?.focus({preventScroll: true});
+    }, [focusHome]);
+
+    return showOpening && !hash ? <CoverGame opening onGameComplete={enterSite}/> : <HomePages/>;
 }
 
 function GamePage() {
