@@ -69,7 +69,7 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
         const temp = (-15 + Math.random() * 30).toFixed(1)
         const temp2 = (-10 + Math.random() * 30).toFixed(1)
         setWeatherData({
-            name: "Weather simulation",
+            name: "Random weather",
             temp: (Math.min(temp, temp2) + Math.random() * Math.abs(temp - temp2)).toFixed(1),
             temp_min: Math.min(temp, temp2),
             temp_max: Math.max(temp, temp2),
@@ -105,11 +105,9 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
                     value={inputCity}
                     onChange={(e) => setInputCity(e.target.value)}
                 />
-                <button type="submit">Search</button>
+                <button type="submit" className="weather-icon-button" aria-label="Search city" title="Search city"><Icon name="search"/></button>
+                <button type="button" className="weather-icon-button" onClick={handleChangeWeather} aria-label="Random weather" title="Random weather"><Icon name="dice"/></button>
             </form>
-            <div className="weather-actions">
-                <button type="button" onClick={handleChangeWeather}>Simulate weather</button>
-            </div>
             </div>
         </div>
     );
