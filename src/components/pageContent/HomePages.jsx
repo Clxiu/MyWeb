@@ -1,4 +1,4 @@
-import React, {lazy, Suspense, useState} from "react";
+import React, {lazy, Suspense, useEffect, useRef, useState} from "react";
 import {Link} from "react-router-dom";
 import Home from "../home/homes/Home";
 import Branding from "../home/branding/Branding";
@@ -20,21 +20,36 @@ class WeatherRoomBoundary extends React.Component {
     }
 }
 
-const WeatherRoom = lazy(() => import("../home/room/WeatherRoom"));
+const loadWeatherRoom = () => import("../home/room/WeatherRoom");
+const WeatherRoom = lazy(loadWeatherRoom);
+export function warmWeatherRoom() {
+    return loadWeatherRoom().then(module => module.preloadRoom()).catch(() => {});
+}
 
 export default function HomePages() {
     const [weatherActive, setWeatherActive] = useState(false);
+    const weatherSection = useRef(null);
+    useEffect(() => {
+        const activate = () => setWeatherActive(true);
+        // Start automatically after the home page has painted, or sooner near the viewport.
+        const timer = window.setTimeout(activate, 350);
+        const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) activate();
+        }, {rootMargin: "600px"}) : null;
+        if (weatherSection.current) observer?.observe(weatherSection.current);
+        return () => { window.clearTimeout(timer); observer?.disconnect(); };
+    }, []);
     return (
         <div className="site-shell">
             <Home/>
-            <section className="portfolio-section" id="weather" tabIndex={-1} aria-labelledby="weather-title">
+            <section className="portfolio-section" id="weather" ref={weatherSection} tabIndex={-1} aria-labelledby="weather-title">
                 <h2 id="weather-title">Weather room</h2>
                 <p>Search for a city to see its weather in the 3D room, or try a simulation.</p>
                 {weatherActive ? <WeatherRoomBoundary>
-                    <Suspense fallback={<p role="status">Loading weather room…</p>}>
+                    <Suspense fallback={<div className="weather-load" role="status">Loading weather room…</div>}>
                         <WeatherRoom/>
                     </Suspense>
-                </WeatherRoomBoundary> : <div className="weather-load"><button className="portfolio-button filled" onClick={() => setWeatherActive(true)}>Load interactive 3D room</button><span>3D models load only when requested.</span></div>}
+                </WeatherRoomBoundary> : <div className="weather-load" role="status">Preparing the 3D room…</div>}
             </section>
             <section className="portfolio-section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
                 <h2 id="projects-title">Selected projects</h2>
