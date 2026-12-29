@@ -42,10 +42,11 @@ export default function App() {
             <a className="skip-link" href="#main-content">Skip to content</a>
             <Header darkMode={darkMode} onToggleTheme={() => setDarkMode(mode => !mode)}/>
             <ScrollToPage/>
+            <SectionMotion/>
             <main id="main-content" tabIndex={-1}>
                 <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
-                        <Route index element={<HomeEntry/>}/>
+                        <Route index element={<HomePages/>}/>
                         <Route path="background" element={<BackgroundPages/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="trends" element={<TrendsPage/>}/>
@@ -58,27 +59,27 @@ export default function App() {
     );
 }
 
-const INTRO_DELAY = 60 * 60 * 1000;
-
-function HomeEntry() {
-    const {hash} = useLocation();
-    const [showOpening, setShowOpening] = useState(() => {
-        const visitedAt = Number(localStorage.getItem("gameCompletedTimestamp"));
-        return !visitedAt || Date.now() - visitedAt >= INTRO_DELAY;
-    });
-    const [focusHome, setFocusHome] = useState(false);
-
-    const enterSite = useCallback(() => {
-        localStorage.setItem("gameCompletedTimestamp", String(Date.now()));
-        setShowOpening(false);
-        setFocusHome(true);
-    }, []);
-
+function SectionMotion() {
+    const {pathname} = useLocation();
     useEffect(() => {
-        if (focusHome) document.getElementById("hero-title")?.focus({preventScroll: true});
-    }, [focusHome]);
-
-    return showOpening && !hash ? <CoverGame opening onGameComplete={enterSite}/> : <HomePages/>;
+        if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const seen = new WeakSet();
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal");
+                observer.unobserve(entry.target);
+            }
+        }), {threshold: 0.08});
+        const scan = () => document.querySelectorAll(".portfolio-section").forEach(section => {
+            if (!seen.has(section)) { seen.add(section); observer.observe(section); }
+        });
+        scan();
+        const mutations = new MutationObserver(scan);
+        const main = document.getElementById("main-content");
+        if (main) mutations.observe(main, {childList: true, subtree: true});
+        return () => { mutations.disconnect(); observer.disconnect(); };
+    }, [pathname]);
+    return null;
 }
 
 function GamePage() {
