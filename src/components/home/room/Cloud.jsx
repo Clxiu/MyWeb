@@ -3,15 +3,19 @@ import {useGLTF} from "@react-three/drei";
 import {useFrame} from "@react-three/fiber";
 import {Box3, Vector3, CatmullRomCurve3} from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
+import {MeshoptDecoder} from "three/examples/jsm/libs/meshopt_decoder.module.js";
+
+// Pages compresses deployed GLBs with EXT_meshopt_compression.
+const accessoryLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 let hatPromise;
 let maskPromise;
 function loadMask() {
-    if (!maskPromise) maskPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleep-mask-optimized.glb`).catch(error => {maskPromise = undefined; throw error;});
+    if (!maskPromise) maskPromise = accessoryLoader.loadAsync(`${process.env.PUBLIC_URL}/models/sleep-mask-optimized.glb`).catch(error => {maskPromise = undefined; throw error;});
     return maskPromise;
 }
 function loadHat() {
-    if (!hatPromise) hatPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat-optimized.glb`).catch(error => {hatPromise = undefined; throw error;});
+    if (!hatPromise) hatPromise = accessoryLoader.loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat-optimized.glb`).catch(error => {hatPromise = undefined; throw error;});
     return hatPromise;
 }
 
@@ -19,7 +23,7 @@ function useSleepingHat() {
     const [hat, setHat] = useState(null);
     useEffect(() => {
         let active = true;
-        loadHat().then(gltf => {if (active) setHat(gltf.scene);}).catch(() => {});
+        loadHat().then(gltf => {if (active) setHat(gltf.scene);}).catch(error => {if (active) console.warn("Sleeping hat GLB load failed:", error);});
         return () => {active = false;};
     }, []);
     return useMemo(() => {
@@ -38,7 +42,7 @@ function useSleepMask(enabled) {
     useEffect(() => {
         if (!enabled) return;
         let active = true;
-        loadMask().then(gltf => {if (active) setScene(gltf.scene);}).catch(() => {});
+        loadMask().then(gltf => {if (active) setScene(gltf.scene);}).catch(error => {if (active) console.warn("Sleep mask GLB load failed:", error);});
         return () => {active = false;};
     }, [enabled]);
     return useMemo(() => {
