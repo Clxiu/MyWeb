@@ -1,7 +1,9 @@
-import React, {Suspense} from "react";
-import {Canvas} from "@react-three/fiber";
+import React, {Suspense, useEffect} from "react";
+import {Canvas, useThree} from "@react-three/fiber";
 import {OrbitControls} from "@react-three/drei";
 
+import RoomLighting from "./RoomLighting";
+import RoomDetails from "./RoomDetails";
 import Desk from "./Desk";
 import Cloud from "./Cloud";
 import Lamp from "./Lamp"
@@ -20,11 +22,17 @@ import ThunderEffect from "./ThunderEffect";
 import MistEffect from "./MistEffect";
 import WindEffect from "./WindEffect";
 
-const RoomScene = ({weather}) => {
+function CameraZoom({zoom}) {
+    const camera = useThree(state=>state.camera);
+    useEffect(()=>{camera.zoom=zoom;camera.updateProjectionMatrix();},[camera,zoom]);
+    return null;
+}
+
+const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
     return (
         <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} dpr={[1, 1.5]} gl={{localClippingEnabled: true, powerPreference: "low-power"}} shadows camera={{position: [150, 60, 230], fov: 55}}>
-            <ambientLight intensity={1.5}/>
-            <directionalLight position={[10, 20, 10]} intensity={2} castShadow color="#ffffff"/>
+            <CameraZoom zoom={zoom}/>
+            <RoomLighting darkMode={darkMode} weather={weather}/>
 
             {/* floor */}
             <mesh receiveShadow position={[0, -54, 30]}>
@@ -62,7 +70,7 @@ const RoomScene = ({weather}) => {
 
             <Suspense fallback={null}><Cloud/></Suspense>
             <Suspense fallback={null}><Desk/></Suspense>
-            <Suspense fallback={null}><Lamp/></Suspense>
+            <Suspense fallback={null}><Lamp darkMode={darkMode}/></Suspense>
             <Suspense fallback={null}><Window/></Suspense>
             <Suspense fallback={null}><SmallDesk/></Suspense>
             <Suspense fallback={null}><Plant/></Suspense>
@@ -70,14 +78,15 @@ const RoomScene = ({weather}) => {
             <Suspense fallback={null}><Book/></Suspense>
             <Suspense fallback={null}><Guitar/></Suspense>
             <Suspense fallback={null}><Cat/></Suspense>
+            <RoomDetails darkMode={darkMode}/>
             {weather === "rain" && <Suspense fallback={null}><RainEffect/></Suspense>}
-            {weather === "clear" && <Suspense fallback={null}><SunEffect/></Suspense>}
+            {weather === "clear" && !darkMode && <Suspense fallback={null}><SunEffect/></Suspense>}
             {weather === "drizzle" && <Suspense fallback={null}><DrizzleEffect/></Suspense>}
             {weather === "snow" && <Suspense fallback={null}><SnowEffect/></Suspense>}
             {weather === "thunderstorm" && <Suspense fallback={null}><ThunderEffect/></Suspense>}
             {weather === "mist" && <Suspense fallback={null}><MistEffect/></Suspense>}
             {weather === "wind" && <Suspense fallback={null}><WindEffect/></Suspense>}
-            <OrbitControls enableZoom={false}/>
+            <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} minPolarAngle={0.35} maxPolarAngle={Math.PI / 2.1}/>
         </Canvas>
     );
 };

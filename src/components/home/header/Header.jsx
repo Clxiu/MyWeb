@@ -39,7 +39,6 @@ export default function Header({darkMode, onToggleTheme}) {
                         <button type="button" className="project-nav-toggle" ref={toggle} aria-label="Show project links" aria-expanded={menuOpen} aria-controls="project-nav-list" onClick={()=>setMenuOpen(open=>!open)}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
                         <div className="project-nav-menu" id="project-nav-list" hidden={!menuOpen}>{orbitProjects.map(project=><Link key={project.title} to={project.route} onClick={()=>setMenuOpen(false)}>{project.title}</Link>)}</div>
                     </div>
-                    <NavLink to="/trends">Trends</NavLink>
                     <NavLink to="/background">Background</NavLink>
                     <Link to="/#contact">Contact</Link>
                 </nav>
