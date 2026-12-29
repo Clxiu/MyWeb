@@ -17,7 +17,7 @@ const weatherIcons = {
     unknown: <Icon name="unknown"/>,
 };
 
-const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
+const WeatherFetcher = ({onWeatherChange, dragHandle}) => {
     const [inputCity, setInputCity] = useState("");
     const [weatherData, setWeatherData] = useState(null);
 
@@ -69,7 +69,7 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
         const temp = (-15 + Math.random() * 30).toFixed(1)
         const temp2 = (-10 + Math.random() * 30).toFixed(1)
         setWeatherData({
-            name: "Weather simulation",
+            name: "Random weather",
             temp: (Math.min(temp, temp2) + Math.random() * Math.abs(temp - temp2)).toFixed(1),
             temp_min: Math.min(temp, temp2),
             temp_max: Math.max(temp, temp2),
@@ -81,14 +81,17 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
 
     return (
         <div className="weather-widget">
-            {!weatherData && <p className="weather-status" role="status">Weather unavailable · expand to search</p>}
+            {!weatherData && <div className="weather-summary-row">{dragHandle}<p className="weather-status" role="status">Weather unavailable</p></div>}
             {weatherData && (
                 <div className="weather-info">
                     <div className="weather-header">
-                        <h4>{weatherData.name}</h4>
+                        <div className="weather-summary-row">
+                        {dragHandle}
+                        <h4 title={weatherData.name}>{weatherData.name}</h4>
                         <div className="temp-icon">
                             <span className="icon" role="img" aria-label={weatherData.condition}>{weatherData.icon}</span>
                             <span className="temp">{weatherData.temp}°C</span>
+                        </div>
                         </div>
                         <p className="min-max">
                             L: {weatherData.temp_min}°C H: {weatherData.temp_max}°C
@@ -97,7 +100,6 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
                 </div>
             )}
 
-            <div id="world-weather-controls" hidden={!expanded}>
             <form className="weather-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
@@ -105,12 +107,9 @@ const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
                     value={inputCity}
                     onChange={(e) => setInputCity(e.target.value)}
                 />
-                <button type="submit">Search</button>
+                <button type="submit" className="weather-icon-button" aria-label="Search city" title="Search city"><Icon name="search"/></button>
+                <button type="button" className="weather-icon-button" onClick={handleChangeWeather} aria-label="Random weather" title="Random weather"><Icon name="dice"/></button>
             </form>
-            <div className="weather-actions">
-                <button type="button" onClick={handleChangeWeather}>Simulate weather</button>
-            </div>
-            </div>
         </div>
     );
 };
