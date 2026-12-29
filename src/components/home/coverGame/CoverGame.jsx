@@ -1,5 +1,5 @@
 import Icon from "../../Icon";
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useLayoutEffect, useRef, useState} from "react";
 import "./CoverGame.css";
 
 const START = 12;
@@ -9,6 +9,17 @@ export default function CoverGame({onGameComplete, opening = false}) {
     const [position, setPosition] = useState(START);
     const [jumping, setJumping] = useState(false);
     const [cleared, setCleared] = useState(false);
+    const skipButton = useRef(null);
+    useLayoutEffect(() => {
+        document.documentElement.classList.add("game-viewport");
+        document.body.classList.add("game-viewport");
+        skipButton.current?.focus({preventScroll: true});
+        return () => {
+            document.documentElement.classList.remove("game-viewport");
+            document.body.classList.remove("game-viewport");
+        };
+    }, []);
+
     const currentPosition = useRef(START);
     const held = useRef(new Set());
     const jumpTimer = useRef();
@@ -35,7 +46,7 @@ export default function CoverGame({onGameComplete, opening = false}) {
         const resetKeys = () => held.current.clear();
         const keyDown = (event) => {
             if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            if (event.key === "Escape" && opening) {
+            if (event.key === "Escape") {
                 onGameComplete();
             } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
                 event.preventDefault();
@@ -94,14 +105,15 @@ export default function CoverGame({onGameComplete, opening = false}) {
     );
 
     return (
-        <section className="cover-game site-shell" aria-labelledby="cover-game-title">
+        <section className="cover-game cover-game-fullscreen" aria-labelledby="cover-game-title">
             <div className="cover-game-heading">
                 <div>
+                    <p className="cover-game-brand" aria-hidden="true">LINGX.DEV / PLAY</p>
                     <h1 id="cover-game-title">{opening ? "Welcome to LingX.dev" : "Mini platformer"}</h1>
                     <p>Jump under the mystery box{opening ? " to enter the site." : " to finish."}</p>
                 </div>
-                <button className="portfolio-button filled" type="button" onClick={onGameComplete}>
-                    {opening ? "Skip to website" : "Back to projects"}
+                <button className="portfolio-button cover-skip" ref={skipButton} type="button" onClick={onGameComplete}>
+                    {opening ? "Skip to website" : "Back to projects"} <Icon name="right"/>
                 </button>
             </div>
             <div className="cover-stage" aria-hidden="true">
@@ -109,7 +121,7 @@ export default function CoverGame({onGameComplete, opening = false}) {
                 <div className={`cover-player ${jumping ? "jump" : ""}`} style={{left: `${position}%`}}/>
             </div>
             <div className="cover-game-controls">
-                <p role="status">{cleared ? "Mystery box hit!" : "Use ← → to move and ↑ or Space to jump."}</p>
+                <p role="status">{cleared ? "Mystery box hit!" : "← → Move · ↑ / Space Jump"}</p>
                 <div className="cover-direction-buttons" aria-label="Game controls" role="group">
                     {moveButton("ArrowLeft", "Move left", <Icon name="left"/>)}
                     <button type="button" aria-label="Jump" onClick={jump}><span aria-hidden="true"><Icon name="up"/></span></button>
