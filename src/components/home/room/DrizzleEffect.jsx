@@ -3,7 +3,7 @@ import {useFrame, useThree} from "@react-three/fiber";
 import {MeshReflectorMaterial, useGLTF} from "@react-three/drei";
 import * as THREE from "three";
 
-const DrizzleEffect = ({weather}) => {
+const DrizzleEffect = ({darkMode = false}) => {
     const rainRef = useRef();
     const groundRef = useRef();
     const sunRef = useRef();
@@ -27,6 +27,7 @@ const DrizzleEffect = ({weather}) => {
 
     // initialize rain particles as line segments
     const rainCount = 1500;
+    const {geometry, material, speeds} = useMemo(() => {
     const positions = new Float32Array(rainCount * 6);
     const speeds = [];
 
@@ -52,6 +53,10 @@ const DrizzleEffect = ({weather}) => {
         opacity: 0.2,
         depthWrite: false,
     });
+
+    return {geometry, material, speeds};
+    }, []);
+    useEffect(() => () => {geometry.dispose(); material.dispose();}, [geometry, material]);
 
     // ripple shader setup
     useEffect(() => {
@@ -136,19 +141,22 @@ const DrizzleEffect = ({weather}) => {
         groundRef.current.add(ripplePlane);
 
         // animate ripple time
+        let frame;
         const update = () => {
             rippleMaterial.uniforms.uTime.value = clock.getElapsedTime();
-            requestAnimationFrame(update);
+            frame = requestAnimationFrame(update);
         };
         update();
-    }, [drizzleScene, clock, camera]);
+        return () => {cancelAnimationFrame(frame); ripplePlane.removeFromParent(); geometryPlane.dispose(); rippleMaterial.dispose();};
+    }, [drizzleScene, clock, camera, geometry]);
 
     // raindrop movement
-    useFrame(() => {
+    useFrame((_, delta) => {
+        const step = Math.min(delta, .05) * 60;
         const pos = geometry.attributes.position.array;
         for (let i = 0; i < rainCount; i++) {
-            pos[i * 6 + 1] -= speeds[i];
-            pos[i * 6 + 4] -= speeds[i];
+            pos[i * 6 + 1] -= speeds[i] * step;
+            pos[i * 6 + 4] -= speeds[i] * step;
 
             // reset raindrop when hits the ground
             if (pos[i * 6 + 1] < -50) {
@@ -194,7 +202,7 @@ const DrizzleEffect = ({weather}) => {
             <group ref={groundRef}/>
 
             {/* transparent sun */}
-            <primitive ref={sunRef} object={sun2} position={[-8, 75, 15]} scale={7}/>
+            <primitive ref={sunRef} object={sun2} position={[-8, 75, 15]} scale={7} visible={!darkMode}/>
         </>
     );
 };
