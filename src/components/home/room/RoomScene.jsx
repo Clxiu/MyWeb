@@ -1,4 +1,4 @@
-import {React} from "react";
+import React, {Suspense} from "react";
 import {Canvas} from "@react-three/fiber";
 import {OrbitControls} from "@react-three/drei";
 
@@ -22,7 +22,7 @@ import WindEffect from "./WindEffect";
 
 const RoomScene = ({weather}) => {
     return (
-        <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} gl={{localClippingEnabled: true}} shadows camera={{position: [150, 60, 230], fov: 55}}>
+        <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} dpr={[1, 1.5]} gl={{localClippingEnabled: true, powerPreference: "low-power"}} shadows camera={{position: [150, 60, 230], fov: 55}}>
             <ambientLight intensity={1.5}/>
             <directionalLight position={[10, 20, 10]} intensity={2} castShadow color="#ffffff"/>
 
@@ -60,23 +60,23 @@ const RoomScene = ({weather}) => {
                 <meshStandardMaterial color="#A17B5E" transparent opacity={1}/>
             </mesh>
 
-            <Cloud/>
-            <Desk/>
-            <Lamp/>
-            <Window/>
-            <SmallDesk/>
-            <Plant/>
-            <Rhythm/>
-            <Book/>
-            <Guitar/>
-            <Cat/>
-            {weather === "rain" && <RainEffect/>}
-            {weather === "clear" && <SunEffect/>}
-            {weather === "drizzle" && <DrizzleEffect/>}
-            {weather === "snow" && <SnowEffect/>}
-            {weather === "thunderstorm" && <ThunderEffect/>}
-            {weather === "mist" && <MistEffect/>}
-            {weather === "wind" && <WindEffect/>}
+            <Suspense fallback={null}><Cloud/></Suspense>
+            <Suspense fallback={null}><Desk/></Suspense>
+            <Suspense fallback={null}><Lamp/></Suspense>
+            <Suspense fallback={null}><Window/></Suspense>
+            <Suspense fallback={null}><SmallDesk/></Suspense>
+            <Suspense fallback={null}><Plant/></Suspense>
+            <Suspense fallback={null}><Rhythm/></Suspense>
+            <Suspense fallback={null}><Book/></Suspense>
+            <Suspense fallback={null}><Guitar/></Suspense>
+            <Suspense fallback={null}><Cat/></Suspense>
+            {weather === "rain" && <Suspense fallback={null}><RainEffect/></Suspense>}
+            {weather === "clear" && <Suspense fallback={null}><SunEffect/></Suspense>}
+            {weather === "drizzle" && <Suspense fallback={null}><DrizzleEffect/></Suspense>}
+            {weather === "snow" && <Suspense fallback={null}><SnowEffect/></Suspense>}
+            {weather === "thunderstorm" && <Suspense fallback={null}><ThunderEffect/></Suspense>}
+            {weather === "mist" && <Suspense fallback={null}><MistEffect/></Suspense>}
+            {weather === "wind" && <Suspense fallback={null}><WindEffect/></Suspense>}
             <OrbitControls enableZoom={false}/>
         </Canvas>
     );

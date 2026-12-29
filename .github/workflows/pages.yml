@@ -36,6 +36,8 @@ jobs:
         env:
           PUBLIC_URL: ${{ steps.pages.outputs.base_path }}
           CI: 'false'
+      - name: Optimize deployed GLB assets
+        run: bash scripts/optimize-models.sh build/models
       - name: Add entry points for direct links
         run: |
           project_routes=$(node -p 'require("./src/components/pageContent/portfolioProjects.json").filter(project => project.slug).map(project => "projects/" + project.slug).join(" ")')

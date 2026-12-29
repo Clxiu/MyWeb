@@ -94,12 +94,24 @@ function TermHistory({history, asOf, term}) {
     );
 }
 
+function RisingCloud({words, onSelect}) {
+    const max = Math.max(0.01, ...words.map(word => word.rate_change_pp));
+    return <div className="rising-cloud" aria-label="Rising terms word cloud">
+        {words.map((word, index) => <button key={word.term} type="button" className="cloud-word"
+            style={{"--word-size": (1 + 2.1 * Math.sqrt(Math.max(0, word.rate_change_pp) / max)) + "rem", "--word-tone": index % 3}}
+            title={word.term + " · +" + word.rate_change_pp.toFixed(2) + " pp"}
+            aria-label={"View history for " + word.term + ", up " + word.rate_change_pp.toFixed(2) + " percentage points"}
+            onClick={() => onSelect(word.term)}>{word.term}</button>)}
+    </div>;
+}
+
 export default function TrendsPage() {
     const [data, setData] = useState(null);
     const [failed, setFailed] = useState(false);
     const [input, setInput] = useState("");
     const [term, setTerm] = useState("");
     const [error, setError] = useState("");
+    const [showTermsTable, setShowTermsTable] = useState(false);
 
     useEffect(() => {
         const request = new AbortController();
@@ -172,7 +184,15 @@ export default function TrendsPage() {
                 <section className="portfolio-section" aria-labelledby="rising-title">
                     <h2 id="rising-title">Rising terms</h2>
                     <p>Change in share of unique headlines compared with the prior seven-day sample.</p>
-                    <div className="trend-table-scroll" tabIndex={0} role="region" aria-label="Rising terms">
+                    {data.report.trending_words.length > 0 && <>
+                        <RisingCloud words={data.report.trending_words} onSelect={value => {
+                            setTerm(value); setInput(value); setError("");
+                            document.getElementById("term-history")?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+                        }}/>
+                        <p className="cloud-caption">Larger words indicate greater growth. Select a term to explore its history.</p>
+                        <button type="button" className="portfolio-button" aria-expanded={showTermsTable} aria-controls="rising-table" onClick={() => setShowTermsTable(value => !value)}>{showTermsTable ? "Hide detailed table" : "Show detailed table"}</button>
+                    </>}
+                    <div id="rising-table" hidden={!showTermsTable} className="trend-table-scroll" tabIndex={0} role="region" aria-label="Rising terms">
                         <table className="trend-table">
                             <thead><tr><th scope="col">Term</th><th scope="col">Latest</th><th scope="col">Prior</th><th scope="col">Change</th><th scope="col">Example</th></tr></thead>
                             <tbody>{data.report.trending_words.map(word => (
@@ -203,7 +223,7 @@ export default function TrendsPage() {
                     </div>
                     {!data.report.topics.length && <p>No topic clusters met the threshold in this sample.</p>}
                 </section>
-                <section className="portfolio-section" aria-labelledby="history-title">
+                <section className="portfolio-section" id="term-history" aria-labelledby="history-title">
                     <h2 id="history-title">Term history</h2>
                     <form className="trend-form" onSubmit={submitTerm}>
                         <label htmlFor="trend-term">Word or phrase</label>

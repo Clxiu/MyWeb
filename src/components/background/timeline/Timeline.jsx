@@ -57,14 +57,16 @@ const Timeline = () => {
             <section className="portfolio-section" aria-labelledby="experience-title">
                 <h2 id="experience-title">Work experience</h2>
                 <div className="project-grid">
-                    <article className="portfolio-card">
-                        <h3>Topsort</h3>
+                    <article className="portfolio-card work-experience-card">
+                        <p className="eyebrow">Topsort</p>
+                        <h3>Software Engineer</h3>
+                        <p>Topsort builds auction-based advertising and retail media technology for marketplaces and retailers.</p>
                         <a className="text-link" href="https://www.linkedin.com/in/lingxiu-cai-67a2291b3/">See experience on LinkedIn</a>
                     </article>
                     <article className="portfolio-card work-experience-card">
                         <p className="eyebrow">Psyquility · Contract</p>
                         <h3>Software Developer</h3>
-                        <p>Jul?Oct 2025 ? Canberra, Australia ? Hybrid</p>
+                        <p>Jul–Oct 2025 · Canberra, Australia · Hybrid</p>
                         <p>Psyquility builds a neuro-inclusive well-being toolkit for focus, motivation, and emotion regulation.</p>
                         <ul>
                             <li>Built accessible React and TypeScript dashboards for individuals and organisations to track weekly emotion and engagement trends.</li>
@@ -76,7 +78,7 @@ const Timeline = () => {
                     <article className="portfolio-card work-experience-card">
                         <p className="eyebrow">Deloitte · Internship</p>
                         <h3>Auckland Virtual Internship Project Consultant</h3>
-                        <p>Jul 2020 ? Auckland, New Zealand</p>
+                        <p>Jul 2020 · Auckland, New Zealand</p>
                         <p>Analysed New Zealand COVID-19 tweets to identify major themes and summarise public sentiment for the client.</p>
                         <ul>
                             <li>Cleaned and validated tweet data using tokenisation, stop-word removal, lemmatisation, and frequency checks.</li>
@@ -97,10 +99,10 @@ const Timeline = () => {
                 <p>© 2025 All rights reserved.</p>
                 <div className="social-links">
                     <a href="https://github.com/Clxiu" target="_blank" rel="noreferrer" aria-label="GitHub">
-                        GitHub <Icon name="external"/>
+                        <Icon name="github"/> GitHub
                     </a>
                     <a href="https://linkedin.com/in/lingxiu-cai-67a2291b3" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                        LinkedIn <Icon name="external"/>
+                        <Icon name="linkedin"/> LinkedIn
                     </a>
                 </div>
             </footer>

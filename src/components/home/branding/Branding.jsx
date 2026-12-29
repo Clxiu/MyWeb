@@ -34,7 +34,7 @@ const Branding = () => {
                 {data.map((value) => (
                     <div className="portfolio-card" key={value.heading}>
                         <h3>{value.heading}</h3>
-                        <p>{value.desc}</p>
+                        <ul className="skill-tags" aria-label={value.heading}>{value.desc.split(", ").map(skill => <li className="skill-tag" key={skill}>{skill}</li>)}</ul>
                     </div>
                 ))}
             </div>
