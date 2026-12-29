@@ -8,6 +8,7 @@ import HomePages, {warmWeatherRoom} from "./components/pageContent/HomePages";
 import CoverGame from "./components/home/coverGame/CoverGame";
 
 const TrendsPage = lazy(() => import("./components/pageContent/TrendsPage"));
+const ProjectsPage = lazy(() => import("./components/pageContent/ProjectsPage"));
 const ProjectPage = lazy(() => import("./components/pageContent/ProjectPage"));
 const BackgroundPages = lazy(() => import("./components/pageContent/BackgroundPages"));
 
@@ -49,6 +50,7 @@ export default function App() {
                     <Routes>
                         <Route index element={<HomeEntry/>}/>
                         <Route path="background" element={<BackgroundPages/>}/>
+                        <Route path="projects" element={<ProjectsPage/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
                         <Route path="trends" element={<TrendsPage/>}/>
                         <Route path="game" element={<GamePage/>}/>
