@@ -65,7 +65,7 @@ function SleepAccessories({bounds, sleeping}) {
     ]), []);
     // A padded two-lobe sleep mask, stitched edge and wraparound strap.
     return <>
-        {sleeping && (mask ? <group position={[center.x,center.y-h*.06,front-width*.045]} rotation={[0,.32,0]} scale={width*.48/mask.size.x}>
+        {sleeping && (mask ? <group position={[center.x,center.y-h*.06,front-width*.16]} rotation={[0,.32,0]} scale={width*.24/mask.size.x}>
             <primitive object={mask.model} position={[-mask.center.x,-mask.center.y,-mask.back]}/>
         </group> : <group position={[center.x,center.y-h*.06,front]} scale={width}>
             <mesh position={[0,0,-.025]} scale={[.37,.066,.10]}>
