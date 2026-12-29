@@ -1,8 +1,39 @@
-﻿import React, {lazy, Suspense} from "react";
+﻿import React, {lazy, Suspense, useState} from "react";
 import {Link, useParams} from "react-router-dom";
 import projects from "./portfolioProjects.json";
 
 const GestureDemo = lazy(() => import("../gesture/GestureDemo"));
+
+function TopicExplorer({evidence}) {
+    const [active, setActive] = useState(0);
+    const topic = evidence.topics[active];
+    const positions = [[22, 25], [76, 48], [27, 80]];
+    return <div className="topic-evidence">
+        <div className="topic-selector" role="group" aria-label="Select LDA topic">
+            {evidence.topics.map((item, i) => <button key={item.id} type="button" className={"portfolio-button" + (active === i ? " filled" : "")} aria-pressed={active === i} onClick={() => setActive(i)}>Topic {item.id} · {item.share}%</button>)}
+        </div>
+        <div className="topic-explorer-grid">
+            <figure className="topic-map">
+                <svg viewBox="0 0 400 300" role="img" aria-label="Schematic intertopic distance map based on original pyLDAvis screenshots">
+                    <path d="M24 150H376M200 16V284" stroke="var(--line)" fill="none"/>
+                    <text x="25" y="142">PC1</text><text x="206" y="25">PC2</text>
+                    {evidence.topics.map((item,i)=><g key={item.id}>
+                        <circle cx={positions[i][0]*4} cy={positions[i][1]*3} r={Math.sqrt(item.share)*8.5} fill={i===active?"var(--accent)":"var(--muted)"} opacity={i===active?.78:.23}/>
+                        <text x={positions[i][0]*4} y={positions[i][1]*3} textAnchor="middle" dominantBaseline="central" className={i===active?"topic-map-selected":""}>{item.id}</text>
+                    </g>)}
+                </svg>
+                <figcaption>Schematic intertopic map; positions approximated from the original plots. Circle area represents token share.</figcaption>
+            </figure>
+            <div aria-live="polite">
+                <div className="topic-evidence-heading"><h3>Topic {topic.id} · {topic.label}</h3><strong>{topic.share}% of tokens</strong></div>
+                <p>{topic.description}</p>
+                <ol className="topic-ranked-terms" aria-label="30 relevant terms in original rank order">{topic.terms.map(word=><li key={word}>{word}</li>)}</ol>
+            </div>
+        </div>
+        <p className="sentiment-note">Interpretive labels and ranked terms transcribed from the three original pyLDAvis views (λ = 1). Exact term frequencies and original model coordinates are unavailable.</p>
+        <details><summary>Original visualisation code</summary><pre><code>{evidence.code}</code></pre></details>
+    </div>;
+}
 
 export default function ProjectPage() {
     const {slug} = useParams();
@@ -83,12 +114,7 @@ export default function ProjectPage() {
                         </div>
                     )}
                     {section.title === "Interpreting topics" && project.topicEvidence && (
-                        <div className="topic-evidence">
-                            <div className="topic-evidence-heading"><h3>Topic 1 · Alert levels and public response</h3><strong>{project.topicEvidence.share}% of tokens</strong></div>
-                            <ul className="skill-tags" aria-label="Leading relevant terms in original order">{project.topicEvidence.terms.map(word => <li className="skill-tag" key={word}>{word}</li>)}</ul>
-                            <p className="sentiment-note">Interpretive label; leading terms transcribed from the supplied pyLDAvis view (λ = 1).</p>
-                            <details><summary>Original visualisation code</summary><pre><code>{project.topicEvidence.code}</code></pre></details>
-                        </div>
+                        <TopicExplorer evidence={project.topicEvidence}/>
                     )}
                     {section.title === "Sentiment analysis" && project.sentimentExamples && (
                         <details className="sentiment-examples">
