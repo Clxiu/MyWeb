@@ -91,7 +91,7 @@
     {
         "year": "2020",
         "title": "Deloitte Virtual Internship",
-        "description": "Analysed 1,830 COVID-19-related tweets from New Zealand using topic modelling and sentiment analysis.",
+        "description": "Analysed 1,830 tweets from New Zealand during the COVID-19 period using topic modelling and sentiment analysis.",
         "slug": "deloitte-virtual-internship",
         "period": "July 2020 · Auckland, New Zealand",
         "technologies": [
@@ -107,7 +107,7 @@
             "Matplotlib",
             "Seaborn"
         ],
-        "summary": "Our virtual internship project investigated public discussion of COVID-19 in New Zealand. We transformed noisy Twitter data into a standardised text corpus, identified latent topics and quantified sentiment across 1,830 tweets.",
+        "summary": "Our virtual internship project investigated public discussion and news coverage during the COVID-19 period in New Zealand. We transformed noisy Twitter data into a standardised text corpus, identified latent topics and quantified sentiment across 1,830 tweets. The sample also includes some unrelated news headlines.",
         "sections": [
             {
                 "title": "Data cleaning",
@@ -136,11 +136,11 @@
             },
             {
                 "title": "Interpreting topics",
-                "text": "We used pyLDAvis to inspect topic prevalence and relationships. Its intertopic distance map represents topics as circles, while the term-frequency panel compares topic-specific and corpus-wide word frequencies. The original topic labels and plots are not available in the supplied excerpt."
+                "text": "We used pyLDAvis to inspect topic prevalence and relationships. Its intertopic distance map represents topics as circles, while the term-frequency panel compares topic-specific and corpus-wide word frequencies. The supplied Topic 1 view represents 38% of tokens and highlights alert levels, government, policy, home and work. This suggests a public-health restrictions and government-response theme; the label is interpretive rather than an original model output. Detailed views for Topics 2 and 3 are not supplied."
             },
             {
                 "title": "Sentiment analysis",
-                "text": "We used TextBlob's rule-based sentiment analysis to score each tweet. Polarity ranges from −1 to +1; scores above zero are positive, below zero negative, and zero neutral. Subjectivity is a separate measure ranging from 0 to 1. Matplotlib was used to visualise the distribution."
+                "text": "We used TextBlob's rule-based sentiment analysis to score each tweet. Polarity ranges from −1 to +1, and subjectivity from 0 to 1. The notebook output labels small nonzero scores such as 0.075 and −0.05 as neutral, indicating a neutral band rather than a strict zero-only rule. The exact classification thresholds are not visible in the supplied evidence. Matplotlib was used to visualise the distribution."
             },
             {
                 "title": "Limitations and interpretation",
@@ -177,6 +177,145 @@
             {
                 "label": "Negative",
                 "value": 9.2
+            }
+        ],
+        "frequencyCharts": [
+            {
+                "label": "Before cleaning",
+                "terms": [
+                    "covid",
+                    "new",
+                    "cases",
+                    "health",
+                    "people",
+                    "latest",
+                    "number",
+                    "zealand",
+                    "today",
+                    "total"
+                ],
+                "values": [
+                    613,
+                    545,
+                    437,
+                    277,
+                    260,
+                    213,
+                    213,
+                    210,
+                    196,
+                    192
+                ]
+            },
+            {
+                "label": "After cleaning",
+                "terms": [
+                    "covid",
+                    "case",
+                    "new",
+                    "test",
+                    "updat",
+                    "peopl",
+                    "health",
+                    "zealand",
+                    "number",
+                    "latest"
+                ],
+                "values": [
+                    612,
+                    585,
+                    550,
+                    384,
+                    310,
+                    288,
+                    276,
+                    248,
+                    243,
+                    216
+                ]
+            }
+        ],
+        "topicEvidence": {
+            "share": 38,
+            "terms": [
+                "level",
+                "alert",
+                "covid",
+                "govt",
+                "bit",
+                "polic",
+                "busi",
+                "inform",
+                "home",
+                "peopl",
+                "stay",
+                "work",
+                "week",
+                "time",
+                "new"
+            ],
+            "code": "pyLDAvis.enable_notebook()\nvis = pyLDAvis.gensim.prepare(lda_model, doc_term_matrix, dictionary)\nvis"
+        },
+        "sentimentExamples": [
+            {
+                "body": "Govt outlines $200m support for Auckland Counc…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
+            },
+            {
+                "body": "Maxwell doesn't deserve 'special treatment' de…",
+                "polarity": 0.357143,
+                "subjectivity": 0.571429,
+                "label": "positive"
+            },
+            {
+                "body": "@TheAMShowNZ's #poll: Do you eat 5 or more se…",
+                "polarity": 0.5,
+                "subjectivity": 0.5,
+                "label": "positive"
+            },
+            {
+                "body": "'I felt so 'normal' again': White Island survi…",
+                "polarity": 0.075,
+                "subjectivity": 0.325,
+                "label": "neutral"
+            },
+            {
+                "body": "#BREAKING: Todd Muller resigns as National Par…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
+            },
+            {
+                "body": "Live updates: Todd Muller resigns as National …",
+                "polarity": 0.136364,
+                "subjectivity": 0.5,
+                "label": "positive"
+            },
+            {
+                "body": "'Open for business': Quarantine-free travel bu…",
+                "polarity": -0.05,
+                "subjectivity": 0.45,
+                "label": "neutral"
+            },
+            {
+                "body": "'Compelling' evidence COVID-19 cases increase …",
+                "polarity": 0.3,
+                "subjectivity": 0.6,
+                "label": "positive"
+            },
+            {
+                "body": "'I am shocked': The AM Show hosts react to Tod…",
+                "polarity": -0.7,
+                "subjectivity": 0.8,
+                "label": "negative"
+            },
+            {
+                "body": "Poll: Who should be the next National Party le…",
+                "polarity": 0,
+                "subjectivity": 0,
+                "label": "neutral"
             }
         ]
     }
