@@ -48,7 +48,7 @@ export default function App() {
             <main id="main-content" tabIndex={-1}>
                 <Suspense fallback={<p className="site-shell route-message" role="status">Loading page…</p>}>
                     <Routes>
-                        <Route index element={<HomeEntry/>}/>
+                        <Route index element={<HomeEntry darkMode={darkMode}/>}/>
                         <Route path="background" element={<BackgroundPages/>}/>
                         <Route path="projects" element={<ProjectsPage/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
@@ -99,7 +99,7 @@ function SectionMotion() {
 
 const INTRO_DELAY = 60 * 60 * 1000;
 
-function HomeEntry() {
+function HomeEntry({darkMode}) {
     const {hash} = useLocation();
     const [showOpening, setShowOpening] = useState(() => {
         const visitedAt = Number(localStorage.getItem("gameCompletedTimestamp"));
@@ -124,7 +124,7 @@ function HomeEntry() {
         if (focusHome) document.getElementById("hero-title")?.focus({preventScroll: true});
     }, [focusHome]);
 
-    return showOpening && !hash ? <CoverGame opening onGameComplete={enterSite}/> : <HomePages/>;
+    return showOpening && !hash ? <CoverGame opening onGameComplete={enterSite}/> : <HomePages darkMode={darkMode}/>;
 }
 
 function GamePage() {
