@@ -54,7 +54,7 @@ function SleepAccessories({bounds, sleeping}) {
                 </mesh>
             </group>)}
         </group>}
-        {hat ? <group position={[center.x,max.y-h*.23,center.z]} rotation={[0,0,-.08]} scale={width*.58/hat.size.x}>
+        {hat ? <group position={[center.x,max.y-h*.40,center.z]} rotation={[0,0,-.30]} scale={width*.29/hat.size.x}>
             <primitive object={hat.model} position={[-hat.center.x,-hat.bottom,-hat.center.z]}/>
         </group> : <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
             <mesh scale={[.26,.065,.23]}>
