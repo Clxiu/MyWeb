@@ -5,6 +5,11 @@ import {Box3, Vector3, CatmullRomCurve3} from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
 
 let hatPromise;
+let maskPromise;
+function loadMask() {
+    if (!maskPromise) maskPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleep-mask-optimized.glb`).catch(error => {maskPromise = undefined; throw error;});
+    return maskPromise;
+}
 function loadHat() {
     if (!hatPromise) hatPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat-optimized.glb`).catch(error => {hatPromise = undefined; throw error;});
     return hatPromise;
@@ -28,8 +33,27 @@ function useSleepingHat() {
     }, [hat]);
 }
 
+function useSleepMask(enabled) {
+    const [scene, setScene] = useState(null);
+    useEffect(() => {
+        if (!enabled) return;
+        let active = true;
+        loadMask().then(gltf => {if (active) setScene(gltf.scene);}).catch(() => {});
+        return () => {active = false;};
+    }, [enabled]);
+    return useMemo(() => {
+        if (!scene) return null;
+        const model = scene.clone(true);
+        model.updateMatrixWorld(true);
+        const box = new Box3().setFromObject(model);
+        const size = box.getSize(new Vector3());
+        return size.x > 0 ? {model, size, center:box.getCenter(new Vector3()), back:box.min.z} : null;
+    }, [scene]);
+}
+
 function SleepAccessories({bounds, sleeping}) {
     const hat = useSleepingHat();
+    const mask = useSleepMask(sleeping);
     const {center, size, max} = bounds;
     const width = size.x;
     const h = size.y;
@@ -41,7 +65,9 @@ function SleepAccessories({bounds, sleeping}) {
     ]), []);
     // A padded two-lobe sleep mask, stitched edge and wraparound strap.
     return <>
-        {sleeping && <group position={[center.x,center.y-h*.06,front]} scale={width}>
+        {sleeping && (mask ? <group position={[center.x,center.y-h*.06,front-width*.045]} rotation={[0,.32,0]} scale={width*.48/mask.size.x}>
+            <primitive object={mask.model} position={[-mask.center.x,-mask.center.y,-mask.back]}/>
+        </group> : <group position={[center.x,center.y-h*.06,front]} scale={width}>
             <mesh position={[0,0,-.025]} scale={[.37,.066,.10]}>
                 <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#526987" roughness={.9}/>
             </mesh>
@@ -53,7 +79,7 @@ function SleepAccessories({bounds, sleeping}) {
                     <sphereGeometry args={[1,16,8]}/><meshStandardMaterial color="#31465f"/>
                 </mesh>
             </group>)}
-        </group>}
+        </group>)}
         {hat ? <group position={[center.x,max.y-h*.40,center.z]} rotation={[0,0,-.30]} scale={width*.29/hat.size.x}>
             <primitive object={hat.model} position={[-hat.center.x,-hat.bottom,-hat.center.z]}/>
         </group> : <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
