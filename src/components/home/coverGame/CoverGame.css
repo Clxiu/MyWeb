@@ -83,3 +83,25 @@
 @media (prefers-reduced-motion: reduce) {
     .cover-player.jump, .mystery-box.box-jump { animation: none; }
 }
+
+/* The opening and replay share a viewport-sized game, not the portfolio grid. */
+html.game-viewport,body.game-viewport{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body.game-viewport #root,body.game-viewport #main-content{width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden}
+body.game-viewport .site-header,body.game-viewport .skip-link{display:none}
+.cover-game.cover-game-fullscreen{position:fixed;inset:0;z-index:40;width:100%;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;isolation:isolate;padding:0;display:block;background:var(--page)}
+.cover-game-fullscreen .cover-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;--player-size:clamp(3rem,7vw,5rem);--jump-height:clamp(3.5rem,8vw,5.5rem);--floor:clamp(92px,19%,180px);background:radial-gradient(circle,var(--grid-line) 1px,transparent 1.6px) 0 0/28px 28px,radial-gradient(ellipse at 50% 55%,var(--glow),transparent 65%),linear-gradient(160deg,var(--page),var(--surface));animation:none}
+.cover-game-fullscreen .cover-stage:after{background:repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px),var(--surface)}
+.cover-game-fullscreen .cover-player,.cover-game-fullscreen .mystery-box{image-rendering:pixelated}
+.cover-game-fullscreen .cover-game-heading,.cover-game-fullscreen .cover-game-controls{position:absolute;z-index:3;left:0;right:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;animation:none;pointer-events:none;gap:12px}
+.cover-game-fullscreen .cover-game-heading{top:0;align-items:flex-start;flex-wrap:nowrap;padding:calc(env(safe-area-inset-top,0px) + clamp(16px,4vw,48px)) calc(env(safe-area-inset-right,0px) + clamp(16px,4vw,64px)) 0 calc(env(safe-area-inset-left,0px) + clamp(16px,4vw,64px))}
+.cover-game-fullscreen .cover-game-heading h1{font:800 clamp(24px,4vw,48px)/1.15 var(--display-font);letter-spacing:-.035em;margin:8px 0}
+.cover-game-fullscreen .cover-game-heading p{font-size:clamp(14px,1.5vw,18px);line-height:1.5;max-width:42ch}
+.cover-game-fullscreen .cover-game-heading .cover-game-brand{font:600 11px/1.4 var(--mono-font);letter-spacing:.16em;color:var(--accent)}
+.cover-game-fullscreen .cover-skip{pointer-events:auto;flex-shrink:0;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--ink);backdrop-filter:blur(12px);font-size:14px;box-shadow:0 4px 18px var(--shadow)}
+.cover-game-fullscreen .cover-skip:hover{color:var(--accent);background:var(--surface);text-decoration:none}
+.cover-game-fullscreen .cover-game-controls{bottom:0;align-items:center;flex-wrap:nowrap;padding:0 calc(env(safe-area-inset-right,0px) + clamp(16px,4vw,64px)) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + clamp(16px,4vw,64px))}
+.cover-game-fullscreen .cover-game-controls p{font:500 clamp(12px,1.4vw,16px)/1.4 var(--mono-font)}
+.cover-game-fullscreen .cover-direction-buttons{pointer-events:auto;flex-shrink:0}
+.cover-game-fullscreen .cover-direction-buttons button{border-radius:12px;background:var(--surface-raised);width:48px;height:48px}
+@media(max-width:600px){.cover-game-fullscreen .cover-game-heading{flex-wrap:wrap}.cover-game-fullscreen .cover-game-heading>div{flex:1 1 100%}.cover-game-fullscreen .cover-skip{min-height:44px}.cover-game-fullscreen .cover-game-controls{gap:8px}.cover-game-fullscreen .cover-direction-buttons{gap:5px}.cover-game-fullscreen .cover-direction-buttons button{width:44px;height:44px}.cover-game-fullscreen .cover-stage{--floor:clamp(100px,22%,170px)}}
+@media(max-height:420px){.cover-game-fullscreen .cover-stage{--player-size:36px;--jump-height:42px;--floor:64px}.cover-game-fullscreen .cover-game-heading{padding-top:calc(env(safe-area-inset-top,0px) + 8px);flex-wrap:nowrap}.cover-game-fullscreen .cover-game-heading>div{flex:1 1 auto}.cover-game-fullscreen .cover-game-heading h1{font-size:22px;margin:2px 0}.cover-game-fullscreen .cover-game-heading p{font-size:12px}.cover-game-fullscreen .cover-game-controls{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5px)}}
