@@ -1,23 +1,20 @@
 import React from "react";
 import {Link} from "react-router-dom";
 
-export default function Home() {
+export default function Home({darkMode, roomRef, children}) {
     return (
-        <section className="portfolio-hero" aria-labelledby="hero-title">
-            <div className="hero-copy">
-                <p className="eyebrow">Software Developer</p>
-                <h1 id="hero-title" tabIndex={-1}>Lingxiu Cai<span>.</span></h1>
-                <p className="hero-description">
-                    I build full-stack web applications and explore what machine learning and computer vision can do.
-                </p>
-                <div className="portfolio-actions">
-                    <Link className="portfolio-button filled" to="/#projects">Explore projects</Link>
-                    <Link className="portfolio-button" to="/#weather">Weather room</Link>
-                    <Link className="portfolio-button" to="/#contact">Get in touch</Link>
-                </div>
+        <section className="personal-world" id="weather" ref={roomRef} tabIndex={-1} aria-labelledby="hero-title">
+            <div className="world-identity">
+                <p className="eyebrow">Welcome to my little world</p>
+                <h1 id="hero-title" tabIndex={-1}>Hi, I'm Lingxiu<span>.</span></h1>
+                <p className="world-subtitle">Software Engineer · Curious by nature</p>
+                <p className="world-intro">Building software, exploring AI, and finding inspiration in the everyday.</p>
             </div>
-            <div className="hero-art">
-                <img src={process.env.PUBLIC_URL + "/assets/home.webp"} alt="Portrait of Lingxiu Cai" fetchPriority="high"/>
+            <div className="world-content">{children}</div>
+            <div className="world-footer">
+                <span className="world-mode-indicator"><span aria-hidden="true"/> {darkMode ? "Night mode · Lamp on" : "Day mode · Natural light"}</span>
+                <Link className="portfolio-button" to="/#projects">Explore projects ↓</Link>
+                <Link className="text-link" to="/#contact">Get in touch</Link>
             </div>
         </section>
     );
