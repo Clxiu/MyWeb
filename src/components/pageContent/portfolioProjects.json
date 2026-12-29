@@ -91,6 +91,29 @@
     {
         "year": "2020",
         "title": "Deloitte Virtual Internship",
-        "description": "Analysed COVID-19-related Twitter posts from New Zealand to identify common themes and understand public sentiment."
+        "description": "Analysed COVID-19-related Twitter posts from New Zealand to identify common themes and understand public sentiment.",
+        "slug": "deloitte-virtual-internship",
+        "period": "July 2020 · Auckland, New Zealand",
+        "technologies": [
+            "Text mining",
+            "TF-IDF",
+            "LDA",
+            "Sentiment analysis"
+        ],
+        "summary": "Analysed COVID-19-related Twitter posts from New Zealand to identify common themes and understand public sentiment.",
+        "sections": [
+            {
+                "title": "Data preparation",
+                "text": "Cleaned and validated tweet data using tokenisation, stop-word removal, lemmatisation, and frequency checks."
+            },
+            {
+                "title": "Topic and sentiment analysis",
+                "text": "Used TF-IDF and LDA to identify topics, then applied lexicon-based sentiment analysis by theme."
+            },
+            {
+                "title": "Findings and communication",
+                "text": "Visualised topic and sentiment distributions and delivered a brief with findings, assumptions, and messaging recommendations."
+            }
+        ]
     }
 ]
