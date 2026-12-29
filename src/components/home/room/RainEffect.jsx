@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from "react";
+import React, {useEffect, useMemo, useRef} from "react";
 import {useFrame, useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {MeshReflectorMaterial} from "@react-three/drei";
@@ -10,6 +10,7 @@ const RainEffect = () => {
 
     // initialize rain particles as line segments
     const rainCount = 3000;
+    const {geometry, material, speeds} = useMemo(() => {
     const positions = new Float32Array(rainCount * 6);
     const speeds = [];
 
@@ -35,6 +36,10 @@ const RainEffect = () => {
         opacity: 0.5,
         depthWrite: false,
     });
+
+    return {geometry, material, speeds};
+    }, []);
+    useEffect(() => () => {geometry.dispose(); material.dispose();}, [geometry, material]);
 
     // ripple shader setup
     useEffect(() => {
@@ -121,19 +126,22 @@ const RainEffect = () => {
         groundRef.current.add(ripplePlane);
 
         // animate ripple time
+        let frame;
         const update = () => {
             rippleMaterial.uniforms.uTime.value = clock.getElapsedTime();
-            requestAnimationFrame(update);
+            frame = requestAnimationFrame(update);
         };
         update();
-    }, [rainScene, clock, camera]);
+        return () => {cancelAnimationFrame(frame); ripplePlane.removeFromParent(); geometryPlane.dispose(); rippleMaterial.dispose();};
+    }, [rainScene, clock, camera, geometry]);
 
     // raindrop movement
-    useFrame(() => {
+    useFrame((_, delta) => {
+        const step = Math.min(delta, .05) * 60;
         const pos = geometry.attributes.position.array;
         for (let i = 0; i < rainCount; i++) {
-            pos[i * 6 + 1] -= speeds[i];
-            pos[i * 6 + 4] -= speeds[i];
+            pos[i * 6 + 1] -= speeds[i] * step;
+            pos[i * 6 + 4] -= speeds[i] * step;
 
             // reset raindrop when hits the ground
             if (pos[i * 6 + 1] < -50) {
