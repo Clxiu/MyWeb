@@ -70,6 +70,37 @@ export default function ProjectPage() {
                 <section className="portfolio-section project-detail-section" key={section.title}>
                     <h2>{section.title}</h2>
                     <p>{section.text}</p>
+                    {section.title === "Frequency validation" && project.frequencyCharts && (
+                        <div className="frequency-comparison">
+                            {project.frequencyCharts.map(chart => (
+                                <figure key={chart.label} className="frequency-chart">
+                                    <figcaption>{chart.label}</figcaption>
+                                    <div className="frequency-axis" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>650</span></div>
+                                    <ul>{chart.terms.map((word, i) => <li key={word}><span>{word}</span><div className="frequency-track"><span style={{width: chart.values[i] / 650 * 100 + "%"}}/></div><span>≈{chart.values[i]}</span></li>)}</ul>
+                                </figure>
+                            ))}
+                            <p className="sentiment-note">Approximate counts read from the original chart images; not exact exported data.</p>
+                        </div>
+                    )}
+                    {section.title === "Interpreting topics" && project.topicEvidence && (
+                        <div className="topic-evidence">
+                            <div className="topic-evidence-heading"><h3>Topic 1 · Alert levels and public response</h3><strong>{project.topicEvidence.share}% of tokens</strong></div>
+                            <ul className="skill-tags" aria-label="Leading relevant terms in original order">{project.topicEvidence.terms.map(word => <li className="skill-tag" key={word}>{word}</li>)}</ul>
+                            <p className="sentiment-note">Interpretive label; leading terms transcribed from the supplied pyLDAvis view (λ = 1).</p>
+                            <details><summary>Original visualisation code</summary><pre><code>{project.topicEvidence.code}</code></pre></details>
+                        </div>
+                    )}
+                    {section.title === "Sentiment analysis" && project.sentimentExamples && (
+                        <details className="sentiment-examples">
+                            <summary>View 10 original classification examples</summary>
+                            <div className="trend-table-scroll" role="region" aria-label="Notebook sentiment output" tabIndex={0}>
+                                <table className="trend-table"><thead><tr><th scope="col">Tweet excerpt</th><th scope="col">Polarity</th><th scope="col">Subjectivity</th><th scope="col">Sentiment</th></tr></thead>
+                                    <tbody>{project.sentimentExamples.map((row,i)=><tr key={i}><th scope="row">{row.body}</th><td>{row.polarity.toFixed(6)}</td><td>{row.subjectivity.toFixed(6)}</td><td>{row.label}</td></tr>)}</tbody>
+                                </table>
+                            </div>
+                            <p className="sentiment-note">Original notebook output; tweet text was already truncated in the screenshot.</p>
+                        </details>
+                    )}
                     {section.steps && (
                         <ol className="project-flow" aria-label={`${section.title} steps`}>
                             {section.steps.map(step => <li key={step}>{step}</li>)}
