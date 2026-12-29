@@ -17,7 +17,7 @@ const weatherIcons = {
     unknown: <Icon name="unknown"/>,
 };
 
-const WeatherFetcher = ({onWeatherChange}) => {
+const WeatherFetcher = ({onWeatherChange, expanded = true}) => {
     const [inputCity, setInputCity] = useState("");
     const [weatherData, setWeatherData] = useState(null);
 
@@ -81,6 +81,7 @@ const WeatherFetcher = ({onWeatherChange}) => {
 
     return (
         <div className="weather-widget">
+            {!weatherData && <p className="weather-status" role="status">Weather unavailable · expand to search</p>}
             {weatherData && (
                 <div className="weather-info">
                     <div className="weather-header">
@@ -96,6 +97,7 @@ const WeatherFetcher = ({onWeatherChange}) => {
                 </div>
             )}
 
+            <div id="world-weather-controls" hidden={!expanded}>
             <form className="weather-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
@@ -106,7 +108,8 @@ const WeatherFetcher = ({onWeatherChange}) => {
                 <button type="submit">Search</button>
             </form>
             <div className="weather-actions">
-                <button onClick={handleChangeWeather}>Simulate weather</button>
+                <button type="button" onClick={handleChangeWeather}>Simulate weather</button>
+            </div>
             </div>
         </div>
     );
