@@ -124,7 +124,6 @@ export default function ProjectOrbit({expanded = false}) {
                 <button type="button" className="orbit-arrow" disabled={!ready} aria-label="Next project" onClick={()=>snap(target.current+1)}><Icon name="right"/></button>
             </div>
             <div className="orbit-dots">{projects.map((item,i)=><button key={item.title} type="button" disabled={!ready} className={active===i?"active":""} aria-label={"Select "+item.title} aria-pressed={active===i} onClick={()=>select(i)}/>)}</div>
-            <small>Drag or swipe to orbit · Use left and right arrow keys</small>
         </div>
     </div>;
 }
