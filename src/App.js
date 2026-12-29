@@ -2,6 +2,7 @@ import React, {lazy, Suspense, useCallback, useEffect, useState} from "react";
 import {BrowserRouter, Link, Route, Routes, useLocation, useNavigate} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
+import Icon from "./components/Icon";
 import Header from "./components/home/header/Header";
 import HomePages, {warmWeatherRoom} from "./components/pageContent/HomePages";
 import CoverGame from "./components/home/coverGame/CoverGame";
@@ -55,8 +56,20 @@ export default function App() {
                     </Routes>
                 </Suspense>
             </main>
+            <BackToTop/>
         </BrowserRouter>
     );
+}
+
+function BackToTop() {
+    const [visible, setVisible] = useState(false);
+    useEffect(() => {
+        const update = () => setVisible(window.scrollY > 320);
+        update();
+        window.addEventListener("scroll", update, {passive: true});
+        return () => window.removeEventListener("scroll", update);
+    }, []);
+    return visible ? <button type="button" className="back-to-top" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})}><Icon name="up"/><span>Top</span></button> : null;
 }
 
 function SectionMotion() {
