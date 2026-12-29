@@ -1,5 +1,5 @@
-import React, {Suspense} from "react";
-import {Canvas} from "@react-three/fiber";
+import React, {Suspense, useEffect} from "react";
+import {Canvas, useThree} from "@react-three/fiber";
 import {OrbitControls} from "@react-three/drei";
 
 import RoomLighting from "./RoomLighting";
@@ -22,9 +22,16 @@ import ThunderEffect from "./ThunderEffect";
 import MistEffect from "./MistEffect";
 import WindEffect from "./WindEffect";
 
-const RoomScene = ({weather, darkMode = false}) => {
+function CameraZoom({zoom}) {
+    const camera = useThree(state=>state.camera);
+    useEffect(()=>{camera.zoom=zoom;camera.updateProjectionMatrix();},[camera,zoom]);
+    return null;
+}
+
+const RoomScene = ({weather, darkMode = false, zoom = 1}) => {
     return (
         <Canvas fallback={<p>WebGL is unavailable in this browser.</p>} dpr={[1, 1.5]} gl={{localClippingEnabled: true, powerPreference: "low-power"}} shadows camera={{position: [150, 60, 230], fov: 55}}>
+            <CameraZoom zoom={zoom}/>
             <RoomLighting darkMode={darkMode} weather={weather}/>
 
             {/* floor */}
