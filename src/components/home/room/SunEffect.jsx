@@ -16,7 +16,7 @@ const SunEffect = () => {
     return (
         <group>
             <primitive object={glassGltf.scene} position={[10, 65, 25]} scale={200}/>
-            <primitive ref={sunScene} object={sunScene} position={[-20, 85, 25]} scale={7}/>
+            <primitive object={sunScene} position={[-20, 85, 25]} scale={7}/>
 
             {glowLayers.map(({scale, opacity, color}, index) => (
                 <mesh key={index} position={[-20, 85, 25]}>
