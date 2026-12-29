@@ -1,9 +1,35 @@
-import React, {useRef, useMemo} from "react";
+import React, {useRef, useMemo, useEffect, useState} from "react";
 import {useGLTF} from "@react-three/drei";
 import {useFrame} from "@react-three/fiber";
 import {Box3, Vector3, CatmullRomCurve3} from "three";
+import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
+
+let hatPromise;
+function loadHat() {
+    if (!hatPromise) hatPromise = new GLTFLoader().loadAsync(`${process.env.PUBLIC_URL}/models/sleeping-hat.glb`).catch(error => {hatPromise = undefined; throw error;});
+    return hatPromise;
+}
+
+function useSleepingHat() {
+    const [hat, setHat] = useState(null);
+    useEffect(() => {
+        let active = true;
+        loadHat().then(gltf => {if (active) setHat(gltf.scene);}).catch(() => {});
+        return () => {active = false;};
+    }, []);
+    return useMemo(() => {
+        if (!hat) return null;
+        const model = hat.clone(true);
+        model.updateMatrixWorld(true);
+        const box = new Box3().setFromObject(model);
+        const size = box.getSize(new Vector3());
+        const center = box.getCenter(new Vector3());
+        return size.x > 0 ? {model, size, center, bottom: box.min.y} : null;
+    }, [hat]);
+}
 
 function SleepAccessories({bounds, sleeping}) {
+    const hat = useSleepingHat();
     const {center, size, max} = bounds;
     const width = size.x;
     const h = size.y;
@@ -28,7 +54,9 @@ function SleepAccessories({bounds, sleeping}) {
                 </mesh>
             </group>)}
         </group>}
-        <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
+        {hat ? <group position={[center.x,max.y-h*.23,center.z]} rotation={[0,0,-.08]} scale={width*.58/hat.size.x}>
+            <primitive object={hat.model} position={[-hat.center.x,-hat.bottom,-hat.center.z]}/>
+        </group> : <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
             <mesh scale={[.26,.065,.23]}>
                 <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#dce7f1" roughness={.9}/>
             </mesh>
@@ -41,7 +69,7 @@ function SleepAccessories({bounds, sleeping}) {
             <mesh position={[.34,.17,0]}>
                 <sphereGeometry args={[.063,16,12]}/><meshStandardMaterial color="#e4edf5" roughness={1}/>
             </mesh>
-        </group>
+        </group>}
     </>;
 }
 
