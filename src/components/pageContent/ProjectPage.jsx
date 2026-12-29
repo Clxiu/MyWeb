@@ -9,7 +9,7 @@ export default function ProjectPage() {
     const project = projects.find(item => item.slug === slug);
 
     if (!project) {
-        return <div className="site-shell route-message"><h1>Project not found</h1><Link to="/#projects">All projects</Link></div>;
+        return <div className="site-shell route-message"><h1>Project not found</h1><Link to="/projects">All projects</Link></div>;
     }
 
     const gestureProject = project.slug === "hand-gesture-recognition";
