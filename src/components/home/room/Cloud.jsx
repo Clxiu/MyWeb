@@ -3,7 +3,7 @@ import {useGLTF} from "@react-three/drei";
 import {useFrame} from "@react-three/fiber";
 import {Box3, Vector3, CatmullRomCurve3} from "three";
 
-function SleepAccessories({bounds}) {
+function SleepAccessories({bounds, sleeping}) {
     const {center, size, max} = bounds;
     const width = size.x;
     const h = size.y;
@@ -15,7 +15,7 @@ function SleepAccessories({bounds}) {
     ]), []);
     // A padded two-lobe sleep mask, stitched edge and wraparound strap.
     return <>
-        <group position={[center.x,center.y-h*.06,front]} scale={width}>
+        {sleeping && <group position={[center.x,center.y-h*.06,front]} scale={width}>
             <mesh position={[0,0,-.025]} scale={[.37,.066,.10]}>
                 <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#526987" roughness={.9}/>
             </mesh>
@@ -27,7 +27,7 @@ function SleepAccessories({bounds}) {
                     <sphereGeometry args={[1,16,8]}/><meshStandardMaterial color="#31465f"/>
                 </mesh>
             </group>)}
-        </group>
+        </group>}
         <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
             <mesh scale={[.26,.065,.23]}>
                 <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#dce7f1" roughness={.9}/>
@@ -45,7 +45,7 @@ function SleepAccessories({bounds}) {
     </>;
 }
 
-const Cloud = ({position = [10, 0, 20], scale = 10, sleeping = false}) => {
+const Cloud = ({position = [10, 0, 20], scale = 10, sleeping = false, nightcap = false}) => {
     const group = useRef();
     const {scene} = useGLTF(process.env.PUBLIC_URL + "/models/cloud.glb");
     const clouds = useMemo(() => [scene.clone(), scene.clone(), scene.clone()], [scene]);
@@ -62,7 +62,7 @@ const Cloud = ({position = [10, 0, 20], scale = 10, sleeping = false}) => {
         <primitive object={clouds[0]} scale={scale}/>
         <primitive object={clouds[1]} position={[1.5,.3,-1]} scale={scale}/>
         <primitive object={clouds[2]} position={[-1.2,.6,1]} scale={scale}/>
-        {sleeping && bounds && <SleepAccessories bounds={bounds}/>}
+        {nightcap && bounds && <SleepAccessories bounds={bounds} sleeping={sleeping}/>}
     </group>;
 };
 
