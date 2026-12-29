@@ -1,4 +1,4 @@
-import React, {Suspense, useState, useRef, useEffect} from "react";
+import React, {Suspense, useState, useRef, useEffect, useLayoutEffect, useCallback} from "react";
 import RoomScene from "./RoomScene";
 import WeatherFetcher from "./WeatherFetcher";
 import {useGLTF} from "@react-three/drei";
@@ -10,21 +10,36 @@ export function preloadRoom() {
 
 export default function WeatherRoom({darkMode = false}) {
     const [weather, setWeather] = useState("clouds");
-    const [zoom, setZoom] = useState(1);
+    const [zoom, setZoom] = useState(1.15);
+    const [expanded, setExpanded] = useState(false);
     const [offset, setOffset] = useState({x:0,y:0});
     const panel = useRef(null);
     const area = useRef(null);
     const drag = useRef(null);
-    const clampOffset = (x,y) => {
+    const clampOffset = useCallback((x,y) => {
         if (!panel.current || !area.current) return {x:0,y:0};
         const a = area.current.getBoundingClientRect();
         const p = panel.current.getBoundingClientRect();
         // The panel stays within the room area, above Learn More.
-        const baseLeft = p.left - offset.x;
-        const baseTop = p.top - offset.y;
+        const dock = panel.current.parentElement.getBoundingClientRect();
+        const baseLeft = dock.left;
+        const baseTop = dock.top;
         return {x:Math.max(a.left-baseLeft,Math.min(a.right-baseLeft-p.width,x)),
             y:Math.max(a.top-baseTop,Math.min(a.bottom-baseTop-p.height,y))};
-    };
+    }, []);
+    useLayoutEffect(() => {
+        if (!panel.current || !area.current) return;
+        const clamp = () => setOffset(previous => {
+            const next = clampOffset(previous.x,previous.y);
+            return next.x===previous.x && next.y===previous.y ? previous : next;
+        });
+        clamp();
+        if (typeof ResizeObserver === "undefined") return;
+        const observer = new ResizeObserver(clamp);
+        observer.observe(panel.current);
+        observer.observe(area.current);
+        return () => observer.disconnect();
+    }, [expanded, clampOffset]);
     useEffect(() => {
         const reset = () => {drag.current=null;setOffset({x:0,y:0});};
         window.addEventListener("resize",reset);
@@ -54,16 +69,17 @@ export default function WeatherRoom({darkMode = false}) {
                 <button type="button" aria-label="Zoom in" disabled={zoom>=1.6} onClick={()=>setZoom(z=>Math.min(1.6,Math.round((z+.15)*100)/100))}>+</button>
             </div>
             <div className="world-weather-dock">
-                <div className="world-weather-panel" ref={panel} style={{transform:`translate(${offset.x}px,${offset.y}px)`}}>
+                <div className={`world-weather-panel${expanded ? " weather-expanded" : ""}`} ref={panel} style={{transform:`translate(${offset.x}px,${offset.y}px)`}}>
                     <div className="world-weather-handle">
                         <button type="button" className="world-drag-handle" aria-label="Move weather panel with arrow keys or drag" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onKeyDown={e=>{
                             const directions={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]};
                             if(!directions[e.key])return;
                             e.preventDefault();const [x,y]=directions[e.key];setOffset(clampOffset(offset.x+x,offset.y+y));
                         }}>⠿ Weather</button>
+                        <button type="button" className="world-weather-toggle" aria-label={expanded ? "Minimise weather controls" : "Expand weather controls"} aria-expanded={expanded} aria-controls="world-weather-controls" onClick={()=>setExpanded(v=>!v)}>{expanded ? "−" : "+"}</button>
                         <button type="button" className="world-dock-reset" onClick={()=>setOffset({x:0,y:0})} aria-label="Reset weather panel position">↺</button>
                     </div>
-                    <WeatherFetcher onWeatherChange={setWeather}/>
+                    <WeatherFetcher onWeatherChange={setWeather} expanded={expanded}/>
                 </div>
             </div>
         </div>
