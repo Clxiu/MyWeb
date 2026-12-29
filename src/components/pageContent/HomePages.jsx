@@ -40,8 +40,8 @@ export default function HomePages({darkMode}) {
         return () => { window.clearTimeout(timer); observer?.disconnect(); };
     }, []);
     return (
-        <div className="site-shell">
-            <Home darkMode={darkMode} roomRef={weatherSection}>
+        <div className="site-shell home-world-shell">
+            <Home roomRef={weatherSection}>
                 {weatherActive ? <WeatherRoomBoundary>
                     <Suspense fallback={<div className="world-loading" role="status">Preparing my little world…</div>}>
                         <WeatherRoom darkMode={darkMode}/>
@@ -52,7 +52,6 @@ export default function HomePages({darkMode}) {
                 <h2 id="projects-title">Selected projects</h2>
                 <ProjectOrbit/>
                 <Link className="text-link orbit-all-link" to="/projects">View all projects <Icon name="right"/></Link>
-                <a className="text-link" href="https://github.com/Clxiu/MyWeb">View source on GitHub</a>
             </section>
             <About/>
             <Branding/>
