@@ -26,7 +26,7 @@ export function warmWeatherRoom() {
     return loadWeatherRoom().then(module => module.preloadRoom()).catch(() => {});
 }
 
-export default function HomePages() {
+export default function HomePages({darkMode}) {
     const [weatherActive, setWeatherActive] = useState(false);
     const weatherSection = useRef(null);
     useEffect(() => {
@@ -41,16 +41,13 @@ export default function HomePages() {
     }, []);
     return (
         <div className="site-shell">
-            <Home/>
-            <section className="portfolio-section" id="weather" ref={weatherSection} tabIndex={-1} aria-labelledby="weather-title">
-                <h2 id="weather-title">Weather room</h2>
-                <p>Search for a city to see its weather in the 3D room, or try a simulation.</p>
+            <Home darkMode={darkMode} roomRef={weatherSection}>
                 {weatherActive ? <WeatherRoomBoundary>
-                    <Suspense fallback={<div className="weather-load" role="status">Loading weather room…</div>}>
-                        <WeatherRoom/>
+                    <Suspense fallback={<div className="world-loading" role="status">Preparing my little world…</div>}>
+                        <WeatherRoom darkMode={darkMode}/>
                     </Suspense>
-                </WeatherRoomBoundary> : <div className="weather-load" role="status">Preparing the 3D room…</div>}
-            </section>
+                </WeatherRoomBoundary> : <div className="world-loading" role="status">Preparing my little world…</div>}
+            </Home>
             <section className="portfolio-section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
                 <h2 id="projects-title">Selected projects</h2>
                 <ProjectOrbit/>
