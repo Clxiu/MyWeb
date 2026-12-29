@@ -1,45 +1,69 @@
 import React, {useRef, useMemo} from "react";
 import {useGLTF} from "@react-three/drei";
 import {useFrame} from "@react-three/fiber";
+import {Box3, Vector3, CatmullRomCurve3} from "three";
 
-const Cloud = ({position = [10, 0, 20], scale = 10}) => {
-    const mainRef = useRef();
-    const altRef1 = useRef();
-    const altRef2 = useRef();
+function SleepAccessories({bounds}) {
+    const {center, size, max} = bounds;
+    const width = size.x;
+    const h = size.y;
+    const front = max.z + width * .012;
+    const hatCurve = useMemo(() => new CatmullRomCurve3([
+        new Vector3(0,0,0), new Vector3(.02,.16,0),
+        new Vector3(.12,.31,0), new Vector3(.26,.29,0),
+        new Vector3(.34,.17,0)
+    ]), []);
+    // A padded two-lobe sleep mask, stitched edge and wraparound strap.
+    return <>
+        <group position={[center.x,center.y-h*.06,front]} scale={width}>
+            <mesh position={[0,0,-.025]} scale={[.37,.066,.10]}>
+                <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#526987" roughness={.9}/>
+            </mesh>
+            {[-1,1].map(side=><group key={side} position={[side*.137,0,.035]}>
+                <mesh scale={[.15,.103,.047]}>
+                    <sphereGeometry args={[1,24,16]}/><meshStandardMaterial color="#92abc9" roughness={.8} emissive="#25374f" emissiveIntensity={.35}/>
+                </mesh>
+                <mesh position={[0,-.007,.041]} rotation={[0,0,side*.09]} scale={[.071,.009,.008]}>
+                    <sphereGeometry args={[1,16,8]}/><meshStandardMaterial color="#31465f"/>
+                </mesh>
+            </group>)}
+        </group>
+        <group position={[center.x-width*.10,max.y-h*.13,center.z]} rotation={[0,0,-.13]} scale={width}>
+            <mesh scale={[.26,.065,.23]}>
+                <sphereGeometry args={[1,24,12]}/><meshStandardMaterial color="#dce7f1" roughness={.9}/>
+            </mesh>
+            <mesh position={[.025,.13,0]} rotation={[0,0,-.22]}>
+                <coneGeometry args={[.22,.31,24]}/><meshStandardMaterial color="#627fa6" roughness={.9} emissive="#20334f" emissiveIntensity={.3}/>
+            </mesh>
+            <mesh>
+                <tubeGeometry args={[hatCurve,20,.049,10,false]}/><meshStandardMaterial color="#627fa6" roughness={.9}/>
+            </mesh>
+            <mesh position={[.34,.17,0]}>
+                <sphereGeometry args={[.063,16,12]}/><meshStandardMaterial color="#e4edf5" roughness={1}/>
+            </mesh>
+        </group>
+    </>;
+}
+
+const Cloud = ({position = [10, 0, 20], scale = 10, sleeping = false}) => {
+    const group = useRef();
     const {scene} = useGLTF(process.env.PUBLIC_URL + "/models/cloud.glb");
-
     const clouds = useMemo(() => [scene.clone(), scene.clone(), scene.clone()], [scene]);
-
+    const bounds = useMemo(() => {
+        scene.updateMatrixWorld(true);
+        const box = new Box3().setFromObject(scene);
+        if (box.isEmpty()) return null;
+        return {center:box.getCenter(new Vector3()).multiplyScalar(scale),size:box.getSize(new Vector3()).multiplyScalar(scale),max:box.max.clone().multiplyScalar(scale)};
+    }, [scene, scale]);
     useFrame(({clock}) => {
-        const y = Math.sin(clock.getElapsedTime()) * 0.3 + 60;
-        if (mainRef.current) mainRef.current.position.y = y;
-        if (altRef1.current) altRef1.current.position.y = y + 0.3;
-        if (altRef2.current) altRef2.current.position.y = y + 0.6;
+        if (group.current) group.current.position.y = 60 + Math.sin(clock.getElapsedTime()) * .3;
     });
-
-    return (
-        <>
-            <primitive
-                ref={mainRef}
-                object={clouds[0]}
-                position={position}
-                scale={scale}
-            />
-
-            <primitive
-                ref={altRef1}
-                object={clouds[1]}
-                position={[position[0] + 1.5, position[1], position[2] - 1]}
-                scale={scale}
-            />
-            <primitive
-                ref={altRef2}
-                object={clouds[2]}
-                position={[position[0] - 1.2, position[1], position[2] + 1]}
-                scale={scale}
-            />
-        </>
-    );
+    return <group ref={group} position={[position[0],60,position[2]]}>
+        <primitive object={clouds[0]} scale={scale}/>
+        <primitive object={clouds[1]} position={[1.5,.3,-1]} scale={scale}/>
+        <primitive object={clouds[2]} position={[-1.2,.6,1]} scale={scale}/>
+        {sleeping && bounds && <SleepAccessories bounds={bounds}/>}
+    </group>;
 };
 
 export default Cloud;
