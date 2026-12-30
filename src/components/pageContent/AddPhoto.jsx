@@ -1,4 +1,5 @@
 import {TagPicker} from "./PhotoTags";
+import {createAnalyzer,recognitionEnabled} from "../../travel/analyzePhoto";
 import React, {useEffect, useRef, useState} from "react";
 import Autocomplete, {createFilterOptions} from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
@@ -47,7 +48,7 @@ function nearest(point) {
     return best;
 }
 
-async function readPhoto(blob) {
+async function readPhoto(blob,recognize) {
     const url = URL.createObjectURL(blob);
     try {
         const image = new Image();
@@ -58,10 +59,14 @@ async function readPhoto(blob) {
         const parts = String(stamp).match(/^(\d{4})[:-](\d\d)[:-](\d\d)/);
         const point = [tags?.longitude,tags?.latitude];
         const valid = point.every(Number.isFinite) && Math.abs(point[0])<=180 && Math.abs(point[1])<=90;
-        const city = (valid && nearest(point)) || null;
+        const prediction = await recognize(image);
+        const landmark = !valid && prediction?.landmark;
+        const city = (valid && nearest(point)) || (landmark &&
+            byCountry.get(landmark.country)?.find(p=>p.name===landmark.city)) || null;
         const date = parts ? parts.slice(1).join("-") : "";
         return {blob,url,date:date && !Number.isNaN(Date.parse(date)) ? date : "",
-            country:city?.country || "",city,categories:[],failed:false};
+            country:city?.country || "",city,categories:prediction?.categories || [],failed:false,
+            landmark:city && landmark ? landmark.name : null, analyzed:!!prediction};
     } catch (error) {
         URL.revokeObjectURL(url);
         throw error;
@@ -78,6 +83,8 @@ function missing(item) {
 export default function AddPhoto({close,save,online,admin}) {
     const modal = useRef(null);
     const urls = useRef(new Set());
+    const analyzer = useRef(null);
+    const [automatic,setAutomatic] = useState(recognitionEnabled);
     const [items,setItems] = useState([]);
     const [index,setIndex] = useState(0);
     const [progress,setProgress] = useState(null);
@@ -92,6 +99,7 @@ export default function AddPhoto({close,save,online,admin}) {
         const previews = urls.current;
         dialog.showModal();
         return ()=>{
+            analyzer.current?.stop();
             dialog.close();
             previews.forEach(url=>URL.revokeObjectURL(url));
             previews.clear();
@@ -102,7 +110,8 @@ export default function AddPhoto({close,save,online,admin}) {
         URL.revokeObjectURL(item.url);
     }
     function patch(changes,all=false) {
-        setItems(list=>list.map((item,i)=>all || i===index ? {...item,...changes} : item));
+        setItems(list=>list.map((item,i)=>all || i===index ?
+            {...item,...changes,landmark:"city" in changes ? null : item.landmark} : item));
         setMessage(all ? "Applied to all selected photos." : "");
     }
     function remove() {
@@ -115,6 +124,11 @@ export default function AddPhoto({close,save,online,admin}) {
         const files = Array.from(event.target.files);
         event.target.value = "";
         const added = [],skipped = [];
+        const analysis = {unavailable:false};
+        if (automatic && files.length) {
+            try { analyzer.current = createAnalyzer(); }
+            catch { analysis.unavailable = true; }
+        }
         setMessage("");
         for (const [i,blob] of files.entries()) {
             if ([...items,...added].some(p=>p.blob.name===blob.name && p.blob.size===blob.size && p.blob.lastModified===blob.lastModified)) {
@@ -123,7 +137,17 @@ export default function AddPhoto({close,save,online,admin}) {
             }
             setProgress({label:"Reading",number:i+1,total:files.length});
             try {
-                const item = await readPhoto(blob);
+                const item = await readPhoto(blob,async image=>{
+                    if (!analyzer.current) return null;
+                    setProgress({label:"Analyzing",number:i+1,total:files.length});
+                    try { return await analyzer.current.analyze(image); }
+                    catch {
+                        analysis.unavailable = !!analyzer.current;
+                        analyzer.current?.stop();
+                        analyzer.current = null;
+                        return null;
+                    }
+                });
                 if (!modal.current) { release(item); return; }
                 urls.current.add(item.url);
                 added.push(item);
@@ -133,7 +157,10 @@ export default function AddPhoto({close,save,online,admin}) {
             setIndex(items.length);
             setItems([...items,...added]);
         }
-        if (skipped.length) setMessage("Skipped duplicate or unreadable files: "+skipped.join(", "));
+        analyzer.current?.stop();
+        analyzer.current = null;
+        setMessage([analysis.unavailable && "Automatic suggestions unavailable. Choose tags and location manually.",
+            skipped.length>0 && "Skipped duplicate or unreadable files: "+skipped.join(", ")].filter(Boolean).join(" "));
         setProgress(null);
     }
     async function upload(batch) {
@@ -168,12 +195,23 @@ export default function AddPhoto({close,save,online,admin}) {
         onCancel={e=>{e.preventDefault();if(!busy) close();}}>
         <div className="album-bar">Add photos<button disabled={busy} onClick={close} aria-label="Close">×</button></div>
         <small>{online ? `Publishing as ${admin ? "Admin" : "Guest"}. Photos, dates, places and tags are public. Original GPS metadata is removed.` : "Saved only in this browser. Clearing site data removes your photos."}</small>
+        {recognitionEnabled && <div className="auto-suggest">
+            <label><input type="checkbox" checked={automatic} disabled={busy}
+                onChange={event=>setAutomatic(event.target.checked)}/> Suggest tags and landmarks</label>
+            <small>When you select photos, TravelVision AI receives small previews in the cloud without GPS or EXIF. Existing GPS takes priority.</small>
+        </div>}
         <label className="file-select">
             {items.length ? "＋ Add more photos" : "Choose one or more photos"}
             <input aria-label="Choose photos" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy} onChange={choose}/>
         </label>
         {progress && <div role="status">{progress.label} {progress.number} of {progress.total}
             <progress max={progress.total} value={progress.number-1}/>
+            {progress.label==="Analyzing" && progress.number===1 && <small>The first analysis may take a minute while the service starts.</small>}
+            {progress.label==="Analyzing" && <button type="button" className="save-photo" onClick={()=>{
+                analyzer.current?.stop();
+                analyzer.current = null;
+                setAutomatic(false);
+            }}>Skip analysis</button>}
         </div>}
         {message && <div role="status">{message}</div>}
         {!busy && current && <div className="batch-layout">
@@ -190,6 +228,8 @@ export default function AddPhoto({close,save,online,admin}) {
             <form onSubmit={e=>{e.preventDefault();upload(items);}}>
                 <div className="batch-filename"><b>{current.blob.name}</b><button type="button" onClick={remove}>Remove</button></div>
                 <img src={current.url} alt="Preview"/>
+                {current.analyzed && <small>{current.landmark ? "Possible landmark: "+current.landmark+". " : ""}
+                    Check the suggested tags and location before publishing.</small>}
                 <label>Date taken<input required type="date" value={date} onChange={e=>patch({date:e.target.value})}/></label>
                 <Autocomplete key={"city"+current.url} disablePortal size="small" options={choices} value={city}
                     getOptionLabel={cityLabel} filterOptions={filterCities}
