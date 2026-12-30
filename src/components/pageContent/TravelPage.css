@@ -1,0 +1,86 @@
+main > .site-shell.travel {display:block;color:var(--ink)}
+.travel-title,.album-bar,.travel-list button {display:flex;align-items:center;justify-content:space-between}
+.travel-title {align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px;color:var(--muted);font-size:14px}
+.travel-title b {letter-spacing:.15em}
+.travel-title h1 {font:700 clamp(23px,3vw,35px)/1.35 Georgia,serif;margin:6px 0 0;color:var(--ink)}
+.travel-panel {display:grid;grid-template-columns:minmax(0,2.45fr) minmax(220px,1fr);gap:16px;padding:16px;background:#081e2d;color:#edfaff;border-radius:22px;box-shadow:0 16px 44px #03162a22}
+.atlas {position:relative;overflow:hidden;background:radial-gradient(ellipse,#102c40,#020e1d);border:1px solid #163849;border-radius:16px;min-height:420px;aspect-ratio:1.6;width:100%}
+.atlas svg {width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}
+.atlas svg:active {cursor:grabbing}
+.atlas-tools {position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.travel button {border:none;color:inherit;background:#143749;border-radius:24px;min-width:38px;min-height:38px}
+.travel button:hover,.travel button.lit {background:#205067;transform:none}
+.travel small {color:#abc7d3;font-size:12px}
+.atlas small {position:absolute;bottom:12px;left:16px;pointer-events:none}
+.travel-panel aside {display:flex;flex-direction:column;min-height:0;height:0;min-block-size:100%}
+.travel-panel h2 {font-size:16px;color:inherit;margin:16px 10px}
+.travel-list {overflow:auto;scrollbar-color:#426377 transparent;background:linear-gradient(140deg,#113345,#091f2e);border-radius:12px;padding:8px}
+.travel-list small {padding:0 8px}
+.travel-list button {width:100%;padding:8px;border-radius:8px;background:transparent;min-height:44px}
+.travel dialog {width:min(90vw,920px);border:0;border-radius:18px;background:#081e2d;color:white;padding:16px}
+.travel dialog::backdrop {background:#010c18cc}
+.travel dialog img {width:100%;height:65vh;object-fit:contain}
+.travel dialog p {text-align:center;padding:64px 0;color:#abc7d3}
+.album-bar {padding:8px}
+.album-bar button {padding:4px 14px}
+@media(max-width:800px){
+    .travel-panel {grid-template-columns:1fr;padding:10px;gap:4px}
+    .atlas {min-height:0;aspect-ratio:1.18}
+    .travel-panel aside {height:auto;min-block-size:0}
+    .travel-list {max-height:320px}
+    .atlas-tools {right:6px;top:6px}
+    .atlas-tools button {min-width:32px;min-height:32px}
+}
+@media(max-width:480px){
+    .header-inner nav a {font-size:12px;padding-inline:1px}
+    .header-inner nav {gap:2px}
+    .atlas {aspect-ratio:1}
+    .atlas svg {width:134%;left:-17%}
+}
+.atlas .pin {filter:drop-shadow(0 0 5px #88eaff)}
+body:not(.dark-mode) .travel .travel-panel, body:not(.dark-mode) .travel dialog {background:var(--surface);color:var(--ink);box-shadow:0 14px 38px var(--shadow)}
+body:not(.dark-mode) .travel .atlas {background:radial-gradient(ellipse at 45% 38%,#fff,#e1eff7);border-color:#c9deea}
+body:not(.dark-mode) .travel #sea stop {stop-color:#caedf8}
+body:not(.dark-mode) .travel #sea stop:nth-child(2) {stop-color:#82c3de}
+body:not(.dark-mode) .travel #sea stop:last-child {stop-color:#4387ac}
+body:not(.dark-mode) .travel .atlas svg > circle {stroke:#72abc7}
+body:not(.dark-mode) .travel .atlas path {fill:#f7fcfbe6;stroke:#397995}
+body:not(.dark-mode) .travel .atlas [data-pin] circle:first-of-type {fill:#dc561c;opacity:.16}
+body:not(.dark-mode) .travel .atlas .pin {fill:#d45219;stroke:white;stroke-width:1.5;filter:drop-shadow(0 1px 3px #87300c55)}
+body:not(.dark-mode) .travel .atlas .selected {fill:#9d3008}
+body:not(.dark-mode) .travel .travel-list {background:#f0f6fa;scrollbar-color:#93b4c7 transparent}
+body:not(.dark-mode) .travel small, body:not(.dark-mode) .travel dialog p {color:#405e72}
+body:not(.dark-mode) .travel .atlas-tools button, body:not(.dark-mode) .travel .album-bar button {background:#fff;color:var(--blue);box-shadow:0 2px 8px var(--shadow);border:1px solid #c9deea}
+body:not(.dark-mode) .travel button:hover, body:not(.dark-mode) .travel button.lit {background:#d4e9f5;color:#164c69}
+
+.travel .save-photo {background:#246485;color:white;font-weight:600;padding:8px 20px}
+.travel .save-photo:disabled {opacity:.55}
+.travel dialog.photo-editor {width:min(94vw,500px);max-height:92dvh;color:var(--ink);background:var(--surface)}
+.photo-editor .album-bar {font-size:21px;font-weight:700;padding:0 0 8px}
+.photo-editor form {display:grid;gap:12px}
+.photo-editor form > label,.photo-editor legend {font-size:14px;font-weight:600}
+.photo-editor form > label input,.photo-editor input[type=file] {display:block;width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raised);color:var(--ink);font-weight:400}
+.travel .photo-editor img {height:clamp(96px,20vh,190px);border-radius:12px;background:var(--surface-raised)}
+.photo-editor form > fieldset {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.photo-editor form > fieldset label {background:var(--surface-raised);border-radius:10px;padding:8px;font-size:14px;cursor:pointer}
+.photo-editor input {accent-color:#246485}
+.photo-editor small button {background:transparent;text-decoration:underline}
+.photo-info {text-align:center;padding-top:10px}
+.travel-account {display:flex;align-items:center}
+.travel .travel-account > button {color:var(--ink);background:transparent;text-decoration:underline;text-underline-offset:4px}
+.role-tag {display:inline-block;font-size:12px;font-weight:650;border-radius:20px;background:#d7ecf5;color:#164c69;padding:3px 11px;margin-right:8px}
+.role-tag.admin {background:#ffdfab;color:#773805}
+
+.photo-editor form > fieldset legend {float:none;grid-column:1/-1;margin:0 0 6px}
+.photo-editor form > label {min-width:0}
+.photo-editor form > fieldset label:has(:checked) {box-shadow:inset 0 0 0 2px #4387ac}
+
+.photo-editor .MuiAutocomplete-root {min-width:0;margin-top:6px}
+.photo-editor .MuiOutlinedInput-root {background:var(--surface-raised);color:var(--ink);border-radius:10px}
+.photo-editor .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {border-color:var(--line)}
+.photo-editor .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {border-color:#4387ac}
+.photo-editor .MuiAutocomplete-root .MuiInputLabel-root {color:var(--muted)}
+.travel .photo-editor .MuiAutocomplete-root button {min-width:28px;min-height:28px;background:transparent;color:var(--muted)}
+.photo-editor .MuiAutocomplete-paper,.photo-editor .MuiAutocomplete-noOptions {background:var(--surface);color:var(--ink)}
+.photo-editor .MuiAutocomplete-listbox {max-height:min(28vh,240px)}
+.photo-editor .MuiAutocomplete-listbox .MuiAutocomplete-option.Mui-focused {background:var(--tint)}

@@ -7,6 +7,7 @@ import Header from "./components/home/header/Header";
 import HomePages, {warmWeatherRoom} from "./components/pageContent/HomePages";
 import CoverGame from "./components/home/coverGame/CoverGame";
 
+const TravelPage = lazy(() => import("./components/pageContent/TravelPage"));
 const TrendsPage = lazy(() => import("./components/pageContent/TrendsPage"));
 const ProjectsPage = lazy(() => import("./components/pageContent/ProjectsPage"));
 const ProjectPage = lazy(() => import("./components/pageContent/ProjectPage"));
@@ -52,6 +53,7 @@ export default function App() {
                         <Route path="background" element={<BackgroundPages/>}/>
                         <Route path="projects" element={<ProjectsPage/>}/>
                         <Route path="projects/:slug" element={<ProjectPage/>}/>
+                        <Route path="travel" element={<TravelPage/>}/>
                         <Route path="trends" element={<TrendsPage/>}/>
                         <Route path="game" element={<GamePage/>}/>
                         <Route path="*" element={<div className="site-shell route-message"><h1>Page not found</h1><Link to="/">Back to home</Link></div>}/>

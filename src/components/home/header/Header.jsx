@@ -40,6 +40,7 @@ export default function Header({darkMode, onToggleTheme}) {
                         <div className="project-nav-menu" id="project-nav-list" hidden={!menuOpen}>{orbitProjects.map(project=><Link key={project.title} to={project.route} onClick={()=>setMenuOpen(false)}>{project.title}</Link>)}</div>
                     </div>
                     <NavLink to="/background">Background</NavLink>
+                    <NavLink to="/travel">Travel</NavLink>
                     <Link to="/#contact">Contact</Link>
                 </nav>
                 <button className="theme-toggle" type="button" onClick={onToggleTheme}
