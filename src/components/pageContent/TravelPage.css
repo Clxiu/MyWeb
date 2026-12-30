@@ -5,8 +5,8 @@ main > .site-shell.travel {display:block;color:var(--ink)}
 .travel-title h1 {font:700 clamp(23px,3vw,35px)/1.35 Georgia,serif;margin:6px 0 0;color:var(--ink)}
 .travel-panel {display:grid;grid-template-columns:minmax(0,2.45fr) minmax(220px,1fr);gap:16px;padding:16px;background:#081e2d;color:#edfaff;border-radius:22px;box-shadow:0 16px 44px #03162a22}
 .atlas {position:relative;overflow:hidden;background:radial-gradient(ellipse,#102c40,#020e1d);border:1px solid #163849;border-radius:16px;min-height:420px;aspect-ratio:1.6;width:100%}
-.atlas svg {width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}
-.atlas svg:active {cursor:grabbing}
+.atlas > svg {width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}
+.atlas > svg:active {cursor:grabbing}
 .atlas-tools {position:absolute;right:12px;top:12px;display:flex;gap:6px}
 .travel button {border:none;color:inherit;background:#143749;border-radius:24px;min-width:38px;min-height:38px}
 .travel button:hover,.travel button.lit {background:#205067;transform:none}
@@ -35,7 +35,7 @@ main > .site-shell.travel {display:block;color:var(--ink)}
     .header-inner nav a {font-size:12px;padding-inline:1px}
     .header-inner nav {gap:2px}
     .atlas {aspect-ratio:1}
-    .atlas svg {width:134%;left:-17%}
+    .atlas > svg {width:134%;left:-17%}
 }
 .atlas .pin {filter:drop-shadow(0 0 5px #88eaff)}
 body:not(.dark-mode) .travel .travel-panel, body:not(.dark-mode) .travel dialog {background:var(--surface);color:var(--ink);box-shadow:0 14px 38px var(--shadow)}
@@ -43,8 +43,8 @@ body:not(.dark-mode) .travel .atlas {background:radial-gradient(ellipse at 45% 3
 body:not(.dark-mode) .travel #sea stop {stop-color:#caedf8}
 body:not(.dark-mode) .travel #sea stop:nth-child(2) {stop-color:#82c3de}
 body:not(.dark-mode) .travel #sea stop:last-child {stop-color:#4387ac}
-body:not(.dark-mode) .travel .atlas svg > circle {stroke:#72abc7}
-body:not(.dark-mode) .travel .atlas path {fill:#f7fcfbe6;stroke:#397995}
+body:not(.dark-mode) .travel .atlas > svg > circle {stroke:#72abc7}
+body:not(.dark-mode) .travel .atlas > svg > path {fill:#f7fcfbe6;stroke:#397995}
 body:not(.dark-mode) .travel .atlas [data-pin] circle:first-of-type {fill:#dc561c;opacity:.16}
 body:not(.dark-mode) .travel .atlas .pin {fill:#d45219;stroke:white;stroke-width:1.5;filter:drop-shadow(0 1px 3px #87300c55)}
 body:not(.dark-mode) .travel .atlas .selected {fill:#9d3008}
@@ -79,3 +79,28 @@ body:not(.dark-mode) .travel button:hover, body:not(.dark-mode) .travel button.l
 .photo-editor .MuiAutocomplete-paper,.photo-editor .MuiAutocomplete-noOptions {background:var(--surface);color:var(--ink)}
 .photo-editor .MuiAutocomplete-listbox {max-height:min(28vh,240px)}
 .photo-editor .MuiAutocomplete-listbox .MuiAutocomplete-option.Mui-focused {background:var(--tint)}
+.travel dialog.batch-editor.multiple {width:min(94vw,800px)}
+.batch-editor .file-select {position:relative;display:block;overflow:hidden;margin:12px 0;padding:14px;text-align:center;border:1px dashed #71a3bd;border-radius:12px;background:var(--surface-raised);font-weight:600}
+.batch-editor .file-select:focus-within {outline:2px solid #458cb3}
+.batch-editor .file-select input {position:absolute;inset:0;opacity:0;cursor:pointer}
+.batch-editor [role=status] {font-size:14px;overflow-wrap:anywhere;padding:8px;background:var(--surface-raised);border-radius:10px}
+.batch-editor progress {width:100%;accent-color:#246485}
+.multiple .batch-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.batch-layout form,.batch-layout section {min-width:0}
+.batch-layout section {align-self:start;position:sticky;top:0;background:var(--surface)}
+.batch-list {display:flex;flex-direction:column;gap:6px;max-height:62dvh;overflow:auto}
+.travel .batch-list button {display:flex;align-items:center;text-align:left;gap:8px;padding:7px;border-radius:10px;flex:none;background:var(--surface-raised);font-size:13px}
+.travel .batch-list button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #478abe}
+.travel .batch-list img {width:44px;height:44px;object-fit:cover;border-radius:6px}
+.batch-list span,.batch-filename b {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.batch-list small {display:block}
+.batch-copy,.batch-filename {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px}
+.batch-filename b {max-width:72%}
+.travel .batch-copy button,.travel .batch-filename button {background:var(--surface-raised);padding:4px 10px}
+.travel .batch-copy button:disabled {opacity:.45}
+@media(max-width:640px){
+    .multiple .batch-layout {grid-template-columns:minmax(0,1fr);gap:8px}
+    .batch-layout section {position:static}
+    .batch-list {flex-direction:row}
+    .travel .batch-list button {width:142px}
+}

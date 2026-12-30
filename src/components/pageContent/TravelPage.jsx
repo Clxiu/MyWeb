@@ -38,9 +38,42 @@ function groupPhotos(saved) {
 }
 const clamp = (x,min,max) => Math.min(max, Math.max(min,x));
 
-function Globe({places, center, setCenter, open, active, highlight}) {
+function Globe({places, center, setCenter, open, active, highlight, paused}) {
     const [zoom, setZoom] = useState(1);
+    const [spinning,setSpinning] = useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const [visible,setVisible] = useState(false);
+    const atlas = useRef(null);
     const drag = useRef(null);
+    const resumeAt = useRef(0);
+    useEffect(()=>{
+        const observer = new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
+        observer.observe(atlas.current);
+        return ()=>observer.disconnect();
+    },[]);
+    const rotating = spinning && visible && !paused && !active;
+    useEffect(()=>{
+        if (!rotating) return;
+        let frame, previous = performance.now();
+        function tick(now) {
+            frame = requestAnimationFrame(tick);
+            if (drag.current || now < resumeAt.current) {
+                previous = now;
+                return;
+            }
+            // Limit SVG coastline redraws to 30 fps and avoid jumps after backgrounding.
+            const elapsed = now - previous;
+            if (elapsed < 1000/30 - 1) return;
+            previous = now;
+            const degrees = Math.min(elapsed,80) * 0.004 / zoom;
+            setCenter(([lon,lat])=>[(lon-degrees+540)%360-180,lat]);
+        }
+        frame = requestAnimationFrame(tick);
+        return ()=>cancelAnimationFrame(frame);
+    },[rotating,setCenter,zoom]);
+    function release() {
+        drag.current = null;
+        resumeAt.current = performance.now()+3000;
+    }
     const projection = geoOrthographic().translate([360,225]).scale(194*zoom)
         .rotate([-center[0],-center[1]]).precision(0.4);
     function start(event) {
@@ -60,12 +93,12 @@ function Globe({places, center, setCenter, open, active, highlight}) {
     function finish(event) {
         if (!event.isPrimary) return;
         const d = drag.current;
-        drag.current = null;
+        release();
         if (d?.target && !d.moved) open(places[Number(d.target.dataset.pin)]);
     }
-    return <div className="atlas">
+    return <div className="atlas" ref={atlas}>
         <svg viewBox="0 0 720 450" aria-label="Interactive travel globe" onPointerDown={start} onPointerMove={move}
-             onPointerUp={finish} onPointerCancel={()=>drag.current=null}>
+             onPointerUp={finish} onPointerCancel={release} onLostPointerCapture={release}>
             <defs>
                 <radialGradient id="sea" cx="34%" cy="32%" r="69%">
                     <stop stopColor="#33617b"/><stop offset=".48" stopColor="#122f46"/><stop offset="1" stopColor="#020d1b"/>
@@ -85,7 +118,13 @@ function Globe({places, center, setCenter, open, active, highlight}) {
                 </g>;
             })}
         </svg>
-        <div className="atlas-tools">
+        <div className="atlas-tools" onClickCapture={()=>{resumeAt.current=performance.now()+3000;}}>
+            <button aria-label={spinning?"Pause rotation":"Start rotation"} title={spinning?"Pause rotation":"Start rotation"}
+                onClick={()=>{resumeAt.current=0;setSpinning(value=>!value);}}>
+                <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16" fill="currentColor">
+                    <path d={spinning?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M3 1l11 7-11 7z"}/>
+                </svg>
+            </button>
             <button aria-label="Zoom in" onClick={()=>setZoom(clamp(zoom*1.4,1,6))}>＋</button>
             <button aria-label="Zoom out" onClick={()=>setZoom(clamp(zoom/1.4,1,6))}>−</button>
             <button aria-label="Reset globe" onClick={()=>{setZoom(1);setCenter(initial);}}>↺</button>
@@ -225,7 +264,7 @@ export default function TravelPage() {
             <div><b>TRAVEL PHOTOGRAPHY</b><h1>Places I’ve Been</h1></div>
             <span>{count ? `${countries.length} ${countries.length === 1 ? "country" : "countries"} · ${places.length} ${places.length === 1 ? "place" : "places"} · ${photoCount(count)}` : "Sample locations · Photos coming soon"}</span>
             {cloud && <Account admin={admin}/>}
-            <button className="save-photo" disabled={loading} onClick={()=>setEditing(true)}>＋ Add photo</button>
+            <button className="save-photo" disabled={loading} onClick={()=>setEditing(true)}>＋ Add photos</button>
         </div>
         {cloudError && <div role="alert">Could not load the shared album. Refresh to retry.</div>}
         {storageError && <div role="alert">Local photos could not be loaded. Check site storage permissions.</div>}
@@ -233,7 +272,7 @@ export default function TravelPage() {
             <AddPhoto close={()=>setEditing(false)} save={save} online={!!cloud} admin={admin}/>
         </Suspense>}
         <div className="travel-panel">
-            <Globe {...{places,center,setCenter,open,active,highlight}}/>
+            <Globe {...{places,center,setCenter,open,active,highlight}} paused={!!current || editing}/>
             <aside>
                 <h2>Places</h2>
                 <div className="travel-list">
