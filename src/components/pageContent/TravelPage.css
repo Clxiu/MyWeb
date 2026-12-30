@@ -12,7 +12,7 @@ main > .site-shell.travel {display:block;color:var(--ink)}
 .travel button:hover,.travel button.lit {background:#205067;transform:none}
 .travel small {color:#abc7d3;font-size:12px}
 .atlas small {position:absolute;bottom:12px;left:16px;pointer-events:none}
-.travel-panel aside {display:flex;flex-direction:column;min-height:0;height:0;min-block-size:100%}
+.travel-panel aside {display:grid;grid-template-rows:auto minmax(0,1fr);align-self:stretch;min-width:0;min-height:420px;contain:size}
 .travel-panel h2 {font-size:16px;color:inherit;margin:16px 10px}
 .travel-list {overflow:auto;scrollbar-color:#426377 transparent;background:linear-gradient(140deg,#113345,#091f2e);border-radius:12px;padding:8px}
 .travel-list small {padding:0 8px}
@@ -26,7 +26,7 @@ main > .site-shell.travel {display:block;color:var(--ink)}
 @media(max-width:800px){
     .travel-panel {grid-template-columns:1fr;padding:10px;gap:4px}
     .atlas {min-height:0;aspect-ratio:1.18}
-    .travel-panel aside {height:auto;min-block-size:0}
+    .travel-panel aside {min-height:0;contain:none;grid-template-rows:auto auto}
     .travel-list {max-height:320px}
     .atlas-tools {right:6px;top:6px}
     .atlas-tools button {min-width:32px;min-height:32px}
