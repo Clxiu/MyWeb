@@ -66,3 +66,10 @@ export async function publishPhoto({blob,name,country,date,category,point}) {
     }
     return toPhoto({...row,admin});
 }
+
+
+export async function updateTags(photo,category) {
+    const {error} = await cloud.from("travel_photos").update({category})
+        .eq("id",photo.id).eq("category",photo.category).select("id").single();
+    if (error) throw error;
+}

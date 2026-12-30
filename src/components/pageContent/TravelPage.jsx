@@ -4,29 +4,13 @@ import {feature} from "topojson-client";
 import world from "world-atlas/land-110m.json";
 import locations from "../../travel/places.json";
 import "./TravelPage.css";
+import PlaceAlbum from "./PlaceAlbum";
 
 import {createStore, values, set} from "idb-keyval";
-import {cloud,fetchPhotos,publishPhoto,isAdmin,removePhoto} from "./travelCloud";
+import {cloud,fetchPhotos,publishPhoto,isAdmin,removePhoto,updateTags} from "./travelCloud";
 
 const AddPhoto = lazy(()=>import("./AddPhoto"));
 const store = createStore("travel-albums","photos");
-
-function Photo({photo,alt}) {
-    const [url,setUrl] = useState("");
-    useEffect(()=>{
-        if (!photo.blob) return;
-        const src = URL.createObjectURL(photo.blob);
-        setUrl(src);
-        return ()=>URL.revokeObjectURL(src);
-    },[photo]);
-    return <>
-        <img src={photo.src || url || undefined} alt={alt}/>
-        {photo.date && <div className="photo-info">
-            <span className={photo.admin ? "role-tag admin" : "role-tag"}>{photo.blob ? "Local" : photo.admin ? "Admin" : "Guest"}</span>
-            {photo.date} · {photo.category}
-        </div>}
-    </>;
-}
 
 const land = feature(world, world.objects.land);
 const files = require.context("../../travel", true, /\.(jpe?g|png|webp|avif)$/i);
@@ -220,28 +204,22 @@ export default function TravelPage() {
     const [center,setCenter] = useState(initial);
     const [active,highlight] = useState(null);
     const [album,setAlbum] = useState(null);
-    const [index,setIndex] = useState(0);
-    const dialog = useRef(null);
     function open(place) {
         if (place.point) setCenter(place.point);
-        setAlbum(place);
-        setIndex(0);
+        setAlbum({name:place.name,country:place.country});
         highlight(null);
-        dialog.current.showModal();
     }
-    const size = album?.photos.length || 0;
-    async function moderate() {
-        const photo = album.photos[index];
-        if (!window.confirm("Delete this public photo for everyone?")) return;
-        try {
-            await removePhoto(photo);
-            setSaved(items=>items.filter(p=>p.id!==photo.id));
-            dialog.current.close();
-        } catch {
-            window.alert("Could not confirm deletion. Refresh and check the album.");
-        }
+    const current = album && places.find(p=>p.name===album.name && p.country===album.country);
+    async function changeTags(photo,category) {
+        if (photo.blob) await set(photo.id,{...photo,category},store);
+        else await updateTags(photo,category);
+        setSaved(items=>items.map(p=>p.id===photo.id ? {...p,category} : p));
     }
-    const step = delta => setIndex(i => (i+delta+size)%size);
+    async function moderate(photo) {
+        await removePhoto(photo);
+        setSaved(items=>items.filter(p=>p.id!==photo.id));
+        if (current.photos.length===1) setAlbum(null);
+    }
     return <div className="site-shell travel" lang="en">
         <div className="travel-title">
             <div><b>TRAVEL PHOTOGRAPHY</b><h1>Places I’ve Been</h1></div>
@@ -270,13 +248,7 @@ export default function TravelPage() {
                 </div>
             </aside>
         </div>
-        <dialog ref={dialog} onClose={()=>setAlbum(null)} aria-label="Photo album" onKeyDown={e=>{
-            if (size && ["ArrowLeft","ArrowRight"].includes(e.key)) step(e.key==="ArrowLeft"?-1:1);
-        }}>
-            <div className="album-bar">{album?.name}<button aria-label="Close" onClick={()=>dialog.current.close()}>×</button></div>
-            {size ? <Photo photo={album.photos[index]} alt={`${album.name}, ${index+1} of ${size}`}/> : <p>No photos yet.</p>}
-            {admin && album?.photos[index]?.path && <button className="save-photo" onClick={moderate}>Delete photo</button>}
-            {size>1 && <div className="album-bar"><button onClick={()=>step(-1)}>Previous</button>{index+1} / {size}<button onClick={()=>step(1)}>Next</button></div>}
-        </dialog>
+        {current && <PlaceAlbum album={current} admin={admin} close={()=>setAlbum(null)}
+            changeTags={changeTags} moderate={moderate}/>}
     </div>;
 }

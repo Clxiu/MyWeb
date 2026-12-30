@@ -61,19 +61,14 @@ body:not(.dark-mode) .travel button:hover, body:not(.dark-mode) .travel button.l
 .photo-editor form > label,.photo-editor legend {font-size:14px;font-weight:600}
 .photo-editor form > label input,.photo-editor input[type=file] {display:block;width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raised);color:var(--ink);font-weight:400}
 .travel .photo-editor img {height:clamp(96px,20vh,190px);border-radius:12px;background:var(--surface-raised)}
-.photo-editor form > fieldset {display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.photo-editor form > fieldset label {background:var(--surface-raised);border-radius:10px;padding:8px;font-size:14px;cursor:pointer}
 .photo-editor input {accent-color:#246485}
 .photo-editor small button {background:transparent;text-decoration:underline}
-.photo-info {text-align:center;padding-top:10px}
 .travel-account {display:flex;align-items:center}
 .travel .travel-account > button {color:var(--ink);background:transparent;text-decoration:underline;text-underline-offset:4px}
 .role-tag {display:inline-block;font-size:12px;font-weight:650;border-radius:20px;background:#d7ecf5;color:#164c69;padding:3px 11px;margin-right:8px}
 .role-tag.admin {background:#ffdfab;color:#773805}
 
-.photo-editor form > fieldset legend {float:none;grid-column:1/-1;margin:0 0 6px}
 .photo-editor form > label {min-width:0}
-.photo-editor form > fieldset label:has(:checked) {box-shadow:inset 0 0 0 2px #4387ac}
 
 .photo-editor .MuiAutocomplete-root {min-width:0;margin-top:6px}
 .photo-editor .MuiOutlinedInput-root {background:var(--surface-raised);color:var(--ink);border-radius:10px}

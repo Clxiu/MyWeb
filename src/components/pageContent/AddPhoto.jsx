@@ -1,3 +1,4 @@
+import {TagPicker} from "./PhotoTags";
 import React, {useEffect, useRef, useState} from "react";
 import Autocomplete, {createFilterOptions} from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
@@ -93,7 +94,7 @@ export default function AddPhoto({close,save,online,admin}) {
         event.preventDefault();
         const categories = new FormData(event.currentTarget).getAll("category");
         if (!byCountry.get(country)?.includes(city)) return setError("Select a city and country from the lists.");
-        if (!categories.length) return setError("Select at least one category.");
+        if (!categories.length) return setError("Select at least one tag.");
         setBusy(true);
         try {
             await save({blob:file.blob,date,category:categories.join(", "),name:city.display || city.name,
@@ -108,7 +109,7 @@ export default function AddPhoto({close,save,online,admin}) {
         onCancel={e=>{e.preventDefault();if(!busy) close();}}>
         <div className="album-bar">Add photo<button disabled={busy} onClick={close} aria-label="Close">×</button></div>
         <form onSubmit={submit}>
-            <small>{online ? `Publishing as ${admin ? "Admin" : "Guest"}. Everyone can see the photo, date, place and categories. Original GPS metadata is removed.` : "Saved only in this browser. Clearing site data removes your photos."}</small>
+            <small>{online ? `Publishing as ${admin ? "Admin" : "Guest"}. Everyone can see the photo, date, place and tags. Original GPS metadata is removed.` : "Saved only in this browser. Clearing site data removes your photos."}</small>
             <input aria-label="Choose photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy} onChange={choose}/>
             {file && <>
                 <img src={file.url} alt="Preview"/>
@@ -131,10 +132,7 @@ export default function AddPhoto({close,save,online,admin}) {
                         setError("");
                     }}
                     renderInput={params=><TextField {...params} required label="Country / Region" placeholder="Search countries"/>}/>
-                <fieldset onChange={()=>setError("")}><legend>Categories · Select one or more</legend>
-                    {["Architecture","Animals","Food","Activities"].map(item=>
-                        <label key={item}><input type="checkbox" name="category" value={item}/> {item}</label>)}
-                </fieldset>
+                <TagPicker onChange={()=>setError("")}/>
             </>}
             {error && <div role="alert">{error}</div>}
             <button className="save-photo" disabled={!file || busy}>{busy ? "Please wait…" : online ? "Publish photo" : "Save photo"}</button>

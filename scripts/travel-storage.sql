@@ -23,7 +23,8 @@ create table public.travel_photos (
     name text not null check (length(trim(name)) between 1 and 120),
     country text not null check (length(trim(country)) between 1 and 120),
     date date not null,
-    category text not null check (cardinality(string_to_array(category, ', ')) between 1 and 4 and string_to_array(category, ', ') <@ array['Architecture','Animals','Food','Activities']),
+    category text not null check (cardinality(string_to_array(category, ', ')) between 1 and 16
+        and string_to_array(category, ', ') <@ array['Architecture','Beaches','Ocean','Mountains','Lakes & Rivers','Forests','Flowers','Animals','Food','Activities','City Life','People','Sunrise & Sunset','Night Sky','Art & Culture','Other']),
     point double precision[] check (point is null or
         (array_ndims(point)=1 and cardinality(point)=2 and point[1] is not null and point[2] is not null
          and point[1] between -180 and 180 and point[2] between -90 and 90)),
@@ -59,4 +60,7 @@ create policy "Inspect travel files" on storage.objects for select to anon,authe
 using (bucket_id='travel-photos');
 create policy "Remove travel files" on storage.objects for delete to authenticated
 using (bucket_id='travel-photos' and public.travel_admin());
+grant update (category) on public.travel_photos to authenticated;
+create policy "Admins edit travel tags" on public.travel_photos for update to authenticated
+using ((select public.travel_admin())) with check ((select public.travel_admin()));
 commit;

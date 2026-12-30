@@ -1,0 +1,38 @@
+body:has(.travel dialog[open]) {overflow:hidden}
+.travel dialog:is(.place-album,.album-viewer) {width:min(94vw,1060px);max-height:92dvh;padding:0 22px 20px;overscroll-behavior:contain}
+.place-album .album-bar,.album-viewer .album-bar {position:sticky;top:0;z-index:2;background:inherit;padding:14px 0;border-bottom:1px solid var(--line)}
+.place-album h2 {font:700 28px/1.2 Georgia,serif;color:inherit;margin:0}
+.photo-row {margin-top:18px}
+.row-title,.photo-actions,.photo-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row-title {min-height:38px;margin-bottom:8px}
+.row-title div {margin-left:auto;display:flex;gap:6px}
+.travel .row-title button,.travel .photo-actions button {font-size:15px;padding:3px 14px}
+.travel .row-title button {font-size:24px;line-height:1}
+body:not(.dark-mode) .travel :is(.row-title,.photo-actions) button:not(.save-photo) {background:#edf4fa;color:#21516e}
+.album-strip {display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#87a7bb66 transparent;padding-bottom:8px}
+.travel .album-strip button {flex:0 0 clamp(155px,23vw,255px);aspect-ratio:4/3;border-radius:14px;padding:0;overflow:hidden;scroll-snap-align:start;background:var(--surface-raised)}
+.album-strip button:focus-visible {outline:3px solid #398ac0;outline-offset:-4px}
+.travel .album-strip img {width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.album-strip button:hover img {transform:scale(1.045)}}
+.travel .album-tag,.travel .tag-picker label {display:inline-flex;align-items:center;gap:6px;font:600 13px/1.45 var(--display-font);padding:6px 12px;border-radius:24px;color:#283445}
+.travel .tag-picker {display:flex;flex-wrap:wrap;gap:7px;border:0;padding:0;margin:0}
+.travel .tag-picker legend {float:none;font-size:14px;font-weight:600;margin-bottom:8px}
+.travel .tag-picker label {cursor:pointer;font-size:12px;padding:7px 10px}
+.travel .tag-picker input {margin:0;accent-color:#243e58}
+.travel .tag-picker label:has(:checked) {box-shadow:inset 0 0 0 2px #43556c}
+.travel .tag-picker label:focus-within {outline:2px solid #478abe}
+.travel .enlarged {position:relative;margin:12px 0}
+.travel .enlarged img {height:60dvh;display:block;border-radius:12px;background:var(--surface-raised)}
+.travel .compact img {height:24dvh}
+.travel .enlarged button {position:absolute;top:calc(50% - 21px);background:#102636cc;color:white;font-size:26px;line-height:42px;border-radius:50%;width:42px}
+.travel .enlarged button:first-of-type {left:8px}
+.travel .enlarged button:last-of-type {right:8px}
+.photo-meta {margin:12px 0;font-size:14px}
+.photo-actions {margin-top:12px}
+.photo-meta strong {color:inherit}
+@media(max-width:600px){
+    .travel dialog:is(.place-album,.album-viewer) {padding:0 12px 16px}
+    .travel .enlarged:not(.compact) img {height:52dvh}
+    .album-strip {gap:8px}
+    .travel .album-strip button {flex-basis:54vw}
+}
